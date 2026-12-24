@@ -1,0 +1,221 @@
+@layer croupier-dnd5e {
+  .croupier-hud .window-content {
+    padding: 0.75rem;
+  }
+
+  .croupier-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-family: var(--font-primary);
+    color: var(--color-text-primary);
+  }
+
+  .croupier-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .croupier-identity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: var(--font-size-13);
+  }
+
+  .croupier-badge {
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    background: var(--color-warm-2);
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .croupier-resources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: var(--font-size-12);
+  }
+
+  .resource-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.12);
+  }
+
+  .croupier-jokers-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--font-size-12);
+  }
+
+  .joker-tag {
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    border: 1px solid var(--color-warm-2);
+    background: rgba(180, 90, 20, 0.15);
+    font-weight: 600;
+  }
+
+  .joker-empty {
+    font-style: italic;
+    color: var(--color-text-secondary);
+  }
+
+  .croupier-hand {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+    padding: 0.4rem 0;
+  }
+
+  .playing-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    height: 112px;
+    padding: 0.4rem;
+    border-radius: 8px;
+    border: 2px solid #cbd5e1;
+    background: #fafafa;
+    color: #111827;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  }
+
+  .playing-card.red {
+    color: #dc2626;
+  }
+
+  .playing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  }
+
+  .playing-card.is-selected {
+    transform: translateY(-10px);
+    border-color: #f59e0b;
+    box-shadow: 0 6px 14px rgba(245, 158, 11, 0.45);
+    background: #fffbeb;
+  }
+
+  .playing-card .card-corner {
+    font-size: 0.9rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .playing-card .card-corner.top {
+    align-self: flex-start;
+  }
+
+  .playing-card .card-corner.bottom {
+    align-self: flex-end;
+    transform: rotate(180deg);
+  }
+
+  .playing-card .card-suit {
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  .croupier-preview {
+    padding: 0.55rem 0.7rem;
+    border-radius: 6px;
+    border: 1px solid var(--color-border);
+    background: rgba(0, 0, 0, 0.18);
+    font-size: var(--font-size-13);
+  }
+
+  .preview-main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+  }
+
+  .preview-total {
+    margin-left: auto;
+    font-weight: 700;
+    color: var(--color-warm-1);
+  }
+
+  .preview-jokers {
+    margin-top: 0.25rem;
+    font-size: var(--font-size-12);
+    color: var(--color-text-secondary);
+  }
+
+  .croupier-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .croupier-actions .btn-play {
+    flex: 2;
+    font-weight: 700;
+  }
+
+  .croupier-actions .btn-discard {
+    flex: 1.4;
+  }
+
+  .auto-hp-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: var(--font-size-12);
+    cursor: pointer;
+  }
+
+  /* Cartes de chat */
+  .croupier-chat-card {
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 0.5rem;
+  }
+
+  .croupier-chat-cards {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0.35rem 0;
+  }
+
+  .croupier-chip {
+    display: inline-block;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    border: 1px solid #94a3b8;
+    background: #fff;
+    color: #0f172a;
+    font-weight: 700;
+  }
+
+  .croupier-chip.red {
+    color: #dc2626;
+  }
+
+  .croupier-chat-total {
+    margin-top: 0.3rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+}

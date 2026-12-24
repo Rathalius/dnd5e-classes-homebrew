@@ -1,0 +1,92 @@
+<section class="croupier-panel">
+  <header class="croupier-header">
+    <div class="croupier-identity">
+      <span class="croupier-badge deck-badge">{{deckInfo.shortName}}</span>
+      <span class="croupier-stat">Niv. <strong>{{level}}</strong></span>
+      <span class="croupier-stat">CHA <strong>+{{chaMod}}</strong></span>
+      <span class="croupier-stat">Plafond <strong>×{{state.multCap}}</strong></span>
+      <span class="croupier-stat" title="Cartes dans le sabot + main = 52 (reshuffle automatique)">
+        Sabot <strong>{{deckCount}}/{{totalCards}}</strong>
+      </span>
+    </div>
+    <button type="button" class="croupier-icon-btn" data-action="configureSetup" title="Configurer Deck & Jokers">
+      <i class="fa-solid fa-sliders"></i>
+    </button>
+  </header>
+
+  <div class="croupier-resources">
+    <div class="resource-pill">
+      <span>♻️ Défausses :</span>
+      <strong>{{state.discardCharges.value}} / {{state.discardCharges.max}}</strong>
+    </div>
+    <div class="resource-pill">
+      <span>⚡ Charges Deck :</span>
+      <strong>{{state.deckCharges.value}} / {{state.deckCharges.max}}</strong>
+      {{#if canSpendDeckCharge}}
+      <button type="button" class="mini-btn" data-action="spendDeckCharge" title="Dépenser 1 Charge de Deck">-1</button>
+      {{/if}}
+    </div>
+    <div class="resource-pill target-pill">
+      <span>🎯 Cible :</span>
+      <strong>{{targetName}}</strong>
+    </div>
+  </div>
+
+  <div class="croupier-jokers-bar">
+    <span class="bar-label">Jokers (G → D) :</span>
+    {{#if equippedJokers.length}}
+      {{#each equippedJokers}}
+        <span class="joker-tag" title="{{this.description}}">[{{this.index}}] {{this.name}}</span>
+      {{/each}}
+    {{else}}
+      <span class="joker-empty">Aucun Joker équipé ({{state.jokerSlots}} slot(s) dispo)</span>
+    {{/if}}
+  </div>
+
+  <div class="croupier-hand" role="group" aria-label="Main de 5 cartes">
+    {{#each hand}}
+      <button
+        type="button"
+        class="playing-card {{this.color}} {{#if this.selected}}is-selected{{/if}}"
+        data-action="toggleCard"
+        data-card-id="{{this.id}}"
+        aria-pressed="{{this.selected}}"
+      >
+        <span class="card-corner top">{{this.label}}{{this.symbol}}</span>
+        <span class="card-suit">{{this.symbol}}</span>
+        <span class="card-corner bottom">{{this.label}}{{this.symbol}}</span>
+      </button>
+    {{/each}}
+  </div>
+
+  <div class="croupier-preview">
+    {{#if preview}}
+      <div class="preview-main">
+        <strong>{{preview.handEval.name}}</strong>
+        <span>• Mult. <strong>×{{preview.effectiveMult}}</strong> × CHA +{{preview.chaMod}}{{#if preview.jokerResult.flatBonus}} + {{preview.jokerResult.flatBonus}} (Jokers){{/if}}</span>
+        <span class="preview-total">→ {{preview.deckEffect.summary}}</span>
+      </div>
+      {{#if preview.jokerResult.logs.length}}
+        <div class="preview-jokers">{{#each preview.jokerResult.logs}}<span>{{this}}</span>{{#unless @last}} • {{/unless}}{{/each}}</div>
+      {{/if}}
+    {{else}}
+      <div class="preview-hint">Sélectionnez 1 à 5 cartes après votre attaque pour prévisualiser et jouer votre main.</div>
+    {{/if}}
+  </div>
+
+  <footer class="croupier-actions">
+    <button type="button" class="btn-play" data-action="playHand" {{#unless canPlay}}disabled{{/unless}}>
+      <i class="fa-solid fa-play"></i> Jouer la main ({{selectedCount}})
+    </button>
+    <button type="button" class="btn-discard" data-action="discardCards" {{#unless canDiscard}}disabled{{/unless}}>
+      <i class="fa-solid fa-rotate"></i> Défausser ({{state.discardCharges.value}})
+    </button>
+    <button type="button" class="btn-secondary" data-action="clearSelection" {{#unless selectedCount}}disabled{{/unless}}>
+      Effacer
+    </button>
+    <label class="auto-hp-toggle" title="Appliquer automatiquement dégâts/soins aux PV de la cible (si propriétaire/MJ)">
+      <input type="checkbox" data-action="toggleAutoHp" {{#if autoApplyHp}}checked{{/if}} />
+      Auto PV
+    </label>
+  </footer>
+</section>

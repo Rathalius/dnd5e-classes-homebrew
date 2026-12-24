@@ -1,0 +1,345 @@
+/**
+ * Gestion de l'état Croupier sur les flags d'Acteur Foundry VTT (`flags.croupier-dnd5e.state`),
+ * résolution de `playHand`, `discardAndRedraw` et hooks de Repos Court / Long.
+ */
+
+import {
+  createStandardDeck,
+  fisherYatesShuffle,
+  evaluatePokerHand,
+  returnShuffleAndRedraw
+} from "./poker-engine.mjs";
+import { evaluateJokers } from "./jokers.mjs";
+import { getProgressionForLevel, resolveDeckEffect, DECKS } from "./decks.mjs";
+
+export const MODULE_ID = "croupier-dnd5e";
+export const FLAG_KEY = "state";
+export const HAND_SIZE = 5;
+
+/**
+ * Détermine le niveau de Croupier de l'acteur (ou niveau global par défaut).
+ * @param {Actor} actor
+ * @returns {number}
+ */
+export function getActorCroupierLevel(actor) {
+  const croupierClass = actor?.items?.find(
+    i => i.type === "class" && /croupier|joker/i.test(i.name ?? "")
+  );
+  if (croupierClass?.system?.levels) return croupierClass.system.levels;
+  return actor?.system?.details?.level ?? 1;
+}
+
+/**
+ * Retourne le modificateur de Charisme (minimum 1 pour les calculs de multiplicateur).
+ * @param {Actor} actor
+ * @returns {number}
+ */
+export function getActorChaMod(actor) {
+  const raw = actor?.system?.abilities?.cha?.mod ?? 0;
+  return Math.max(1, Number(raw) || 1);
+}
+
+/**
+ * Construit un état Croupier neuf : 52 cartes mélangées, 5 cartes en main, 47 dans le sabot.
+ * @param {number} [level=1]
+ * @param {string} [selectedDeck="none"]
+ */
+export function buildInitialState(level = 1, selectedDeck = "none") {
+  const prog = getProgressionForLevel(level);
+  const shuffled = fisherYatesShuffle(createStandardDeck());
+  const hand = shuffled.splice(0, HAND_SIZE);
+
+  return {
+    deck: shuffled,
+    hand,
+    discardCharges: { value: prog.discardMax, max: prog.discardMax },
+    deckCharges: { value: prog.deckChargesMax, max: prog.deckChargesMax },
+    jokerSlots: prog.jokerSlots,
+    equippedJokers: [],
+    multCap: prog.multCap,
+    selectedDeck: level >= 3 && selectedDeck === "none" ? "melee" : selectedDeck
+  };
+}
+
+/**
+ * Récupère l'état Croupier d'un acteur ou l'initialise proprement s'il n'existe pas encore.
+ * @param {Actor} actor
+ */
+export async function getOrInitState(actor) {
+  let state = actor.getFlag(MODULE_ID, FLAG_KEY);
+  const level = getActorCroupierLevel(actor);
+  const prog = getProgressionForLevel(level);
+
+  if (!state || !Array.isArray(state.hand) || !Array.isArray(state.deck) || state.hand.length + state.deck.length !== 52) {
+    state = buildInitialState(level, state?.selectedDeck ?? (level >= 3 ? "melee" : "none"));
+    await actor.setFlag(MODULE_ID, FLAG_KEY, state);
+    return state;
+  }
+
+  // Synchronise les plafonds si le personnage a pris un niveau
+  const needsSync =
+    state.multCap !== prog.multCap ||
+    state.jokerSlots !== prog.jokerSlots ||
+    state.discardCharges.max !== prog.discardMax ||
+    state.deckCharges.max !== prog.deckChargesMax;
+
+  if (needsSync) {
+    state = foundry.utils.deepClone(state);
+    state.multCap = prog.multCap;
+    state.jokerSlots = prog.jokerSlots;
+    state.discardCharges.max = prog.discardMax;
+    state.discardCharges.value = Math.min(state.discardCharges.value, prog.discardMax);
+    state.deckCharges.max = prog.deckChargesMax;
+    state.deckCharges.value = Math.min(state.deckCharges.value, prog.deckChargesMax);
+    if (state.equippedJokers.length > prog.jokerSlots) {
+      state.equippedJokers = state.equippedJokers.slice(0, prog.jokerSlots);
+    }
+    await actor.setFlag(MODULE_ID, FLAG_KEY, state);
+  }
+
+  return state;
+}
+
+/**
+ * Calcule l'aperçu complet d'une sélection de cartes sans modifier l'état de l'acteur.
+ * Utilisé à la fois par le HUD (aperçu en direct) et par `playHand`.
+ */
+export function previewHandResult(actor, state, selectedCardIds, { breakCap = false } = {}) {
+  const idSet = new Set(selectedCardIds);
+  const playedCards = state.hand.filter(c => idSet.has(c.id));
+  if (playedCards.length === 0 || playedCards.length > 5) return null;
+
+  const level = getActorCroupierLevel(actor);
+  const chaMod = getActorChaMod(actor);
+  const handEval = evaluatePokerHand(playedCards);
+
+  const jokerResult = evaluateJokers(state.equippedJokers, {
+    handEval,
+    playedCards,
+    selectedDeck: state.selectedDeck,
+    discardChargesRemaining: state.discardCharges.value,
+    level,
+    chaMod
+  });
+
+  const rawMult = handEval.baseMult + jokerResult.multBonus;
+  const effectiveCap = breakCap && level >= 20 ? state.multCap + 2 : state.multCap;
+  const effectiveMult = Math.min(rawMult, effectiveCap);
+  const chaBonus = effectiveMult * chaMod;
+  const totalBonus = chaBonus + jokerResult.flatBonus;
+
+  const deckEffect = resolveDeckEffect({
+    selectedDeck: state.selectedDeck,
+    handEval,
+    playedCards,
+    effectiveMult,
+    totalBonus,
+    chaMod,
+    level
+  });
+
+  return {
+    playedCards,
+    handEval,
+    jokerResult,
+    chaMod,
+    rawMult,
+    effectiveCap,
+    effectiveMult,
+    chaBonus,
+    totalBonus,
+    deckEffect
+  };
+}
+
+/**
+ * Joue une main de 1 à 5 cartes :
+ * 1) Évalue la main + Jokers de gauche à droite
+ * 2) Calcule multEffectif * Mod. CHA (plafonné par niveau) + bonus plats
+ * 3) Applique l'effet du Deck (dégâts / soin sur cible si autorisé + carte de chat détaillée)
+ * 4) Remet immédiatement les cartes jouées dans le sabot + Fisher-Yates shuffle
+ * 5) Repioche jusqu'à 5 cartes.
+ *
+ * @param {Actor} actor
+ * @param {string[]} selectedCardIds
+ * @param {Token|null} [targetToken=null]
+ * @param {{ breakCap?: boolean, autoApplyHp?: boolean }} [options={}]
+ */
+export async function playHand(actor, selectedCardIds, targetToken = null, options = {}) {
+  const state = await getOrInitState(actor);
+  const preview = previewHandResult(actor, state, selectedCardIds, options);
+  if (!preview) {
+    ui?.notifications?.warn("Sélectionnez entre 1 et 5 cartes à jouer.");
+    return null;
+  }
+
+  // 4 & 5) Retour au sabot + Fisher-Yates shuffle + repioche à 5 cartes
+  const { drawnCards, nextHand, nextDeck } = returnShuffleAndRedraw(
+    state.deck,
+    state.hand,
+    selectedCardIds,
+    HAND_SIZE
+  );
+
+  const updatedState = {
+    ...foundry.utils.deepClone(state),
+    hand: nextHand,
+    deck: nextDeck
+  };
+  await actor.setFlag(MODULE_ID, FLAG_KEY, updatedState);
+
+  // Application optionnelle directe aux PV de la cible (si le joueur a la permission / est MJ)
+  let hpAppliedText = "";
+  const targetActor = targetToken?.actor ?? null;
+  if (options.autoApplyHp && targetActor && targetActor.isOwner) {
+    const hp = targetActor.system?.attributes?.hp;
+    if (hp) {
+      if (preview.deckEffect.mode === "damage") {
+        const nextHp = Math.max(0, hp.value - preview.totalBonus);
+        await targetActor.update({ "system.attributes.hp.value": nextHp });
+        hpAppliedText = `<p><strong>Cible (${targetToken.name}) :</strong> -${preview.totalBonus} PV (${hp.value} → ${nextHp}).</p>`;
+      } else if (preview.deckEffect.mode === "heal") {
+        const healed = Math.min(hp.max - hp.value, preview.totalBonus);
+        const overflow = preview.totalBonus - healed;
+        const nextHp = hp.value + healed;
+        const nextTemp = Math.max(hp.temp ?? 0, overflow);
+        await targetActor.update({
+          "system.attributes.hp.value": nextHp,
+          "system.attributes.hp.temp": nextTemp
+        });
+        hpAppliedText = `<p><strong>Cible (${targetToken.name}) :</strong> +${healed} PV${overflow > 0 ? ` et ${overflow} PV temp.` : ""}.</p>`;
+      }
+    }
+  }
+
+  // Carte de chat riche
+  const deckInfo = DECKS[state.selectedDeck] ?? DECKS.none;
+  const cardsHtml = preview.playedCards
+    .map(c => `<span class="croupier-chip ${c.color}">${c.label}${c.symbol}</span>`)
+    .join(" ");
+
+  const jokersHtml = preview.jokerResult.logs.length
+    ? `<div class="croupier-chat-jokers"><strong>Jokers (G → D) :</strong> ${preview.jokerResult.logs.join(" • ")}</div>`
+    : "";
+
+  const notesHtml = preview.deckEffect.notes
+    .map(n => `<li>${n.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>").replace(/\*(.*?)\*/g, "<em>$1</em>")}</li>`)
+    .join("");
+
+  const content = `
+    <div class="croupier-chat-card">
+      <header>
+        <h3>🃏 ${preview.handEval.name} — ${deckInfo.shortName}</h3>
+        <div class="croupier-chat-cards">${cardsHtml}</div>
+      </header>
+      <div class="croupier-chat-math">
+        <span>Mult. <strong>×${preview.effectiveMult}</strong>${preview.rawMult > preview.effectiveCap ? ` <em>(plafonné de ×${preview.rawMult})</em>` : ""} × CHA <strong>+${preview.chaMod}</strong> = <strong>+${preview.chaBonus}</strong></span>
+        ${preview.jokerResult.flatBonus > 0 ? `<span> + Jetons Jokers <strong>+${preview.jokerResult.flatBonus}</strong></span>` : ""}
+        <div class="croupier-chat-total">${preview.deckEffect.summary}</div>
+      </div>
+      ${jokersHtml}
+      <ul class="croupier-chat-notes">${notesHtml}</ul>
+      ${hpAppliedText}
+      <footer>
+        <small>♻️ ${preview.playedCards.length} carte(s) renvoyée(s) dans le sabot (52 cartes), remélangé (Fisher-Yates), ${drawnCards.length} repiochée(s).</small>
+      </footer>
+    </div>
+  `;
+
+  if (typeof ChatMessage !== "undefined") {
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      content
+    });
+  }
+
+  return { preview, state: updatedState, drawnCards };
+}
+
+/**
+ * Défausse 1 à 5 cartes : consomme 1 charge de Défausse, renvoie les cartes au sabot,
+ * exécute un Fisher-Yates shuffle et repioche pour compléter la main à 5 cartes.
+ *
+ * @param {Actor} actor
+ * @param {string[]} selectedCardIds
+ */
+export async function discardAndRedraw(actor, selectedCardIds) {
+  const state = await getOrInitState(actor);
+  if (!Array.isArray(selectedCardIds) || selectedCardIds.length === 0) {
+    ui?.notifications?.warn("Sélectionnez au moins 1 carte à défausser.");
+    return null;
+  }
+  if (state.discardCharges.value <= 0) {
+    ui?.notifications?.warn("Aucune charge de Défausse restante (récupération sur Repos court/long).");
+    return null;
+  }
+
+  const { removedCards, drawnCards, nextHand, nextDeck } = returnShuffleAndRedraw(
+    state.deck,
+    state.hand,
+    selectedCardIds,
+    HAND_SIZE
+  );
+
+  const updatedState = {
+    ...foundry.utils.deepClone(state),
+    hand: nextHand,
+    deck: nextDeck,
+    discardCharges: {
+      ...state.discardCharges,
+      value: Math.max(0, state.discardCharges.value - 1)
+    }
+  };
+  await actor.setFlag(MODULE_ID, FLAG_KEY, updatedState);
+
+  if (typeof ChatMessage !== "undefined") {
+    const discardedHtml = removedCards
+      .map(c => `<span class="croupier-chip ${c.color}">${c.label}${c.symbol}</span>`)
+      .join(" ");
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      content: `
+        <div class="croupier-chat-card croupier-chat-discard">
+          <h3>♻️ Défausse tactique (${updatedState.discardCharges.value}/${updatedState.discardCharges.max} restantes)</h3>
+          <div class="croupier-chat-cards">${discardedHtml}</div>
+          <p><small>Cartes remises dans le sabot de 52 cartes, remélangé (Fisher-Yates), ${drawnCards.length} nouvelle(s) carte(s) piochée(s).</small></p>
+        </div>
+      `
+    });
+  }
+
+  return { removedCards, drawnCards, state: updatedState };
+}
+
+/**
+ * Restaure les charges tactiques sur Repos court ou Repos long.
+ * Ne modifie PAS la règle anti-triche du sabot de 52 cartes (le sabot reste à 52 cartes).
+ *
+ * @param {Actor} actor
+ * @param {boolean} isLongRest
+ */
+export async function handleCroupierRest(actor, isLongRest) {
+  const existing = actor.getFlag(MODULE_ID, FLAG_KEY);
+  if (!existing) return null;
+
+  const state = foundry.utils.deepClone(existing);
+  const prog = getProgressionForLevel(getActorCroupierLevel(actor));
+
+  state.multCap = prog.multCap;
+  state.jokerSlots = prog.jokerSlots;
+  state.discardCharges.max = prog.discardMax;
+  state.deckCharges.max = prog.deckChargesMax;
+
+  if (isLongRest) {
+    state.discardCharges.value = prog.discardMax;
+    state.deckCharges.value = prog.deckChargesMax;
+  } else {
+    // Repos court : récupère la moitié (arrondi sup., min 2) des Défausses et +1 Charge de Deck
+    const discardGain = Math.max(2, Math.ceil(prog.discardMax / 2));
+    state.discardCharges.value = Math.min(prog.discardMax, state.discardCharges.value + discardGain);
+    state.deckCharges.value = Math.min(prog.deckChargesMax, state.deckCharges.value + 1);
+  }
+
+  await actor.setFlag(MODULE_ID, FLAG_KEY, state);
+  return state;
+}

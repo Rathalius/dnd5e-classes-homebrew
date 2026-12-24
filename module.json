@@ -1,0 +1,45 @@
+{
+  "id": "croupier-dnd5e",
+  "title": "Le Croupier — Classe Homebrew Balatro (D&D 5.5)",
+  "description": "Classe homebrew D&D 5.5 inspirée de Balatro : sabot de 52 cartes avec reshuffle automatique, mains de poker, multiplicateur de Charisme, 4 Decks (Mêlée, Magie, Support, Soins), catalogue de 12 Jokers et HUD ApplicationV2.",
+  "version": "1.0.0",
+  "url": "https://github.com/Rathalius/croupier-dnd5e",
+  "manifest": "https://github.com/Rathalius/croupier-dnd5e/releases/latest/download/module.json",
+  "download": "https://github.com/Rathalius/croupier-dnd5e/releases/download/v1.0.0/module.zip",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "authors": [
+    {
+      "name": "Homebrew Croupier"
+    }
+  ],
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    {
+      "src": "styles/croupier.css",
+      "layer": "modules"
+    }
+  ],
+  "languages": [
+    {
+      "lang": "fr",
+      "name": "Français",
+      "path": "lang/fr.json"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "4.0.0"
+        }
+      }
+    ]
+  }
+}

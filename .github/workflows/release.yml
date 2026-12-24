@@ -1,0 +1,39 @@
+name: Release Foundry Module
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare module.json for tag
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          jq --arg v "$VERSION" \
+             --arg dl "https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/module.zip" \
+             --arg mf "https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/module.json" \
+             --arg url "https://github.com/${GITHUB_REPOSITORY}" \
+             '.version = $v | .download = $dl | .manifest = $mf | .url = $url' \
+             module.json > module.tmp.json && mv module.tmp.json module.json
+
+      - name: Package module.zip
+        run: |
+          zip -r module.zip module.json scripts/ templates/ styles/ lang/ macros/ docs/
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            module.json
+            module.zip
+          generate_release_notes: true
