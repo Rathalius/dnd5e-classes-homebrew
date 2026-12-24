@@ -12,8 +12,8 @@ import {
 import { evaluateJokers } from "./jokers.mjs";
 import { getProgressionForLevel, resolveDeckEffect, DECKS } from "./decks.mjs";
 
-export const MODULE_ID = "croupier-dnd5e";
-export const FLAG_KEY = "state";
+export const MODULE_ID = "dnd5e-classes-homebrew";
+export const FLAG_KEY = "croupierState";
 export const HAND_SIZE = 5;
 
 /**

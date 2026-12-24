@@ -48,7 +48,7 @@ Hooks.once("init", () => {
 Hooks.once("ready", () => {
   const mod = game.modules.get(MODULE_ID);
   if (mod) {
-    mod.api = {
+    const croupierApi = {
       openHUD: openCroupierHUD,
       getOrInitState,
       playHand,
@@ -62,6 +62,10 @@ Hooks.once("ready", () => {
       JOKER_CATALOG,
       DECKS,
       CroupierHUD
+    };
+    mod.api = {
+      croupier: croupierApi,
+      openCroupierHUD
     };
   }
   console.log(`${MODULE_ID} | API prête (game.modules.get("${MODULE_ID}").api)`);

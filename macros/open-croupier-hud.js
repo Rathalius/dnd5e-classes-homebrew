@@ -1,7 +1,7 @@
-// Macro rapide si le module `croupier-dnd5e` est activé dans le monde Foundry VTT
-const api = game.modules.get("croupier-dnd5e")?.api;
+// Macro rapide — Ouvre la Table du Croupier (module `dnd5e-classes-homebrew`)
+const api = game.modules.get("dnd5e-classes-homebrew")?.api;
 if (!api) {
-  ui.notifications.error("Le module 'croupier-dnd5e' n'est pas activé.");
+  ui.notifications.error("Le module 'dnd5e-classes-homebrew' n'est pas activé.");
 } else {
-  api.openHUD();
+  api.croupier.openHUD();
 }
