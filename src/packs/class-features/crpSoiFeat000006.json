@@ -1,0 +1,25 @@
+{
+    "name":  "Purification Cardiaque",
+    "effects":  [
+
+                ],
+    "_id":  "crpSoiFeat000006",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eSur un \u003cstrong\u003eBrelan ou mieux\u003c/strong\u003e (ou en dépensant 1 Charge de Deck sur une Paire+), vous retirez également \u003cstrong\u003e1 état\u003c/strong\u003e parmi : \u003cem\u003eAveuglé, Assourdi, Charmé, Effrayé, Empoisonné, Paralysé\u003c/em\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Deck Soins 6",
+                   "identifier":  "purification-cardiaque"
+               },
+    "type":  "feat",
+    "img":  "icons/svg/regen.svg",
+    "folder":  "fldCrpSoins00001"
+}

@@ -1,0 +1,25 @@
+{
+    "name":  "Exécution Royale",
+    "effects":  [
+
+                ],
+    "_id":  "crpMelFeat000014",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eSi la main jouée est une \u003cstrong\u003eDouble Paire ou mieux\u003c/strong\u003e et contient au moins une \u003cstrong\u003eFigure (V, D, R, A)\u003c/strong\u003e, vos dégâts ignorent les résistances physiques et la cible doit réussir un JS FOR (DD Croupier) ou tomber \u003cstrong\u003eÀ terre\u003c/strong\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Deck Mêlée 14",
+                   "identifier":  "execution-royale"
+               },
+    "type":  "feat",
+    "img":  "icons/svg/upgrade.svg",
+    "folder":  "fldCrpMelee00001"
+}

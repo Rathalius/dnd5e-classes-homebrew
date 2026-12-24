@@ -1,0 +1,25 @@
+{
+    "name":  "Maîtrise d\u0027armes (Croupier)",
+    "effects":  [
+
+                ],
+    "_id":  "crpFeat000000004",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eVotre entraînement avec vos armes de prédilection vous permet d\u0027utiliser les propriétés de \u003cstrong\u003eMaîtrise d\u0027arme\u003c/strong\u003e (règles D\u0026amp;D 5.5) de \u003cstrong\u003e2 armes\u003c/strong\u003e que vous maîtrisez (ex. \u003cem\u003eVex\u003c/em\u003e sur rapière, \u003cem\u003eNick\u003c/em\u003e sur dague, \u003cem\u003eSap\u003c/em\u003e sur épée longue). Vous pouvez changer ces choix après un Repos long.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Croupier 1",
+                   "identifier":  "maitrise-armes-croupier"
+               },
+    "type":  "feat",
+    "img":  "icons/svg/sword.svg",
+    "folder":  "fldCrpBase000001"
+}

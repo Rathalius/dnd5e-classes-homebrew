@@ -1,0 +1,25 @@
+{
+    "name":  "Défausse tactique",
+    "effects":  [
+
+                ],
+    "_id":  "crpFeat000000003",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003ePar une \u003cstrong\u003eAction bonus\u003c/strong\u003e, dépensez 1 charge de Défausse pour sélectionner 1 à 5 cartes de votre main, les renvoyer dans le sabot de 52 cartes, remélanger immédiatement et repiocher le même nombre de cartes.\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eCharges :\u003c/strong\u003e 2 (niv. 1), 3 (niv. 5), 4 (niv. 9), 5 (niv. 13), 6 (niv. 17). Récupération : moitié (min. 2) sur Repos court, toutes sur Repos long.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Croupier 1",
+                   "identifier":  "defausse-tactique"
+               },
+    "type":  "feat",
+    "img":  "icons/sundries/gaming/dice-pair-white-green.webp",
+    "folder":  "fldCrpBase000001"
+}

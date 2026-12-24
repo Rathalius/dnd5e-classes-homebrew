@@ -1,0 +1,25 @@
+{
+    "name":  "Joker Acrobate",
+    "effects":  [
+
+                ],
+    "_id":  "jkrCrp0000000009",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eRareté :\u003c/strong\u003e Peu commun\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eEffet (gauche → droite) :\u003c/strong\u003e +1 au multiplicateur s\u0027il ne vous reste 0 charge de Défausse.\u003c/p\u003e\u003cp\u003e\u003cem\u003eÉquipez ce Joker dans la Table du Croupier (bouton ⚙️ Configurer Deck \u0026amp; Jokers).\u003c/em\u003e\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Croupier — Joker (Peu commun)",
+                   "identifier":  "joker-acrobate"
+               },
+    "type":  "feat",
+    "img":  "icons/sundries/gaming/playing-cards.webp",
+    "folder":  "fldJkrUnc0000001"
+}

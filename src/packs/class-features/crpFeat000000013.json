@@ -1,0 +1,25 @@
+{
+    "name":  "Tapis ! (All-In)",
+    "effects":  [
+
+                ],
+    "_id":  "crpFeat000000013",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eVotre valeur de \u003cstrong\u003eCharisme augmente de +4\u003c/strong\u003e (jusqu\u0027à un maximum de 24). De plus, une fois par \u003cstrong\u003eRepos long\u003c/strong\u003e, vous pouvez briser votre plafond de multiplicateur de \u003cstrong\u003e+2\u003c/strong\u003e (jusqu\u0027à \u003cstrong\u003e×7\u003c/strong\u003e) sur une main décisive.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Croupier 20",
+                   "identifier":  "tapis-all-in"
+               },
+    "type":  "feat",
+    "img":  "icons/svg/upgrade.svg",
+    "folder":  "fldCrpBase000001"
+}

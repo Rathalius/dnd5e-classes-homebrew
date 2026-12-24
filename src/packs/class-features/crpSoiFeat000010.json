@@ -1,0 +1,25 @@
+{
+    "name":  "Battement Partagé",
+    "effects":  [
+
+                ],
+    "_id":  "crpSoiFeat000010",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eChaque carte \u003cstrong\u003e♥ Cœur\u003c/strong\u003e présente dans la main jouée confère \u003cstrong\u003e+Mod. CHA PV temporaires\u003c/strong\u003e à un second allié situé à 9 m de la cible soignée.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Deck Soins 10",
+                   "identifier":  "battement-partage"
+               },
+    "type":  "feat",
+    "img":  "icons/svg/heal.svg",
+    "folder":  "fldCrpSoins00001"
+}

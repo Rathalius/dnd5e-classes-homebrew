@@ -1,0 +1,42 @@
+[
+    {
+        "name":  "Croupier (Classe de base)",
+        "color":  "#b45309",
+        "_id":  "fldCrpBase000001",
+        "type":  "Item",
+        "sorting":  "m",
+        "folder":  null
+    },
+    {
+        "name":  "Deck Mêlée (Lames / Fer)",
+        "color":  "#7f1d1d",
+        "_id":  "fldCrpMelee00001",
+        "type":  "Item",
+        "sorting":  "m",
+        "folder":  null
+    },
+    {
+        "name":  "Deck Magie (Arcane / Chaos)",
+        "color":  "#581c87",
+        "_id":  "fldCrpMagie00001",
+        "type":  "Item",
+        "sorting":  "m",
+        "folder":  null
+    },
+    {
+        "name":  "Deck Support (Atouts / Contrôle)",
+        "color":  "#1e3a8a",
+        "_id":  "fldCrpSuppt00001",
+        "type":  "Item",
+        "sorting":  "m",
+        "folder":  null
+    },
+    {
+        "name":  "Deck Soins (Cœurs / Grâce)",
+        "color":  "#14532d",
+        "_id":  "fldCrpSoins00001",
+        "type":  "Item",
+        "sorting":  "m",
+        "folder":  null
+    }
+]

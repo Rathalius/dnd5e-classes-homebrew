@@ -1,0 +1,25 @@
+{
+    "name":  "Plan (Blueprint)",
+    "effects":  [
+
+                ],
+    "_id":  "jkrCrp0000000011",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eRareté :\u003c/strong\u003e Rare\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eEffet (gauche → droite) :\u003c/strong\u003e Copie l\u0027effet du Joker immédiatement à sa droite (protégé contre les boucles infinies).\u003c/p\u003e\u003cp\u003e\u003cem\u003eÉquipez ce Joker dans la Table du Croupier (bouton ⚙️ Configurer Deck \u0026amp; Jokers).\u003c/em\u003e\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Croupier — Joker (Rare)",
+                   "identifier":  "joker-plan"
+               },
+    "type":  "feat",
+    "img":  "icons/sundries/gaming/playing-cards.webp",
+    "folder":  "fldJkrRar0000001"
+}

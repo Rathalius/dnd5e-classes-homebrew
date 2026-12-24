@@ -1,0 +1,25 @@
+{
+    "name":  "Grâce du Cœur",
+    "effects":  [
+
+                ],
+    "_id":  "crpSoiFeat000003",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eAprès votre attaque (ou action Aider), convertissez \u003ccode\u003eMult. × Mod. CHA\u003c/code\u003e en \u003cstrong\u003ePV rendus\u003c/strong\u003e à 1 allié à 18 m. Tout excédent devient des \u003cstrong\u003ePV temporaires\u003c/strong\u003e. Dépensez 1 Charge de Deck pour répartir le soin entre 2 alliés.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Deck Soins 3",
+                   "identifier":  "grace-du-coeur"
+               },
+    "type":  "feat",
+    "img":  "icons/svg/heal.svg",
+    "folder":  "fldCrpSoins00001"
+}

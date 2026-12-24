@@ -1,0 +1,86 @@
+{
+  "_id": "subDeckMelee0001",
+  "name": "Deck Mêlée (Lames / Fer)",
+  "type": "subclass",
+  "img": "icons/weapons/swords/sword-guard-flanged-purple.webp",
+  "system": {
+    "description": {
+      "value": "<p>Un Croupier de première ligne qui forge son destin dans l'acier. Ce Deck confère la maîtrise des armures intermédiaires, des boucliers et des armes martiales, convertit <code>Mult. × Mod. CHA</code> en dégâts d'arme physiques supplémentaires, et débloque le contrôle rapproché et l'enchaînement (<em>Cleave</em>).</p>",
+      "chat": ""
+    },
+    "identifier": "deck-melee",
+    "classIdentifier": "croupier",
+    "spellcasting": {
+      "progression": "none",
+      "ability": "cha"
+    },
+    "advancement": [
+      {
+        "_id": "advMelProf000003",
+        "type": "Trait",
+        "level": 3,
+        "title": "Maîtrises du Deck Mêlée",
+        "configuration": {
+          "allowReplacements": false,
+          "mode": "default",
+          "grants": ["armor:med", "armor:shl", "weapons:mar"],
+          "choices": []
+        },
+        "value": {}
+      },
+      {
+        "_id": "advMelGrnt000003",
+        "type": "ItemGrant",
+        "level": 3,
+        "title": "Acier & Enchaînement",
+        "icon": "icons/svg/sword.svg",
+        "configuration": {
+          "items": [{ "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpMelFeat000003", "optional": false }],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "advMelGrnt000006",
+        "type": "ItemGrant",
+        "level": 6,
+        "title": "Frappe d'Acier",
+        "icon": "icons/svg/combat.svg",
+        "configuration": {
+          "items": [{ "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpMelFeat000006", "optional": false }],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "advMelGrnt000010",
+        "type": "ItemGrant",
+        "level": 10,
+        "title": "Tourbillon de Lames",
+        "icon": "icons/svg/sword.svg",
+        "configuration": {
+          "items": [{ "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpMelFeat000010", "optional": false }],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "advMelGrnt000014",
+        "type": "ItemGrant",
+        "level": 14,
+        "title": "Exécution Royale",
+        "icon": "icons/svg/upgrade.svg",
+        "configuration": {
+          "items": [{ "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpMelFeat000014", "optional": false }],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      }
+    ]
+  },
+  "effects": []
+}

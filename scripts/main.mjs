@@ -1,13 +1,17 @@
 /**
- * Point d'entrée principal du module Foundry VTT `croupier-dnd5e`.
- * - Expose l'API publique `game.modules.get("croupier-dnd5e").api`
- * - Enregistre les hooks de repos dnd5e (`dnd5e.restCompleted`)
- * - Synchronise automatiquement le HUD ouvert lorsque l'acteur est mis à jour
+ * Point d'entrée principal du module Foundry VTT `dnd5e-classes-homebrew`.
+ * - Expose l'API publique `game.modules.get("dnd5e-classes-homebrew").api`
+ * - Ajoute automatiquement le bouton "Table du Croupier" sur la fiche de tout personnage Croupier
+ * - Ouvre le HUD automatiquement quand on utilise la capacité "Sabot du Croupier"
+ * - Synchronise automatiquement le Deck quand on glisse-dépose une sous-classe Deck
+ * - Restaure les charges sur Repos court / Repos long (`dnd5e.restCompleted`)
  */
 
 import {
   MODULE_ID,
   FLAG_KEY,
+  hasCroupierClass,
+  detectDeckFromSubclass,
   getOrInitState,
   playHand,
   discardAndRedraw,
@@ -42,7 +46,7 @@ export function openCroupierHUD(actor = null) {
 }
 
 Hooks.once("init", () => {
-  console.log(`${MODULE_ID} | Initialisation du module Croupier (D&D 5.5)`);
+  console.log(`${MODULE_ID} | Initialisation du module Classes Homebrew D&D 5.5`);
 });
 
 Hooks.once("ready", () => {
@@ -72,8 +76,67 @@ Hooks.once("ready", () => {
 });
 
 /**
+ * Ajoute un contrôle d'en-tête "Table du Croupier" sur les fiches ApplicationV2 (dnd5e v4+/v6+).
+ */
+Hooks.on("getHeaderControlsApplicationV2", (app, controls) => {
+  const actor = app?.document;
+  if (!actor || actor.documentName !== "Actor" || !hasCroupierClass(actor)) return;
+  if (controls.some(c => c.action === "openCroupierHud")) return;
+  controls.push({
+    icon: "fa-solid fa-spade",
+    label: "Table du Croupier",
+    action: "openCroupierHud",
+    onClick: () => openCroupierHUD(actor)
+  });
+});
+
+/**
+ * Fallback pour les fiches ActorSheet v1 éventuelles.
+ */
+Hooks.on("getActorSheetHeaderButtons", (sheet, buttons) => {
+  const actor = sheet?.actor;
+  if (!actor || !hasCroupierClass(actor)) return;
+  buttons.unshift({
+    label: "Croupier",
+    class: "croupier-open-hud",
+    icon: "fas fa-spade",
+    onclick: () => openCroupierHUD(actor)
+  });
+});
+
+/**
+ * Ouvre automatiquement la Table du Croupier lorsque le joueur utilise la capacité "Sabot du Croupier".
+ */
+Hooks.on("dnd5e.postUseActivity", (activity) => {
+  const item = activity?.item;
+  const actor = item?.actor;
+  if (!item || !actor) return;
+  if (item.system?.identifier === "sabot-du-croupier" || /sabot du croupier/i.test(item.name ?? "")) {
+    openCroupierHUD(actor);
+  }
+});
+
+/**
+ * Initialise automatiquement le sabot ou synchronise le Deck lors de l'ajout de la classe / sous-classe.
+ */
+Hooks.on("createItem", async (item) => {
+  const actor = item?.parent;
+  if (!actor || actor.documentName !== "Actor" || !actor.isOwner) return;
+
+  if (item.type === "class" && (item.system?.identifier === "croupier" || /croupier/i.test(item.name ?? ""))) {
+    await getOrInitState(actor);
+    ui.notifications.info(`🃏 Sabot du Croupier initialisé pour ${actor.name} (52 cartes, 5 en main).`);
+  } else if (item.type === "subclass" && (item.system?.classIdentifier === "croupier" || /deck/i.test(item.name ?? ""))) {
+    const deck = detectDeckFromSubclass(actor);
+    if (deck) {
+      await getOrInitState(actor);
+      ui.notifications.info(`🃏 Sous-classe détectée : ${item.name} activé sur la Table du Croupier.`);
+    }
+  }
+});
+
+/**
  * Hook dnd5e v4+ / v6+ : Restauration des charges tactiques sur Repos court / Repos long.
- * Le sabot de 52 cartes n'est jamais "épuisé" grâce au reshuffle automatique.
  */
 Hooks.on("dnd5e.restCompleted", async (actor, result) => {
   if (!actor?.getFlag(MODULE_ID, FLAG_KEY)) return;
@@ -87,7 +150,7 @@ Hooks.on("dnd5e.restCompleted", async (actor, result) => {
 });
 
 /**
- * Met à jour le HUD si les flags de l'acteur changent (ex. après un repos ou action MJ).
+ * Rafraîchit le HUD ouvert lorsque les flags de l'acteur changent.
  */
 Hooks.on("updateActor", (actor, changes) => {
   const hud = activeHuds.get(actor.id);

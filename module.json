@@ -1,18 +1,18 @@
 {
   "id": "dnd5e-classes-homebrew",
   "title": "Classes Homebrew D&D 5.5",
-  "description": "Collection de classes homebrew automatisées pour D&D 5.5 sur Foundry VTT. Inclut : Le Croupier (inspiré de Balatro — sabot de 52 cartes, 4 Decks, 12 Jokers, HUD ApplicationV2).",
-  "version": "1.0.0",
+  "description": "Collection de classes homebrew automatisées pour D&D 5.5 sur Foundry VTT avec compendiums complets (classes, sous-classes, capacités, reliques). Inclut : Le Croupier (inspiré de Balatro — 4 Decks, 12 Jokers, sabot de 52 cartes, HUD ApplicationV2).",
+  "version": "1.1.0",
   "url": "https://github.com/Rathalius/dnd5e-classes-homebrew",
   "manifest": "https://github.com/Rathalius/dnd5e-classes-homebrew/releases/latest/download/module.json",
-  "download": "https://github.com/Rathalius/dnd5e-classes-homebrew/releases/download/v1.0.0/module.zip",
+  "download": "https://github.com/Rathalius/dnd5e-classes-homebrew/releases/download/v1.1.0/module.zip",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
   },
   "authors": [
     {
-      "name": "Homebrew Croupier"
+      "name": "Rathalius"
     }
   ],
   "esmodules": [
@@ -29,6 +29,49 @@
       "lang": "fr",
       "name": "Français",
       "path": "lang/fr.json"
+    }
+  ],
+  "packs": [
+    {
+      "name": "classes",
+      "label": "Classes Homebrew",
+      "path": "packs/classes",
+      "type": "Item",
+      "system": "dnd5e"
+    },
+    {
+      "name": "subclasses",
+      "label": "Sous-classes (Decks & Archétypes)",
+      "path": "packs/subclasses",
+      "type": "Item",
+      "system": "dnd5e"
+    },
+    {
+      "name": "class-features",
+      "label": "Capacités de classe",
+      "path": "packs/class-features",
+      "type": "Item",
+      "system": "dnd5e"
+    },
+    {
+      "name": "jokers",
+      "label": "Jokers (Reliques du Croupier)",
+      "path": "packs/jokers",
+      "type": "Item",
+      "system": "dnd5e"
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Classes Homebrew D&D 5.5",
+      "sorting": "m",
+      "color": "#7c2d12",
+      "packs": [
+        "classes",
+        "subclasses",
+        "class-features",
+        "jokers"
+      ]
     }
   ],
   "relationships": {

@@ -1,0 +1,25 @@
+{
+    "name":  "Coup de Bluff",
+    "effects":  [
+
+                ],
+    "_id":  "crpSupFeat000010",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eLorsque vous jouez une \u003cstrong\u003eDouble Paire ou mieux\u003c/strong\u003e, vous pouvez appliquer \u003cstrong\u003esimultanément\u003c/strong\u003e le buff d\u0027\u003cem\u003eAtout Tactique\u003c/em\u003e sur un allié ET le malus sur un ennemi.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Deck Support 10",
+                   "identifier":  "coup-de-bluff"
+               },
+    "type":  "feat",
+    "img":  "icons/svg/daze.svg",
+    "folder":  "fldCrpSuppt00001"
+}

@@ -1,0 +1,73 @@
+{
+  "_id": "subDeckMagie0001",
+  "name": "Deck Magie (Arcane / Chaos)",
+  "type": "subclass",
+  "img": "icons/magic/symbols/rune-sigil-red.webp",
+  "system": {
+    "description": {
+      "value": "<p>Un Croupier arcanique qui canalise l'énergie élémentaire de son sabot. Selon l'enseigne dominante de la main jouée, <code>Mult. × Mod. CHA</code> explose en dégâts de <strong>Nécrotique (♠)</strong>, <strong>Feu (♥)</strong>, <strong>Foudre (♦)</strong> ou <strong>Force (♣)</strong>, accompagné d'une progression d'incantation mineure (1/3 lanceur, CHA).</p>",
+      "chat": ""
+    },
+    "identifier": "deck-magie",
+    "classIdentifier": "croupier",
+    "spellcasting": {
+      "progression": "third",
+      "ability": "cha"
+    },
+    "advancement": [
+      {
+        "_id": "advMagGrnt000003",
+        "type": "ItemGrant",
+        "level": 3,
+        "title": "Trait Arcanique & Résonance d'Enseigne",
+        "icon": "icons/svg/lightning.svg",
+        "configuration": {
+          "items": [{ "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpMagFeat000003", "optional": false }],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "advMagGrnt000006",
+        "type": "ItemGrant",
+        "level": 6,
+        "title": "Surcharge Élémentaire",
+        "icon": "icons/svg/fire.svg",
+        "configuration": {
+          "items": [{ "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpMagFeat000006", "optional": false }],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "advMagGrnt000010",
+        "type": "ItemGrant",
+        "level": 10,
+        "title": "Cascade Arcanique",
+        "icon": "icons/svg/lightning.svg",
+        "configuration": {
+          "items": [{ "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpMagFeat000010", "optional": false }],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "advMagGrnt000014",
+        "type": "ItemGrant",
+        "level": 14,
+        "title": "Singularité du Chaos",
+        "icon": "icons/svg/aura.svg",
+        "configuration": {
+          "items": [{ "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpMagFeat000014", "optional": false }],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      }
+    ]
+  },
+  "effects": []
+}

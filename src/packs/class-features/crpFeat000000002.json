@@ -1,0 +1,25 @@
+{
+    "name":  "Coup de Main",
+    "effects":  [
+
+                ],
+    "_id":  "crpFeat000000002",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eUne fois par tour, immédiatement \u003cstrong\u003eaprès votre attaque\u003c/strong\u003e, sélectionnez \u003cstrong\u003e1 à 5 cartes\u003c/strong\u003e de votre main pour former une main de poker : \u003cem\u003eCarte haute (×1), Paire (×2), Double Paire (×3), Brelan (×3), Suite (×4), Couleur (×4), Full (×4), Carré (×5), Quinte Flush (×5)\u003c/em\u003e.\u003c/p\u003e\u003cp\u003eLe multiplicateur (modifié par vos Jokers et plafonné par votre niveau : ×2 niv. 1–4, ×3 niv. 5–10, ×4 niv. 11–16, ×5 niv. 17–20) multiplie votre \u003cstrong\u003eMod. CHA\u003c/strong\u003e. Aux niveaux 1–2, ce bonus s\u0027ajoute en dégâts de Force ; au niveau 3, il suit l\u0027effet de votre \u003cstrong\u003eDeck\u003c/strong\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Croupier 1",
+                   "identifier":  "coup-de-main"
+               },
+    "type":  "feat",
+    "img":  "icons/sundries/gaming/playing-cards.webp",
+    "folder":  "fldCrpBase000001"
+}

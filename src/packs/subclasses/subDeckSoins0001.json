@@ -1,0 +1,73 @@
+{
+  "_id": "subDeckSoins0001",
+  "name": "Deck Soins (Cœurs / Grâce)",
+  "type": "subclass",
+  "img": "icons/magic/holy/prayer-hands-glowing-yellow.webp",
+  "system": {
+    "description": {
+      "value": "<p>Un Croupier bienveillant qui transmute chaque combinaison en vitalité. Ce Deck convertit <code>Mult. × Mod. CHA</code> en <strong>PV soignés</strong> (l'excédent devient des <strong>PV temporaires</strong>) et purifie les états préjudiciables sur les grosses mains.</p>",
+      "chat": ""
+    },
+    "identifier": "deck-soins",
+    "classIdentifier": "croupier",
+    "spellcasting": {
+      "progression": "none",
+      "ability": "cha"
+    },
+    "advancement": [
+      {
+        "_id": "advSoiGrnt000003",
+        "type": "ItemGrant",
+        "level": 3,
+        "title": "Grâce du Cœur",
+        "icon": "icons/svg/heal.svg",
+        "configuration": {
+          "items": [{ "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpSoiFeat000003", "optional": false }],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "advSoiGrnt000006",
+        "type": "ItemGrant",
+        "level": 6,
+        "title": "Purification Cardiaque",
+        "icon": "icons/svg/regen.svg",
+        "configuration": {
+          "items": [{ "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpSoiFeat000006", "optional": false }],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "advSoiGrnt000010",
+        "type": "ItemGrant",
+        "level": 10,
+        "title": "Battement Partagé",
+        "icon": "icons/svg/heal.svg",
+        "configuration": {
+          "items": [{ "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpSoiFeat000010", "optional": false }],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "advSoiGrnt000014",
+        "type": "ItemGrant",
+        "level": 14,
+        "title": "Miracle Royal",
+        "icon": "icons/magic/holy/prayer-hands-glowing-yellow.webp",
+        "configuration": {
+          "items": [{ "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpSoiFeat000014", "optional": false }],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      }
+    ]
+  },
+  "effects": []
+}

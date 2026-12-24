@@ -1,0 +1,25 @@
+{
+    "name":  "Singularité du Chaos",
+    "effects":  [
+
+                ],
+    "_id":  "crpMagFeat000014",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eEn dépensant \u003cstrong\u003e2 Charges de Deck\u003c/strong\u003e sur un \u003cstrong\u003eFull ou mieux\u003c/strong\u003e (1 Charge sur Quinte Flush), appliquez \u003cstrong\u003edeux effets d\u0027enseigne\u003c/strong\u003e simultanément et ignorez les résistances élémentaires (les immunités deviennent des résistances).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Deck Magie 14",
+                   "identifier":  "singularite-du-chaos"
+               },
+    "type":  "feat",
+    "img":  "icons/svg/aura.svg",
+    "folder":  "fldCrpMagie00001"
+}

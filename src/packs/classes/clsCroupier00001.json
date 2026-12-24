@@ -1,0 +1,383 @@
+{
+  "_id": "clsCroupier00001",
+  "name": "Croupier",
+  "type": "class",
+  "img": "icons/sundries/gaming/playing-cards.webp",
+  "system": {
+    "description": {
+      "value": "<p><em>« La chance n'existe pas. Il n'y a que les probabilités… et celui qui tient le sabot. »</em></p><p>Combattant et lanceur opportuniste basé sur le <strong>Charisme</strong> et la <strong>Dextérité</strong>. Le Croupier manipule un sabot enchanté de <strong>52 cartes</strong> (main permanente de 5 cartes, reshuffle automatique anti-triche) : après son attaque, il joue 1 à 5 cartes pour former une main de poker qui multiplie son modificateur de Charisme selon son <strong>Deck</strong> (sous-classe choisie au niveau 3) et ses <strong>Jokers</strong> équipés.</p><h3>Boucle de jeu</h3><ol><li>Vous disposez toujours d'une main de <strong>5 cartes</strong> tirées d'un sabot de 52 cartes.</li><li>Effectuez d'abord votre <strong>attaque</strong> (arme ou action de Deck).</li><li>Après l'attaque, sélectionnez <strong>1 à 5 cartes</strong> pour jouer une main de poker et appliquer <code>min(Mult. main + Jokers, Plafond) × Mod. CHA + Jetons Jokers</code>.</li><li>Toutes les cartes jouées ou défaussées retournent <strong>immédiatement dans le sabot de 52 cartes</strong>, remélangé aléatoirement avant de repiocher à 5 cartes.</li></ol>",
+      "chat": ""
+    },
+    "identifier": "croupier",
+    "hd": {
+      "denomination": "d8",
+      "spent": 0,
+      "additional": ""
+    },
+    "levels": 1,
+    "primaryAbility": {
+      "value": ["cha", "dex"],
+      "all": false
+    },
+    "spellcasting": {
+      "progression": "none",
+      "ability": "cha"
+    },
+    "startingEquipment": [],
+    "wealth": "4d4 * 10",
+    "advancement": [
+      {
+        "_id": "advCrpHP00000001",
+        "type": "HitPoints",
+        "title": "Points de vie",
+        "icon": "systems/dnd5e/icons/svg/hit-points.svg",
+        "configuration": {},
+        "value": {}
+      },
+      {
+        "_id": "advCrpSave000001",
+        "type": "Trait",
+        "level": 1,
+        "title": "Jets de sauvegarde",
+        "configuration": {
+          "allowReplacements": false,
+          "mode": "default",
+          "grants": ["saves:dex", "saves:cha"],
+          "choices": []
+        },
+        "value": {}
+      },
+      {
+        "_id": "advCrpProf000001",
+        "type": "Trait",
+        "level": 1,
+        "title": "Maîtrises d'armures, d'armes et d'outils",
+        "configuration": {
+          "allowReplacements": false,
+          "mode": "default",
+          "grants": [
+            "armor:lgt",
+            "weapons:sim",
+            "weapons:mar:rapier",
+            "weapons:mar:shortsword",
+            "weapons:mar:longsword",
+            "tool:card"
+          ],
+          "choices": []
+        },
+        "value": {}
+      },
+      {
+        "_id": "advCrpSkil000001",
+        "type": "Trait",
+        "level": 1,
+        "title": "Compétences de classe",
+        "configuration": {
+          "allowReplacements": false,
+          "mode": "default",
+          "grants": [],
+          "choices": [
+            {
+              "count": 3,
+              "pool": [
+                "skills:acr",
+                "skills:arc",
+                "skills:ste",
+                "skills:slt",
+                "skills:itm",
+                "skills:ins",
+                "skills:inv",
+                "skills:prc",
+                "skills:per",
+                "skills:dec"
+              ]
+            }
+          ]
+        },
+        "value": {}
+      },
+      {
+        "_id": "advCrpScMult0001",
+        "type": "ScaleValue",
+        "title": "Plafond de Multiplicateur",
+        "icon": "icons/sundries/gaming/playing-cards.webp",
+        "configuration": {
+          "identifier": "mult-cap",
+          "type": "number",
+          "distance": { "units": "" },
+          "scale": {
+            "1": { "value": 2 },
+            "5": { "value": 3 },
+            "11": { "value": 4 },
+            "17": { "value": 5 }
+          }
+        },
+        "value": {}
+      },
+      {
+        "_id": "advCrpScDisc0001",
+        "type": "ScaleValue",
+        "title": "Charges de Défausse",
+        "icon": "icons/sundries/gaming/dice-pair-white-green.webp",
+        "configuration": {
+          "identifier": "defausses",
+          "type": "number",
+          "distance": { "units": "" },
+          "scale": {
+            "1": { "value": 2 },
+            "5": { "value": 3 },
+            "9": { "value": 4 },
+            "13": { "value": 5 },
+            "17": { "value": 6 }
+          }
+        },
+        "value": {}
+      },
+      {
+        "_id": "advCrpScDeck0001",
+        "type": "ScaleValue",
+        "title": "Charges de Deck",
+        "icon": "icons/magic/symbols/rune-sigil-red.webp",
+        "configuration": {
+          "identifier": "charges-deck",
+          "type": "number",
+          "distance": { "units": "" },
+          "scale": {
+            "3": { "value": 2 },
+            "6": { "value": 3 },
+            "10": { "value": 4 },
+            "14": { "value": 5 },
+            "18": { "value": 6 }
+          }
+        },
+        "value": {}
+      },
+      {
+        "_id": "advCrpScJokr0001",
+        "type": "ScaleValue",
+        "title": "Slots de Jokers",
+        "icon": "icons/svg/aura.svg",
+        "configuration": {
+          "identifier": "slots-jokers",
+          "type": "number",
+          "distance": { "units": "" },
+          "scale": {
+            "2": { "value": 1 },
+            "6": { "value": 2 },
+            "11": { "value": 3 },
+            "15": { "value": 4 },
+            "18": { "value": 5 }
+          }
+        },
+        "value": {}
+      },
+      {
+        "_id": "advCrpGrnt000001",
+        "type": "ItemGrant",
+        "level": 1,
+        "title": "Capacités de niveau 1",
+        "icon": "icons/sundries/gaming/playing-cards.webp",
+        "configuration": {
+          "items": [
+            { "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpFeat000000001", "optional": false },
+            { "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpFeat000000002", "optional": false },
+            { "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpFeat000000003", "optional": false },
+            { "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpFeat000000004", "optional": false }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "advCrpGrnt000002",
+        "type": "ItemGrant",
+        "level": 2,
+        "title": "Capacités de niveau 2",
+        "icon": "icons/svg/eye.svg",
+        "configuration": {
+          "items": [
+            { "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpFeat000000005", "optional": false },
+            { "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpFeat000000006", "optional": false }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "advCrpSubc000003",
+        "type": "Subclass",
+        "level": 3,
+        "title": "Deck du Croupier (Sous-classe)",
+        "icon": "icons/sundries/gaming/playing-cards.webp",
+        "configuration": {},
+        "value": {}
+      },
+      {
+        "_id": "advCrpASI0000004",
+        "type": "AbilityScoreImprovement",
+        "level": 4,
+        "title": "Amélioration de caractéristiques",
+        "icon": "icons/magic/symbols/triangle-glowing-green.webp",
+        "configuration": { "cap": 2, "fixed": {}, "locked": [], "max": 20, "points": 2, "recommendation": null },
+        "value": {}
+      },
+      {
+        "_id": "advCrpGrnt000005",
+        "type": "ItemGrant",
+        "level": 5,
+        "title": "Attaque supplémentaire",
+        "icon": "icons/svg/sword.svg",
+        "configuration": {
+          "items": [
+            { "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpFeat000000007", "optional": false }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "advCrpGrnt000007",
+        "type": "ItemGrant",
+        "level": 7,
+        "title": "Esquive du Joueur",
+        "icon": "icons/svg/wing.svg",
+        "configuration": {
+          "items": [
+            { "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpFeat000000008", "optional": false }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "advCrpASI0000008",
+        "type": "AbilityScoreImprovement",
+        "level": 8,
+        "title": "Amélioration de caractéristiques",
+        "icon": "icons/magic/symbols/triangle-glowing-green.webp",
+        "configuration": { "cap": 2, "fixed": {}, "locked": [], "max": 20, "points": 2, "recommendation": null },
+        "value": {}
+      },
+      {
+        "_id": "advCrpGrnt000009",
+        "type": "ItemGrant",
+        "level": 9,
+        "title": "Main Chaude",
+        "icon": "icons/svg/fire.svg",
+        "configuration": {
+          "items": [
+            { "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpFeat000000009", "optional": false }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "advCrpASI0000012",
+        "type": "AbilityScoreImprovement",
+        "level": 12,
+        "title": "Amélioration de caractéristiques",
+        "icon": "icons/magic/symbols/triangle-glowing-green.webp",
+        "configuration": { "cap": 2, "fixed": {}, "locked": [], "max": 20, "points": 2, "recommendation": null },
+        "value": {}
+      },
+      {
+        "_id": "advCrpGrnt000013",
+        "type": "ItemGrant",
+        "level": 13,
+        "title": "Mise Doublée",
+        "icon": "icons/svg/combat.svg",
+        "configuration": {
+          "items": [
+            { "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpFeat000000010", "optional": false }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "advCrpSave000015",
+        "type": "Trait",
+        "level": 15,
+        "title": "Sang-Froid (JS Sagesse)",
+        "configuration": {
+          "allowReplacements": false,
+          "mode": "default",
+          "grants": ["saves:wis"],
+          "choices": []
+        },
+        "value": {}
+      },
+      {
+        "_id": "advCrpGrnt000015",
+        "type": "ItemGrant",
+        "level": 15,
+        "title": "Sang-Froid",
+        "icon": "icons/svg/shield.svg",
+        "configuration": {
+          "items": [
+            { "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpFeat000000011", "optional": false }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "advCrpASI0000016",
+        "type": "AbilityScoreImprovement",
+        "level": 16,
+        "title": "Amélioration de caractéristiques",
+        "icon": "icons/magic/symbols/triangle-glowing-green.webp",
+        "configuration": { "cap": 2, "fixed": {}, "locked": [], "max": 20, "points": 2, "recommendation": null },
+        "value": {}
+      },
+      {
+        "_id": "advCrpGrnt000018",
+        "type": "ItemGrant",
+        "level": 18,
+        "title": "Main de Maître",
+        "icon": "icons/sundries/gaming/playing-cards.webp",
+        "configuration": {
+          "items": [
+            { "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpFeat000000012", "optional": false }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "advCrpASI0000019",
+        "type": "AbilityScoreImprovement",
+        "level": 19,
+        "title": "Don Épique / Amélioration",
+        "icon": "icons/magic/symbols/triangle-glowing-green.webp",
+        "configuration": { "cap": 2, "fixed": {}, "locked": [], "max": 20, "points": 2, "recommendation": null },
+        "value": {}
+      },
+      {
+        "_id": "advCrpGrnt000020",
+        "type": "ItemGrant",
+        "level": 20,
+        "title": "Tapis ! (All-In)",
+        "icon": "icons/svg/upgrade.svg",
+        "configuration": {
+          "items": [
+            { "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpFeat000000013", "optional": false }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      }
+    ]
+  },
+  "effects": []
+}

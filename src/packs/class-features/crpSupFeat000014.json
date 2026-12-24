@@ -1,0 +1,25 @@
+{
+    "name":  "Maître de la Table",
+    "effects":  [
+
+                ],
+    "_id":  "crpSupFeat000014",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eEn \u003cstrong\u003eRéaction\u003c/strong\u003e (1 Charge de Deck) lorsqu\u0027une créature à 18 m effectue un jet de d20, jouez 1 carte de votre main (renvoyée au sabot + reshuffle) pour ajouter ou soustraire \u003ccode\u003emin(5, ⌈valeur/2⌉)\u003c/code\u003e au résultat.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Deck Support 14",
+                   "identifier":  "maitre-de-la-table"
+               },
+    "type":  "feat",
+    "img":  "icons/sundries/gaming/playing-cards.webp",
+    "folder":  "fldCrpSuppt00001"
+}

@@ -1,0 +1,25 @@
+{
+    "name":  "Attaque supplémentaire",
+    "effects":  [
+
+                ],
+    "_id":  "crpFeat000000007",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eVous pouvez attaquer \u003cstrong\u003edeux fois\u003c/strong\u003e au lieu d\u0027une lorsque vous effectuez l\u0027action Attaquer durant votre tour (les Decks Magie et Soins peuvent remplacer une attaque par leur action signature de Deck). Vous ne jouez toujours qu\u0027une seule main de poker par tour, sauf utilisation de \u003cem\u003eMise Doublée\u003c/em\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Croupier 5",
+                   "identifier":  "attaque-supplementaire"
+               },
+    "type":  "feat",
+    "img":  "icons/svg/sword.svg",
+    "folder":  "fldCrpBase000001"
+}

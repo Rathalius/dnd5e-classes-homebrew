@@ -1,0 +1,25 @@
+{
+    "name":  "Coup d\u0027Œil du Croupier",
+    "effects":  [
+
+                ],
+    "_id":  "crpFeat000000006",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eAjoutez votre \u003cstrong\u003eModificateur de Charisme\u003c/strong\u003e à vos jets d\u0027Initiative. Vous bénéficiez également de l\u0027\u003cstrong\u003eAvantage\u003c/strong\u003e aux tests d\u0027Intuition et d\u0027Escamotage liés aux jeux de hasard, aux bluffs ou aux objets dissimulés.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Croupier 2",
+                   "identifier":  "coup-doeil-croupier"
+               },
+    "type":  "feat",
+    "img":  "icons/svg/eye.svg",
+    "folder":  "fldCrpBase000001"
+}

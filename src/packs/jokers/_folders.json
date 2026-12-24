@@ -1,0 +1,26 @@
+[
+    {
+        "name":  "Jokers Communs",
+        "color":  "#475569",
+        "_id":  "fldJkrCom0000001",
+        "type":  "Item",
+        "sorting":  "m",
+        "folder":  null
+    },
+    {
+        "name":  "Jokers Peu communs",
+        "color":  "#15803d",
+        "_id":  "fldJkrUnc0000001",
+        "type":  "Item",
+        "sorting":  "m",
+        "folder":  null
+    },
+    {
+        "name":  "Jokers Rares",
+        "color":  "#b91c1c",
+        "_id":  "fldJkrRar0000001",
+        "type":  "Item",
+        "sorting":  "m",
+        "folder":  null
+    }
+]

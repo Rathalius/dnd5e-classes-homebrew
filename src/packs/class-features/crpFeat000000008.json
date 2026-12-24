@@ -1,0 +1,25 @@
+{
+    "name":  "Esquive du Joueur",
+    "effects":  [
+
+                ],
+    "_id":  "crpFeat000000008",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eEn \u003cstrong\u003eRéaction\u003c/strong\u003e lorsqu\u0027une attaque vous touche ou que vous subissez un effet exigeant un jet de sauvegarde de Dextérité, vous pouvez défausser gratuitement \u003cstrong\u003e1 carte\u003c/strong\u003e de votre main (renvoyée au sabot + reshuffle) pour réduire les dégâts subis de \u003cstrong\u003emoitié\u003c/strong\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Croupier 7",
+                   "identifier":  "esquive-du-joueur"
+               },
+    "type":  "feat",
+    "img":  "icons/svg/wing.svg",
+    "folder":  "fldCrpBase000001"
+}

@@ -1,0 +1,48 @@
+{
+    "name":  "Sabot du Croupier",
+    "effects":  [
+
+                ],
+    "_id":  "crpFeat000000001",
+    "system":  {
+                   "activities":  {
+                                      "actCrpSabot00001":  {
+                                                               "roll":  {
+                                                                            "formula":  "",
+                                                                            "name":  "",
+                                                                            "prompt":  false,
+                                                                            "visible":  false
+                                                                        },
+                                                               "name":  "Ouvrir la Table du Croupier",
+                                                               "_id":  "actCrpSabot00001",
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "type":  "utility",
+                                                               "activation":  {
+                                                                                  "condition":  "Après une attaque (1×/tour)",
+                                                                                  "value":  null,
+                                                                                  "type":  "special"
+                                                                              }
+                                                           }
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eVous disposez d\u0027une main permanente de \u003cstrong\u003e5 cartes\u003c/strong\u003e tirées d\u0027un sabot enchanté de \u003cstrong\u003e52 cartes\u003c/strong\u003e (♠ ♥ ♦ ♣, 2 à As), visible par vous et le MJ.\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eRègle anti-triche :\u003c/strong\u003e Dès que des cartes sont jouées ou défaussées, elles retournent \u003cstrong\u003eimmédiatement dans le sabot de 52 cartes\u003c/strong\u003e, qui est aussitôt remélangé (Fisher-Yates) avant de repiocher jusqu\u0027à 5 cartes. Cliquez sur \u003cem\u003eUtiliser\u003c/em\u003e pour ouvrir la \u003cstrong\u003eTable du Croupier\u003c/strong\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Croupier 1",
+                   "identifier":  "sabot-du-croupier"
+               },
+    "type":  "feat",
+    "img":  "icons/sundries/gaming/playing-cards.webp",
+    "folder":  "fldCrpBase000001"
+}

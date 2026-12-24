@@ -15,6 +15,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run unit tests
+        run: node tests/poker-engine.test.mjs
+
+      - name: Install classic-level for LevelDB compendium compilation
+        run: npm install --no-save classic-level
+
+      - name: Compile Foundry VTT LevelDB Compendium Packs
+        run: |
+          node tools/compile-pack.mjs src/packs/classes packs/classes
+          node tools/compile-pack.mjs src/packs/subclasses packs/subclasses
+          node tools/compile-pack.mjs src/packs/class-features packs/class-features
+          node tools/compile-pack.mjs src/packs/jokers packs/jokers
+
       - name: Prepare module.json for tag
         run: |
           TAG="${GITHUB_REF_NAME}"
@@ -28,7 +46,7 @@ jobs:
 
       - name: Package module.zip
         run: |
-          zip -r module.zip module.json scripts/ templates/ styles/ lang/ macros/ docs/
+          zip -r module.zip module.json packs/ scripts/ templates/ styles/ lang/ macros/ docs/
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2

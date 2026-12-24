@@ -1,0 +1,73 @@
+{
+  "_id": "subDeckSuppt0001",
+  "name": "Deck Support (Atouts / Contrôle)",
+  "type": "subclass",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "description": {
+      "value": "<p>Un maître tacticien qui distribue des atouts à son équipe et sabote les jets adverses. Ce Deck convertit vos mains de poker en <strong>bonus de CA temporaire</strong>, <strong>Avantage</strong>, <strong>malus ennemis</strong> et <strong>repositionnement tactique</strong> sans attaque d'opportunité.</p>",
+      "chat": ""
+    },
+    "identifier": "deck-support",
+    "classIdentifier": "croupier",
+    "spellcasting": {
+      "progression": "none",
+      "ability": "cha"
+    },
+    "advancement": [
+      {
+        "_id": "advSupGrnt000003",
+        "type": "ItemGrant",
+        "level": 3,
+        "title": "Atout Tactique",
+        "icon": "icons/svg/shield.svg",
+        "configuration": {
+          "items": [{ "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpSupFeat000003", "optional": false }],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "advSupGrnt000006",
+        "type": "ItemGrant",
+        "level": 6,
+        "title": "Redistribution",
+        "icon": "icons/svg/wing.svg",
+        "configuration": {
+          "items": [{ "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpSupFeat000006", "optional": false }],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "advSupGrnt000010",
+        "type": "ItemGrant",
+        "level": 10,
+        "title": "Coup de Bluff",
+        "icon": "icons/svg/daze.svg",
+        "configuration": {
+          "items": [{ "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpSupFeat000010", "optional": false }],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      },
+      {
+        "_id": "advSupGrnt000014",
+        "type": "ItemGrant",
+        "level": 14,
+        "title": "Maître de la Table",
+        "icon": "icons/sundries/gaming/playing-cards.webp",
+        "configuration": {
+          "items": [{ "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpSupFeat000014", "optional": false }],
+          "optional": false,
+          "spell": null
+        },
+        "value": {}
+      }
+    ]
+  },
+  "effects": []
+}

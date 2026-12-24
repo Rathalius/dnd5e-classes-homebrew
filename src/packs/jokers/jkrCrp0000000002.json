@@ -1,0 +1,25 @@
+{
+    "name":  "Joker Joyeux",
+    "effects":  [
+
+                ],
+    "_id":  "jkrCrp0000000002",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eRareté :\u003c/strong\u003e Commun\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eEffet (gauche → droite) :\u003c/strong\u003e +1 au multiplicateur si la main est au moins une Paire.\u003c/p\u003e\u003cp\u003e\u003cem\u003eÉquipez ce Joker dans la Table du Croupier (bouton ⚙️ Configurer Deck \u0026amp; Jokers).\u003c/em\u003e\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Croupier — Joker (Commun)",
+                   "identifier":  "joker-joyeux"
+               },
+    "type":  "feat",
+    "img":  "icons/sundries/gaming/playing-cards.webp",
+    "folder":  "fldJkrCom0000001"
+}

@@ -1,0 +1,25 @@
+{
+    "name":  "Mise Doublée (Double Down)",
+    "effects":  [
+
+                ],
+    "_id":  "crpFeat000000010",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eUne fois par \u003cstrong\u003eRepos court ou long\u003c/strong\u003e, après avoir résolu une deuxième attaque durant votre tour, vous pouvez immédiatement jouer une \u003cstrong\u003eseconde main de poker\u003c/strong\u003e dans ce même tour (après le reshuffle et la repioche de la première main).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Croupier 13",
+                   "identifier":  "mise-doublee"
+               },
+    "type":  "feat",
+    "img":  "icons/svg/combat.svg",
+    "folder":  "fldCrpBase000001"
+}

@@ -1,0 +1,25 @@
+{
+    "name":  "Sang-Froid",
+    "effects":  [
+
+                ],
+    "_id":  "crpFeat000000011",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eVotre maîtrise émotionnelle à la table de jeu vous rend imperméable aux manipulations mentales : vous gagnez la maîtrise des jets de sauvegarde de \u003cstrong\u003eSagesse\u003c/strong\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Croupier 15",
+                   "identifier":  "sang-froid"
+               },
+    "type":  "feat",
+    "img":  "icons/svg/shield.svg",
+    "folder":  "fldCrpBase000001"
+}

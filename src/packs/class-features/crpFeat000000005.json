@@ -1,0 +1,25 @@
+{
+    "name":  "Reliques de Joker",
+    "effects":  [
+
+                ],
+    "_id":  "crpFeat000000005",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eVous pouvez harmoniser et équiper des \u003cstrong\u003eJokers\u003c/strong\u003e dans vos slots dédiés : \u003cstrong\u003e1\u003c/strong\u003e (niv. 2), \u003cstrong\u003e2\u003c/strong\u003e (niv. 6), \u003cstrong\u003e3\u003c/strong\u003e (niv. 11), \u003cstrong\u003e4\u003c/strong\u003e (niv. 15), \u003cstrong\u003e5\u003c/strong\u003e (niv. 18).\u003c/p\u003e\u003cp\u003eLes Jokers se déclenchent \u003cstrong\u003estrictement de gauche à droite\u003c/strong\u003e lorsque vous jouez une main. Vous pouvez échanger 1 Joker (ou réordonner vos Jokers) lors d\u0027un Repos court, et tous les réorganiser lors d\u0027un Repos long.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Croupier 2",
+                   "identifier":  "reliques-de-joker"
+               },
+    "type":  "feat",
+    "img":  "icons/svg/aura.svg",
+    "folder":  "fldCrpBase000001"
+}

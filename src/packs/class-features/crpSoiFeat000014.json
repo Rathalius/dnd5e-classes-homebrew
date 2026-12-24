@@ -1,0 +1,25 @@
+{
+    "name":  "Miracle Royal",
+    "effects":  [
+
+                ],
+    "_id":  "crpSoiFeat000014",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eEn dépensant \u003cstrong\u003e2 Charges de Deck\u003c/strong\u003e sur un \u003cstrong\u003eFull, Carré ou Quinte Flush\u003c/strong\u003e, le soin s\u0027applique intégralement à jusqu\u0027à \u003cstrong\u003e4 alliés\u003c/strong\u003e à 9 m et retire jusqu\u0027à \u003cstrong\u003e2 états\u003c/strong\u003e (incluant \u003cem\u003eÉtourdi\u003c/em\u003e ou 1 niveau d\u0027\u003cem\u003eÉpuisement\u003c/em\u003e).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Deck Soins 14",
+                   "identifier":  "miracle-royal"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/holy/prayer-hands-glowing-yellow.webp",
+    "folder":  "fldCrpSoins00001"
+}

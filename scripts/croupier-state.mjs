@@ -17,13 +17,44 @@ export const FLAG_KEY = "croupierState";
 export const HAND_SIZE = 5;
 
 /**
+ * Vérifie si l'acteur possède la classe Croupier.
+ * @param {Actor} actor
+ * @returns {boolean}
+ */
+export function hasCroupierClass(actor) {
+  return Boolean(
+    actor?.items?.find(
+      i => i.type === "class" && (i.system?.identifier === "croupier" || /croupier|joker/i.test(i.name ?? ""))
+    )
+  );
+}
+
+/**
+ * Détecte automatiquement le Deck actif à partir de la sous-classe équipée sur l'acteur.
+ * @param {Actor} actor
+ * @returns {string|null} "melee" | "magie" | "support" | "soins" | null
+ */
+export function detectDeckFromSubclass(actor) {
+  const sub = actor?.items?.find(
+    i => i.type === "subclass" && (i.system?.classIdentifier === "croupier" || /deck/i.test(i.name ?? ""))
+  );
+  if (!sub) return null;
+  const id = (sub.system?.identifier || sub.name || "").toLowerCase();
+  if (id.includes("melee") || id.includes("mêlée") || id.includes("lames")) return "melee";
+  if (id.includes("magie") || id.includes("arcane") || id.includes("chaos")) return "magie";
+  if (id.includes("support") || id.includes("atout") || id.includes("contrôle")) return "support";
+  if (id.includes("soin") || id.includes("cœur") || id.includes("coeur") || id.includes("grâce")) return "soins";
+  return null;
+}
+
+/**
  * Détermine le niveau de Croupier de l'acteur (ou niveau global par défaut).
  * @param {Actor} actor
  * @returns {number}
  */
 export function getActorCroupierLevel(actor) {
   const croupierClass = actor?.items?.find(
-    i => i.type === "class" && /croupier|joker/i.test(i.name ?? "")
+    i => i.type === "class" && (i.system?.identifier === "croupier" || /croupier|joker/i.test(i.name ?? ""))
   );
   if (croupierClass?.system?.levels) return croupierClass.system.levels;
   return actor?.system?.details?.level ?? 1;
@@ -70,18 +101,21 @@ export async function getOrInitState(actor) {
   const level = getActorCroupierLevel(actor);
   const prog = getProgressionForLevel(level);
 
+  const detectedDeck = detectDeckFromSubclass(actor);
+
   if (!state || !Array.isArray(state.hand) || !Array.isArray(state.deck) || state.hand.length + state.deck.length !== 52) {
-    state = buildInitialState(level, state?.selectedDeck ?? (level >= 3 ? "melee" : "none"));
+    state = buildInitialState(level, detectedDeck ?? state?.selectedDeck ?? "none");
     await actor.setFlag(MODULE_ID, FLAG_KEY, state);
     return state;
   }
 
-  // Synchronise les plafonds si le personnage a pris un niveau
+  // Synchronise les plafonds et la sous-classe (Deck) si le personnage a pris un niveau
   const needsSync =
     state.multCap !== prog.multCap ||
     state.jokerSlots !== prog.jokerSlots ||
     state.discardCharges.max !== prog.discardMax ||
-    state.deckCharges.max !== prog.deckChargesMax;
+    state.deckCharges.max !== prog.deckChargesMax ||
+    (detectedDeck && state.selectedDeck !== detectedDeck);
 
   if (needsSync) {
     state = foundry.utils.deepClone(state);
@@ -91,6 +125,7 @@ export async function getOrInitState(actor) {
     state.discardCharges.value = Math.min(state.discardCharges.value, prog.discardMax);
     state.deckCharges.max = prog.deckChargesMax;
     state.deckCharges.value = Math.min(state.deckCharges.value, prog.deckChargesMax);
+    if (detectedDeck) state.selectedDeck = detectedDeck;
     if (state.equippedJokers.length > prog.jokerSlots) {
       state.equippedJokers = state.equippedJokers.slice(0, prog.jokerSlots);
     }

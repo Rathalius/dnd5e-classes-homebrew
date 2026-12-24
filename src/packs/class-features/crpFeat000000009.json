@@ -1,0 +1,25 @@
+{
+    "name":  "Main Chaude",
+    "effects":  [
+
+                ],
+    "_id":  "crpFeat000000009",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eUne fois par \u003cstrong\u003eRepos court ou long\u003c/strong\u003e, lorsque vous jouez une main de poker, vous pouvez déclarer qu\u0027une carte de votre main agit comme une \u003cstrong\u003eCarte Sauvage\u003c/strong\u003e (valeur et enseigne libres) afin de compléter une combinaison supérieure.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Croupier 9",
+                   "identifier":  "main-chaude"
+               },
+    "type":  "feat",
+    "img":  "icons/svg/fire.svg",
+    "folder":  "fldCrpBase000001"
+}
