@@ -1,5 +1,7 @@
 /**
- * HUD ApplicationV2 flottant pour la classe Fiel-Lame (D&D 5.5 / Devil May Cry).
+ * HUDs ApplicationV2 séparés pour la classe Fiel-Lame (D&D 5.5 / Devil May Cry) :
+ * - FielLameHUD (Note de Style D → SSS, anti-spam, critique, Provocation)
+ * - FielLameDTHUD (Jauge de Runes DT cliquable, Activer/Couper DT, SDT, ressource de Voie)
  */
 
 import {
@@ -10,6 +12,7 @@ import {
   VIRTUOSE_STANCES,
   getActorFielLameLevel,
   getOrInitFielLameState,
+  syncDevilTriggerItemUses,
   registerStyledAttack,
   triggerTaunt,
   toggleDevilTrigger,
@@ -20,6 +23,9 @@ import { playStyleRankSound } from "./fl-audio.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
+/**
+ * 1) HUD Note de Style (D → SSS)
+ */
 export class FielLameHUD extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(actor, options = {}) {
     super(options);
@@ -27,42 +33,32 @@ export class FielLameHUD extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static DEFAULT_OPTIONS = {
-    id: "fiel-lame-hud",
+    id: "fiel-lame-style-hud",
     classes: ["dnd5e-classes-homebrew", "fiel-lame-hud"],
     window: {
-      title: "⚔️ Jauge de Style — Fiel-Lame",
-      icon: "fa-solid fa-fire-flame-curved",
+      title: "⚔️ Note de Style — Fiel-Lame",
+      icon: "fa-solid fa-bolt",
       resizable: true
     },
-    position: {
-      width: 460,
-      height: "auto"
-    },
+    position: { width: 390, height: "auto" },
     actions: {
       declareAttack: FielLameHUD.#onDeclareAttack,
       taunt: FielLameHUD.#onTaunt,
-      toggleDT: FielLameHUD.#onToggleDT,
-      activateSDT: FielLameHUD.#onActivateSDT,
-      clickRune: FielLameHUD.#onClickRune,
-      setStance: FielLameHUD.#onSetStance,
-      adjustResource: FielLameHUD.#onAdjustResource,
-      readGrimoire: FielLameHUD.#onReadGrimoire,
-      announceStyle: FielLameHUD.#onAnnounceStyle
+      announceStyle: FielLameHUD.#onAnnounceStyle,
+      openDTHud: FielLameHUD.#onOpenDTHud
     }
   };
 
   static PARTS = {
-    main: {
-      template: `modules/${MODULE_ID}/templates/fiel-lame-hud.hbs`
-    }
+    main: { template: `modules/${MODULE_ID}/templates/fiel-lame-style-hud.hbs` }
   };
 
   get id() {
-    return `fiel-lame-hud-${this.actor?.id ?? "default"}`;
+    return `fiel-lame-style-hud-${this.actor?.id ?? "default"}`;
   }
 
   get title() {
-    return `⚔️ Fiel-Lame — ${this.actor?.name ?? "Acteur"}`;
+    return `⚔️ Style — ${this.actor?.name ?? "Fiel-Lame"}`;
   }
 
   async _prepareContext(_options) {
@@ -72,19 +68,6 @@ export class FielLameHUD extends HandlebarsApplicationMixin(ApplicationV2) {
     const rankInfo = STYLE_RANKS[state.styleRank] ?? STYLE_RANKS[0];
     const pathInfo = FIEL_LAME_PATHS[state.selectedPath] ?? FIEL_LAME_PATHS.none;
 
-    const runes = [];
-    for (let i = 1; i <= state.dtMax; i++) {
-      runes.push({
-        index: i,
-        filled: i <= state.dtCurrent
-      });
-    }
-
-    const stances = Object.values(VIRTUOSE_STANCES).map(s => ({
-      ...s,
-      active: state.activeStance === s.id
-    }));
-
     return {
       actorName: this.actor.name,
       level,
@@ -92,14 +75,6 @@ export class FielLameHUD extends HandlebarsApplicationMixin(ApplicationV2) {
       state,
       rankInfo,
       pathInfo,
-      runes,
-      stances,
-      isVirtuose: state.selectedPath === "virtuose",
-      isNeant: state.selectedPath === "neant",
-      isCatalyseur: state.selectedPath === "catalyseur",
-      isGrimoire: state.selectedPath === "grimoire",
-      canToggleDT: state.dtActive || state.dtCurrent >= 3,
-      canActivateSDT: prog.hasSdt && state.dtCurrent >= 10 && state.sdtTurnsRemaining === 0,
       freeSwapsLabel: prog.freeSwaps === Infinity ? "Illimités" : `${prog.freeSwaps}/tour`
     };
   }
@@ -175,6 +150,90 @@ export class FielLameHUD extends HandlebarsApplicationMixin(ApplicationV2) {
     this.render({ force: false });
   }
 
+  static async #onAnnounceStyle() {
+    const state = await getOrInitFielLameState(this.actor);
+    await playStyleRankSound(state.styleRank);
+  }
+
+  static #onOpenDTHud() {
+    game.modules.get(MODULE_ID)?.api?.fielLame?.openDTHUD?.(this.actor);
+  }
+}
+
+/**
+ * 2) HUD Devil Trigger (DT / SDT + Ressource de Voie)
+ */
+export class FielLameDTHUD extends HandlebarsApplicationMixin(ApplicationV2) {
+  constructor(actor, options = {}) {
+    super(options);
+    this.actor = actor;
+  }
+
+  static DEFAULT_OPTIONS = {
+    id: "fiel-lame-dt-hud",
+    classes: ["dnd5e-classes-homebrew", "fiel-lame-hud"],
+    window: {
+      title: "🔥 Devil Trigger — Fiel-Lame",
+      icon: "fa-solid fa-fire-flame-curved",
+      resizable: true
+    },
+    position: { width: 390, height: "auto" },
+    actions: {
+      toggleDT: FielLameDTHUD.#onToggleDT,
+      activateSDT: FielLameDTHUD.#onActivateSDT,
+      clickRune: FielLameDTHUD.#onClickRune,
+      setStance: FielLameDTHUD.#onSetStance,
+      adjustResource: FielLameDTHUD.#onAdjustResource,
+      readGrimoire: FielLameDTHUD.#onReadGrimoire,
+      openStyleHud: FielLameDTHUD.#onOpenStyleHud
+    }
+  };
+
+  static PARTS = {
+    main: { template: `modules/${MODULE_ID}/templates/fiel-lame-dt-hud.hbs` }
+  };
+
+  get id() {
+    return `fiel-lame-dt-hud-${this.actor?.id ?? "default"}`;
+  }
+
+  get title() {
+    return `🔥 Devil Trigger — ${this.actor?.name ?? "Fiel-Lame"}`;
+  }
+
+  async _prepareContext(_options) {
+    const state = await getOrInitFielLameState(this.actor);
+    const level = getActorFielLameLevel(this.actor);
+    const prog = getFielLameProgression(level);
+    const pathInfo = FIEL_LAME_PATHS[state.selectedPath] ?? FIEL_LAME_PATHS.none;
+
+    const runes = [];
+    for (let i = 1; i <= state.dtMax; i++) {
+      runes.push({ index: i, filled: i <= state.dtCurrent });
+    }
+
+    const stances = Object.values(VIRTUOSE_STANCES).map(s => ({
+      ...s,
+      active: state.activeStance === s.id
+    }));
+
+    return {
+      actorName: this.actor.name,
+      level,
+      prog,
+      state,
+      pathInfo,
+      runes,
+      stances,
+      isVirtuose: state.selectedPath === "virtuose",
+      isNeant: state.selectedPath === "neant",
+      isCatalyseur: state.selectedPath === "catalyseur",
+      isGrimoire: state.selectedPath === "grimoire",
+      canToggleDT: state.dtActive || state.dtCurrent >= 3,
+      canActivateSDT: prog.hasSdt && state.dtCurrent >= 10 && state.sdtTurnsRemaining === 0
+    };
+  }
+
   static async #onToggleDT() {
     await toggleDevilTrigger(this.actor);
     this.render({ force: false });
@@ -191,6 +250,7 @@ export class FielLameHUD extends HandlebarsApplicationMixin(ApplicationV2) {
     const state = foundry.utils.deepClone(await getOrInitFielLameState(this.actor));
     state.dtCurrent = state.dtCurrent === idx ? idx - 1 : idx;
     await this.actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+    await syncDevilTriggerItemUses(this.actor, state);
     this.render({ force: false });
   }
 
@@ -219,6 +279,7 @@ export class FielLameHUD extends HandlebarsApplicationMixin(ApplicationV2) {
     state.dtCurrent = Math.min(state.dtMax, state.dtCurrent + 2);
     state.actedThisTurn = true;
     await this.actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+    await syncDevilTriggerItemUses(this.actor, state);
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: this.actor }),
       content: `<p>📖 <strong>${this.actor.name}</strong> lit le Grimoire : <strong>+2 Runes de DT</strong> (${state.dtCurrent}/${state.dtMax}).</p>`
@@ -226,8 +287,7 @@ export class FielLameHUD extends HandlebarsApplicationMixin(ApplicationV2) {
     this.render({ force: false });
   }
 
-  static async #onAnnounceStyle() {
-    const state = await getOrInitFielLameState(this.actor);
-    await playStyleRankSound(state.styleRank);
+  static #onOpenStyleHud() {
+    game.modules.get(MODULE_ID)?.api?.fielLame?.openHUD?.(this.actor);
   }
 }

@@ -518,6 +518,133 @@
                                            "level":  20,
                                            "type":  "ItemGrant",
                                            "title":  "Légende Vivante (SSS)"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "scale":  {
+                                                                               "5":  {
+                                                                                         "value":  3
+                                                                                     },
+                                                                               "1":  {
+                                                                                         "value":  2
+                                                                                     },
+                                                                               "11":  {
+                                                                                          "value":  99
+                                                                                      }
+                                                                           },
+                                                                 "type":  "number",
+                                                                 "identifier":  "swaps-gratuits",
+                                                                 "distance":  {
+                                                                                  "units":  ""
+                                                                              }
+                                                             },
+                                           "_id":  "advFlScSwp000001",
+                                           "icon":  "icons/skills/melee/blade-tips-double-blue.webp",
+                                           "type":  "ScaleValue",
+                                           "title":  "Changements d\u0027arme gratuits (Arsenal Fluide)"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/weapons/swords/sword-guard-flanged-purple.webp",
+                                           "_id":  "advFlMast0000001",
+                                           "configuration":  {
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  3,
+                                                                                     "pool":  [
+                                                                                                  "weapon:*"
+                                                                                              ]
+                                                                                 }
+                                                                             ],
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "mode":  "mastery",
+                                                                 "allowReplacements":  true
+                                                             },
+                                           "level":  1,
+                                           "type":  "Trait",
+                                           "title":  "Bottes d\u0027arme (Weapon Mastery)"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/weapons/swords/sword-guard-flanged-purple.webp",
+                                           "_id":  "advFlMast0000005",
+                                           "configuration":  {
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  1,
+                                                                                     "pool":  [
+                                                                                                  "weapon:*"
+                                                                                              ]
+                                                                                 }
+                                                                             ],
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "mode":  "mastery",
+                                                                 "allowReplacements":  true
+                                                             },
+                                           "level":  5,
+                                           "type":  "Trait",
+                                           "title":  "Botte d\u0027arme supplémentaire (Niv. 5)"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/weapons/swords/sword-guard-flanged-purple.webp",
+                                           "_id":  "advFlMast0000011",
+                                           "configuration":  {
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  1,
+                                                                                     "pool":  [
+                                                                                                  "weapon:*"
+                                                                                              ]
+                                                                                 }
+                                                                             ],
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "mode":  "mastery",
+                                                                 "allowReplacements":  true
+                                                             },
+                                           "level":  11,
+                                           "type":  "Trait",
+                                           "title":  "Botte d\u0027arme supplémentaire (Niv. 11)"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/weapons/swords/sword-guard-flanged-purple.webp",
+                                           "_id":  "advFlMast0000017",
+                                           "configuration":  {
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  1,
+                                                                                     "pool":  [
+                                                                                                  "weapon:*"
+                                                                                              ]
+                                                                                 }
+                                                                             ],
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "mode":  "mastery",
+                                                                 "allowReplacements":  true
+                                                             },
+                                           "level":  17,
+                                           "type":  "Trait",
+                                           "title":  "Botte d\u0027arme supplémentaire (Niv. 17)"
                                        }
                                    ],
                    "identifier":  "fiel-lame"

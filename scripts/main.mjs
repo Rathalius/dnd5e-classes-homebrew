@@ -26,6 +26,7 @@ import {
   hasFielLameClass,
   detectFielLamePath,
   getOrInitFielLameState,
+  syncDevilTriggerItemUses,
   registerStyledAttack,
   triggerTaunt,
   toggleDevilTrigger,
@@ -37,7 +38,7 @@ import {
   handleFielLameRest
 } from "./fiel-lame/fl-state.mjs";
 import { STYLE_RANKS, FIEL_LAME_PATHS, getFielLameProgression } from "./fiel-lame/fl-engine.mjs";
-import { FielLameHUD } from "./fiel-lame/fl-hud.mjs";
+import { FielLameHUD, FielLameDTHUD } from "./fiel-lame/fl-hud.mjs";
 import {
   registerFielLameAudioSettings,
   registerFielLameAudioSocket,
@@ -45,7 +46,8 @@ import {
 } from "./fiel-lame/fl-audio.mjs";
 
 const activeCroupierHuds = new Map();
-const activeFielLameHuds = new Map();
+const activeFielLameStyleHuds = new Map();
+const activeFielLameDtHuds = new Map();
 
 export function openCroupierHUD(actor = null) {
   const targetActor = actor ?? canvas.tokens?.controlled?.[0]?.actor ?? game.user?.character;
@@ -65,13 +67,28 @@ export function openCroupierHUD(actor = null) {
 export function openFielLameHUD(actor = null) {
   const targetActor = actor ?? canvas.tokens?.controlled?.[0]?.actor ?? game.user?.character;
   if (!targetActor) {
-    ui.notifications.warn("Sélectionnez un token ou assignez un personnage pour ouvrir le HUD Fiel-Lame.");
+    ui.notifications.warn("Sélectionnez un token ou assignez un personnage pour ouvrir la Note de Style.");
     return null;
   }
-  let hud = activeFielLameHuds.get(targetActor.id);
+  let hud = activeFielLameStyleHuds.get(targetActor.id);
   if (!hud) {
     hud = new FielLameHUD(targetActor);
-    activeFielLameHuds.set(targetActor.id, hud);
+    activeFielLameStyleHuds.set(targetActor.id, hud);
+  }
+  hud.render({ force: true });
+  return hud;
+}
+
+export function openFielLameDTHUD(actor = null) {
+  const targetActor = actor ?? canvas.tokens?.controlled?.[0]?.actor ?? game.user?.character;
+  if (!targetActor) {
+    ui.notifications.warn("Sélectionnez un token ou assignez un personnage pour ouvrir le HUD Devil Trigger.");
+    return null;
+  }
+  let hud = activeFielLameDtHuds.get(targetActor.id);
+  if (!hud) {
+    hud = new FielLameDTHUD(targetActor);
+    activeFielLameDtHuds.set(targetActor.id, hud);
   }
   hud.render({ force: true });
   return hud;
@@ -104,7 +121,9 @@ Hooks.once("ready", () => {
       },
       fielLame: {
         openHUD: openFielLameHUD,
+        openDTHUD: openFielLameDTHUD,
         getOrInitState: getOrInitFielLameState,
+        syncDevilTriggerItemUses,
         registerStyledAttack,
         triggerTaunt,
         toggleDevilTrigger,
@@ -113,10 +132,12 @@ Hooks.once("ready", () => {
         playStyleRankSound,
         STYLE_RANKS,
         FIEL_LAME_PATHS,
-        FielLameHUD
+        FielLameHUD,
+        FielLameDTHUD
       },
       openCroupierHUD,
-      openFielLameHUD
+      openFielLameHUD,
+      openFielLameDTHUD
     };
   }
   console.log(`${MODULE_ID} | API prête (game.modules.get("${MODULE_ID}").api)`);
@@ -138,13 +159,23 @@ Hooks.on("getHeaderControlsApplicationV2", (app, controls) => {
     });
   }
 
-  if (hasFielLameClass(actor) && !controls.some(c => c.action === "openFielLameHud")) {
-    controls.push({
-      icon: "fa-solid fa-fire-flame-curved",
-      label: "Jauge Fiel-Lame",
-      action: "openFielLameHud",
-      onClick: () => openFielLameHUD(actor)
-    });
+  if (hasFielLameClass(actor)) {
+    if (!controls.some(c => c.action === "openFielLameStyleHud")) {
+      controls.push({
+        icon: "fa-solid fa-bolt",
+        label: "Style Fiel-Lame",
+        action: "openFielLameStyleHud",
+        onClick: () => openFielLameHUD(actor)
+      });
+    }
+    if (!controls.some(c => c.action === "openFielLameDtHud")) {
+      controls.push({
+        icon: "fa-solid fa-fire-flame-curved",
+        label: "Devil Trigger",
+        action: "openFielLameDtHud",
+        onClick: () => openFielLameDTHUD(actor)
+      });
+    }
   }
 });
 
@@ -163,13 +194,44 @@ Hooks.on("getActorSheetHeaderButtons", (sheet, buttons) => {
     });
   }
   if (hasFielLameClass(actor)) {
-    buttons.unshift({
-      label: "Fiel-Lame",
-      class: "fiel-lame-open-hud",
-      icon: "fas fa-fire",
-      onclick: () => openFielLameHUD(actor)
-    });
+    buttons.unshift(
+      {
+        label: "DT",
+        class: "fiel-lame-open-dt",
+        icon: "fas fa-fire",
+        onclick: () => openFielLameDTHUD(actor)
+      },
+      {
+        label: "Style",
+        class: "fiel-lame-open-hud",
+        icon: "fas fa-bolt",
+        onclick: () => openFielLameHUD(actor)
+      }
+    );
   }
+});
+
+/**
+ * Automatisation du gain de Style dès qu'un Fiel-Lame lance un jet d'attaque (dnd5e v4+ & v6+).
+ */
+Hooks.on("dnd5e.rollAttack", async (arg1, arg2) => {
+  // dnd5e v6+: (rolls, { subject: activity }) ; dnd5e v4: (item, roll)
+  let item = null;
+  let roll = null;
+
+  if (Array.isArray(arg1)) {
+    roll = arg1[0];
+    item = arg2?.subject?.item ?? roll?.options?.item ?? null;
+  } else {
+    item = arg1;
+    roll = arg2;
+  }
+
+  const actor = item?.actor;
+  if (!actor || !actor.isOwner || !hasFielLameClass(actor)) return;
+
+  const isCrit = Boolean(roll?.isCritical);
+  await registerStyledAttack(actor, item.id, item.type ?? "weapon", isCrit, item.name ?? "Attaque");
 });
 
 /**
@@ -190,7 +252,7 @@ Hooks.on("dnd5e.postUseActivity", (activity) => {
   } else if (id === "provocation-fl" || activity._id === "actFlTaunt000001") {
     if (hasFielLameClass(actor)) triggerTaunt(actor, 1);
   } else if (id === "devil-trigger-fl" || activity._id === "actFlDevTrig0001") {
-    if (hasFielLameClass(actor)) toggleDevilTrigger(actor);
+    if (hasFielLameClass(actor)) openFielLameDTHUD(actor);
   } else if (activity._id === "actFlSinDevT0001") {
     if (hasFielLameClass(actor)) activateSinDevilTrigger(actor);
   }
@@ -212,7 +274,8 @@ Hooks.on("createItem", async (item) => {
       ui.notifications.info(`🃏 Sous-classe détectée : ${item.name} activé sur la Table du Croupier.`);
     }
   } else if (item.type === "class" && (item.system?.identifier === "fiel-lame" || /fiel[- ]?lame/i.test(item.name ?? ""))) {
-    await getOrInitFielLameState(actor);
+    const fl = await getOrInitFielLameState(actor);
+    await syncDevilTriggerItemUses(actor, fl);
     ui.notifications.info(`⚔️ Jauge de Style Fiel-Lame initialisée pour ${actor.name} (Rang D).`);
   } else if (item.type === "subclass" && (item.system?.classIdentifier === "fiel-lame" || /voie du /i.test(item.name ?? ""))) {
     if (detectFielLamePath(actor)) {
@@ -223,9 +286,7 @@ Hooks.on("createItem", async (item) => {
 });
 
 /**
- * Hooks de combat pour le Fiel-Lame :
- * - combatStart : Style à D, Étincelle Démoniaque -> 2 runes DT
- * - updateCombat : fin de tour (decay -1 si inactif) & début de tour (drain DT / regen / SDT)
+ * Hooks de combat (Fiel-Lame + Croupier).
  */
 Hooks.on("combatStart", async (combat) => {
   if (!game.user.isGM) return;
@@ -257,7 +318,7 @@ Hooks.on("updateCombat", async (combat, changed) => {
 });
 
 /**
- * Détection des pertes de PV du Fiel-Lame (+1 rune DT + JS CON pour limiter chute de Style).
+ * Détection automatique des pertes de PV du Fiel-Lame (+1 rune DT + JS CON pour limiter la chute de Style).
  */
 Hooks.on("preUpdateActor", (actor, changes, options) => {
   if (!hasFielLameClass(actor)) return;
@@ -278,8 +339,8 @@ Hooks.on("dnd5e.restCompleted", async (actor, result) => {
     const updated = await handleCroupierRest(actor, isLongRest);
     if (updated) {
       const restMsg = isLongRest
-        ? `🃏 ${actor.name} (Repos long) : 52 cartes récupérées et remélangées (5 en main, 47 en sabot), Défausses ${updated.discardCharges.value}/${updated.discardCharges.max}, Charges de Deck ${updated.deckCharges.value}/${updated.deckCharges.max}.`
-        : `🃏 ${actor.name} (Repos court) : Défausses ${updated.discardCharges.value}/${updated.discardCharges.max}, Charges de Deck ${updated.deckCharges.value}/${updated.deckCharges.max}.`;
+        ? `🃏 ${actor.name} (Repos long) : 52 cartes récupérées et remélangées, Jokers nettoyés, Charges de Deck ${updated.deckCharges.value}/${updated.deckCharges.max}.`
+        : `🃏 ${actor.name} (Repos court) : Charges de Deck ${updated.deckCharges.value}/${updated.deckCharges.max}.`;
       ui.notifications.info(restMsg);
     }
   }
@@ -287,15 +348,16 @@ Hooks.on("dnd5e.restCompleted", async (actor, result) => {
   if (hasFielLameClass(actor)) {
     const fl = await handleFielLameRest(actor, isLongRest);
     if (fl) {
-      ui.notifications.info(
-        `⚔️ ${actor.name} (${isLongRest ? "Repos long" : "Repos court"}) : Étincelle Démoniaque prête (prochain combat à 2 runes DT).`
-      );
+      const flMsg = isLongRest
+        ? `🔥 ${actor.name} (Repos long) : ${fl.dtCurrent}/${fl.dtMax} runes DT récupérées (2 charges sur ${fl.dtMax}).`
+        : `⚔️ ${actor.name} (Repos court) : Étincelle Démoniaque prête (prochain combat à 2 runes DT).`;
+      ui.notifications.info(flMsg);
     }
   }
 });
 
 /**
- * Rafraîchit les HUD ouverts et applique la chute de Style sur perte de PV.
+ * Rafraîchit tous les HUD ouverts et applique la chute de Style sur perte de PV.
  */
 Hooks.on("updateActor", async (actor, changes, options, userId) => {
   const cHud = activeCroupierHuds.get(actor.id);
@@ -303,9 +365,12 @@ Hooks.on("updateActor", async (actor, changes, options, userId) => {
     cHud.render({ force: false });
   }
 
-  const fHud = activeFielLameHuds.get(actor.id);
-  if (fHud?.rendered && foundry.utils.hasProperty(changes, `flags.${MODULE_ID}.${FL_FLAG_KEY}`)) {
-    fHud.render({ force: false });
+  const hasFlChange = foundry.utils.hasProperty(changes, `flags.${MODULE_ID}.${FL_FLAG_KEY}`);
+  if (hasFlChange) {
+    const sHud = activeFielLameStyleHuds.get(actor.id);
+    if (sHud?.rendered) sHud.render({ force: false });
+    const dHud = activeFielLameDtHuds.get(actor.id);
+    if (dHud?.rendered) dHud.render({ force: false });
   }
 
   if (options?._fielLameDamageTaken > 0 && game.user.id === userId) {

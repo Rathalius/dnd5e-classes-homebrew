@@ -384,6 +384,8 @@ export async function handleCroupierRest(actor, isLongRest) {
   if (isLongRest) {
     state.discardCharges.value = prog.discardMax;
     state.deckCharges.value = prog.deckChargesMax;
+    state.equippedJokers = [];
+    state.discardedThisTurn = false;
     const fresh = resetFullDeck(HAND_SIZE);
     state.deck = fresh.deck;
     state.hand = fresh.hand;

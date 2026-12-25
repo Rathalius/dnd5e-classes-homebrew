@@ -43,6 +43,11 @@
     {{else}}
       <span class="joker-empty">Aucun Joker équipé ({{state.jokerSlots}} slot(s) dispo)</span>
     {{/if}}
+    {{#if state.jokerSlots}}
+      <button type="button" class="mini-btn" data-action="draftJokers" title="Action Bonus : tirer 2 Jokers aléatoires et en choisir 1 ou aucun (nettoyés au Repos long)">
+        🎲 Tirer 2 Jokers (AB)
+      </button>
+    {{/if}}
   </div>
 
   <div class="croupier-hand" role="group" aria-label="Main de 5 cartes">

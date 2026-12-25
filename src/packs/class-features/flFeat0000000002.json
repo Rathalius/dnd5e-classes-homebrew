@@ -6,7 +6,37 @@
     "_id":  "flFeat0000000002",
     "system":  {
                    "activities":  {
-
+                                      "actFlSwap0000001":  {
+                                                               "roll":  {
+                                                                            "formula":  "",
+                                                                            "name":  "",
+                                                                            "prompt":  false,
+                                                                            "visible":  false
+                                                                        },
+                                                               "name":  "Changer d\u0027arme (Arsenal Fluide)",
+                                                               "_id":  "actFlSwap0000001",
+                                                               "consumption":  {
+                                                                                   "targets":  [
+                                                                                                   {
+                                                                                                       "scaling":  {
+                                                                                                                       "mode":  ""
+                                                                                                                   },
+                                                                                                       "value":  "1",
+                                                                                                       "target":  "",
+                                                                                                       "type":  "itemUses"
+                                                                                                   }
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "type":  "utility",
+                                                               "activation":  {
+                                                                                  "condition":  "Gratuit durant votre tour",
+                                                                                  "value":  null,
+                                                                                  "type":  "special"
+                                                                              }
+                                                           }
                                   },
                    "description":  {
                                        "value":  "\u003cp\u003eVous bénéficiez de \u003cstrong\u003edégainages/rengainages gratuits\u003c/strong\u003e à chaque tour pour enchaîner vos armes au cœur du combo : \u003cstrong\u003e2/tour\u003c/strong\u003e (niv. 1), \u003cstrong\u003e3/tour\u003c/strong\u003e (niv. 5), \u003cstrong\u003eillimités\u003c/strong\u003e (niv. 11). Vous maîtrisez également \u003cstrong\u003e3 Bottes d\u0027arme (Weapon Masteries 5.5)\u003c/strong\u003e (4 au niv. 5, 5 au niv. 11, 6 au niv. 17).\u003c/p\u003e",
@@ -17,7 +47,17 @@
                                 "subtype":  ""
                             },
                    "requirements":  "Fiel-Lame 1",
-                   "identifier":  "arsenal-fluide"
+                   "identifier":  "arsenal-fluide",
+                   "uses":  {
+                                "spent":  0,
+                                "recovery":  [
+                                                 {
+                                                     "type":  "recoverAll",
+                                                     "period":  "turnStart"
+                                                 }
+                                             ],
+                                "max":  "@scale.fiel-lame.swaps-gratuits"
+                            }
                },
     "type":  "feat",
     "img":  "icons/skills/melee/blade-tips-double-blue.webp",

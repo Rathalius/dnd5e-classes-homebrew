@@ -1,0 +1,91 @@
+<section class="fl-panel">
+  {{#if state.sdtTurnsRemaining}}
+    <div class="fl-sdt-banner">
+      👑 <strong>SIN DEVIL TRIGGER ACTIF</strong> — {{state.sdtTurnsRemaining}} tour(s) restant(s) !
+    </div>
+  {{/if}}
+
+  {{#if state.sdtBacklash}}
+    <div class="fl-backlash-banner">
+      💀 <strong>Contrecoup SDT :</strong> Génération de DT bloquée jusqu'au début du prochain tour.
+    </div>
+  {{/if}}
+
+  {{#if runes.length}}
+    <div class="fl-dt-section">
+      <div class="fl-dt-header">
+        <span>🔥 Runes DT : <strong>{{state.dtCurrent}} / {{state.dtMax}}</strong></span>
+        {{#if state.dtActive}}<span class="fl-dt-on">DT ACTIF (-2/tour)</span>{{/if}}
+        {{#if state.shortRestDtReady}}<span class="fl-spark-badge" title="Démarre le prochain combat à 2 runes DT">✨ Étincelle prête</span>{{/if}}
+      </div>
+      <div class="fl-runes-row">
+        {{#each runes}}
+          <button
+            type="button"
+            class="fl-rune {{#if this.filled}}is-filled{{/if}}"
+            data-action="clickRune"
+            data-rune-index="{{this.index}}"
+            title="Rune {{this.index}}"
+          >◆</button>
+        {{/each}}
+      </div>
+    </div>
+  {{else}}
+    <div class="fl-dt-section">
+      <em>Le Devil Trigger se débloque au niveau 2 (4 à 10 runes).</em>
+    </div>
+  {{/if}}
+
+  {{#if isVirtuose}}
+    <div class="fl-sub-box">
+      <div class="fl-sub-title">Stance (Virtuose) • Garde Royale : <strong>{{state.royalGuardCharges}}/3</strong>
+        <button type="button" class="fl-mini-btn" data-action="adjustResource" data-key="royalGuardCharges" data-delta="1" data-max="3">+</button>
+        <button type="button" class="fl-mini-btn" data-action="adjustResource" data-key="royalGuardCharges" data-delta="-1" data-max="3">-</button>
+      </div>
+      <div class="fl-stance-grid">
+        {{#each stances}}
+          <button type="button" class="fl-stance-btn {{#if this.active}}is-active{{/if}}" data-action="setStance" data-stance="{{this.id}}" title="{{this.desc}}">
+            {{this.name}}
+          </button>
+        {{/each}}
+      </div>
+    </div>
+  {{/if}}
+
+  {{#if isNeant}}
+    <div class="fl-sub-box">
+      <span>⚡ Concentration (Néant) : <strong>{{state.concentration}} / 3</strong></span>
+      <button type="button" class="fl-mini-btn" data-action="adjustResource" data-key="concentration" data-delta="1" data-max="3">+</button>
+      <button type="button" class="fl-mini-btn" data-action="adjustResource" data-key="concentration" data-delta="-1" data-max="3">-</button>
+    </div>
+  {{/if}}
+
+  {{#if isCatalyseur}}
+    <div class="fl-sub-box">
+      <span>🔥 Surcharge / Exceed (Catalyseur) : <strong>{{state.exceedLevel}} / 3</strong></span>
+      <button type="button" class="fl-mini-btn" data-action="adjustResource" data-key="exceedLevel" data-delta="1" data-max="3">+1</button>
+      <button type="button" class="fl-mini-btn" data-action="adjustResource" data-key="exceedLevel" data-delta="-3" data-max="3">Reset</button>
+    </div>
+  {{/if}}
+
+  {{#if isGrimoire}}
+    <div class="fl-sub-box">
+      <span>📖 Voie du Grimoire</span>
+      <button type="button" class="fl-mini-btn" data-action="readGrimoire">Lire le Grimoire (+2 DT)</button>
+    </div>
+  {{/if}}
+
+  <footer class="fl-actions">
+    <button type="button" class="fl-btn-primary" data-action="toggleDT" {{#unless canToggleDT}}disabled{{/unless}}>
+      {{#if state.dtActive}}Couper DT{{else}}Activer DT (min 3){{/if}}
+    </button>
+    {{#if prog.hasSdt}}
+      <button type="button" class="fl-btn-sdt" data-action="activateSDT" {{#unless canActivateSDT}}disabled{{/unless}}>
+        SDT (10)
+      </button>
+    {{/if}}
+    <button type="button" data-action="openStyleHud" title="Ouvrir la fenêtre Note de Style">
+      ⚔️ Style
+    </button>
+  </footer>
+</section>

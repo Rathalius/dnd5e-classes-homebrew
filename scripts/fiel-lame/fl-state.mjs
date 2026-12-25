@@ -138,12 +138,32 @@ async function removeTaggedEffect(actor, flagTag) {
 }
 
 /**
+ * Synchronise automatiquement les charges affichées sur l'objet "Devil Trigger (DT)" de la fiche
+ * avec `state.dtCurrent / state.dtMax` (respecte la règle dnd5e 6.x : muter `system.uses.spent`).
+ * @param {Actor} actor
+ * @param {object} state
+ */
+export async function syncDevilTriggerItemUses(actor, state) {
+  if (!actor?.isOwner || !state || state.dtMax <= 0) return;
+  const dtItem = actor.items?.find(
+    i => i.type === "feat" && (i.system?.identifier === "devil-trigger-fl" || /^devil trigger/i.test(i.name ?? ""))
+  );
+  if (!dtItem) return;
+  const maxUses = Number(dtItem.system?.uses?.max) || state.dtMax;
+  const targetSpent = Math.max(0, maxUses - Math.min(maxUses, state.dtCurrent ?? 0));
+  if ((dtItem.system?.uses?.spent ?? 0) !== targetSpent) {
+    await dtItem.update({ "system.uses.spent": targetSpent });
+  }
+}
+
+/**
  * Enregistre une attaque stylée (anti-spam + synergie critique + gain Style & DT).
  */
 export async function registerStyledAttack(actor, weaponId, actionType = "weapon", isCrit = false, weaponName = "") {
   const state = await getOrInitFielLameState(actor);
   const res = computeStyledAttack(state, { weaponId, weaponName, actionType, isCrit });
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, res.nextState);
+  await syncDevilTriggerItemUses(actor, res.nextState);
 
   // Annonceur sonore multijoueur lors d'une montée de rang
   if (res.styleDelta > 0) {
@@ -185,6 +205,7 @@ export async function triggerTaunt(actor, enemyCount = 1) {
   const state = await getOrInitFielLameState(actor);
   const res = computeTaunt(state, enemyCount);
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, res.nextState);
+  await syncDevilTriggerItemUses(actor, res.nextState);
 
   if (res.styleGain > 0) {
     playStyleRankSound(res.nextState.styleRank);
@@ -291,6 +312,7 @@ export async function activateSinDevilTrigger(actor) {
   next.dtActive = false;
   next.sdtTurnsRemaining = 2;
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, next);
+  await syncDevilTriggerItemUses(actor, next);
 
   await removeTaggedEffect(actor, "devil-trigger");
   await applyTimedEffect(actor, {
@@ -336,6 +358,7 @@ export async function handleFielLameCombatStart(actor) {
   }
 
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+  await syncDevilTriggerItemUses(actor, state);
 }
 
 export async function handleFielLameTurnStart(actor) {
@@ -344,6 +367,7 @@ export async function handleFielLameTurnStart(actor) {
   const regen = getRegenMod(actor);
   const { nextState, healed, dtEnded, sdtEndedWithBacklash } = computeTurnStart(state, regen);
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, nextState);
+  await syncDevilTriggerItemUses(actor, nextState);
 
   if (healed > 0 && actor.isOwner) {
     const hp = actor.system?.attributes?.hp;
@@ -391,6 +415,7 @@ export async function handleFielLameDamageTaken(actor, damageAmount) {
 
   const res = computeDamageTaken(state, damageAmount, conSaveSucceeded);
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, res.nextState);
+  await syncDevilTriggerItemUses(actor, res.nextState);
   if (res.styleDrop > 0 && res.nextState.styleRank === 0) {
     playStyleRankSound("D");
   }
@@ -411,7 +436,7 @@ export async function handleFielLameDamageTaken(actor, damageAmount) {
 export async function handleFielLameRest(actor, isLongRest) {
   if (!hasFielLameClass(actor)) return null;
   const state = foundry.utils.deepClone(await getOrInitFielLameState(actor));
-  state.shortRestDtReady = true; // Étincelle Démoniaque prête pour le prochain combat (2 runes DT)
+  state.shortRestDtReady = true;
   state.royalGuardCharges = 0;
   state.exceedLevel = 0;
   state.sdtBacklash = false;
@@ -420,10 +445,13 @@ export async function handleFielLameRest(actor, isLongRest) {
     state.dtActive = false;
     state.sdtTurnsRemaining = 0;
     state.concentration = 0;
+    // Repos long : regagne automatiquement 2 charges de DT (ex. 2/10)
+    state.dtCurrent = state.dtMax > 0 ? Math.min(state.dtMax, 2) : 0;
     await removeTaggedEffect(actor, "devil-trigger");
     await removeTaggedEffect(actor, "sin-devil-trigger");
   }
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+  await syncDevilTriggerItemUses(actor, state);
   return state;
 }
 

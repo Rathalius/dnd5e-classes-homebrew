@@ -48,6 +48,7 @@ export class CroupierHUD extends HandlebarsApplicationMixin(ApplicationV2) {
       toggleCard: CroupierHUD.#onToggleCard,
       playHand: CroupierHUD.#onPlayHand,
       discardCards: CroupierHUD.#onDiscardCards,
+      draftJokers: CroupierHUD.#onDraftJokers,
       spendDeckCharge: CroupierHUD.#onSpendDeckCharge,
       configureSetup: CroupierHUD.#onConfigureSetup,
       toggleAutoHp: CroupierHUD.#onToggleAutoHp,
@@ -153,6 +154,106 @@ export class CroupierHUD extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!ids.length) return;
     await discardAndRedraw(this.actor, ids);
     this.selectedCardIds.clear();
+    this.render({ force: false });
+  }
+
+  static async #onDraftJokers() {
+    const state = await getOrInitState(this.actor);
+    if (state.jokerSlots <= 0) {
+      ui.notifications.warn("Vous débloquez votre premier slot de Joker au niveau 2.");
+      return;
+    }
+
+    const allJokers = Object.values(JOKER_CATALOG);
+    const equippedSet = new Set(state.equippedJokers);
+    let pool = allJokers.filter(j => !equippedSet.has(j.id));
+    if (pool.length < 2) pool = [...allJokers];
+
+    // Tirage aléatoire de 2 Jokers distincts
+    const shuffled = [...pool].sort(() => Math.random() - 0.5);
+    const [j1, j2] = shuffled.slice(0, 2);
+
+    const isFull = state.equippedJokers.length >= state.jokerSlots;
+    let replaceHtml = "";
+    if (isFull) {
+      const slotOpts = state.equippedJokers
+        .map((id, idx) => `<option value="${idx}">Slot #${idx + 1} : ${JOKER_CATALOG[id]?.name ?? id}</option>`)
+        .join("");
+      replaceHtml = `
+        <div class="form-group" style="margin-top:8px;">
+          <label>Slots pleins — Remplacer :</label>
+          <select name="replaceIndex">${slotOpts}</select>
+        </div>
+      `;
+    }
+
+    const content = `
+      <form class="croupier-draft-form">
+        <p><small>Action Bonus : choisissez <strong>1 des 2 Jokers</strong> tirés aléatoirement, ou <strong>Aucun</strong>. Tous les Jokers sont nettoyés au <strong>Repos long</strong>.</small></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;">
+          <div style="border:1px solid var(--color-border);border-radius:6px;padding:8px;">
+            <strong>1. ${j1.name}</strong><br/>
+            <small><em>${j1.rarity}</em></small>
+            <p style="margin:4px 0 0;font-size:0.85em;">${j1.description}</p>
+          </div>
+          <div style="border:1px solid var(--color-border);border-radius:6px;padding:8px;">
+            <strong>2. ${j2.name}</strong><br/>
+            <small><em>${j2.rarity}</em></small>
+            <p style="margin:4px 0 0;font-size:0.85em;">${j2.description}</p>
+          </div>
+        </div>
+        ${replaceHtml}
+      </form>
+    `;
+
+    const choice = await DialogV2.wait({
+      window: { title: "🎲 Tirage de 2 Jokers (Action Bonus)" },
+      content,
+      buttons: [
+        {
+          action: "pick1",
+          label: `Prendre ${j1.name}`,
+          icon: "fa-solid fa-check",
+          callback: (_e, btn) => ({ joker: j1, replaceIndex: Number(btn.form?.elements?.replaceIndex?.value ?? -1) })
+        },
+        {
+          action: "pick2",
+          label: `Prendre ${j2.name}`,
+          icon: "fa-solid fa-check",
+          callback: (_e, btn) => ({ joker: j2, replaceIndex: Number(btn.form?.elements?.replaceIndex?.value ?? -1) })
+        },
+        {
+          action: "none",
+          label: "Aucun",
+          icon: "fa-solid fa-xmark",
+          default: true,
+          callback: () => null
+        }
+      ],
+      rejectClose: false
+    });
+
+    if (!choice || !choice.joker) {
+      await ChatMessage.create({
+        speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+        content: `<p>🎲 <strong>${this.actor.name}</strong> tire 2 Jokers (<em>${j1.name}</em> / <em>${j2.name}</em>) en Action Bonus et choisit de n'en prendre <strong>aucun</strong>.</p>`
+      });
+      return;
+    }
+
+    const next = foundry.utils.deepClone(state);
+    if (next.equippedJokers.length < next.jokerSlots) {
+      next.equippedJokers.push(choice.joker.id);
+    } else {
+      const idx = choice.replaceIndex >= 0 && choice.replaceIndex < next.jokerSlots ? choice.replaceIndex : 0;
+      next.equippedJokers[idx] = choice.joker.id;
+    }
+    await this.actor.setFlag(MODULE_ID, FLAG_KEY, next);
+
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+      content: `<p>🎲 <strong>${this.actor.name}</strong> (Action Bonus) choisit le Joker <strong>${choice.joker.name}</strong> <em>(${choice.joker.description})</em> parmi <em>${j1.name}</em> et <em>${j2.name}</em>.</p>`
+    });
     this.render({ force: false });
   }
 
