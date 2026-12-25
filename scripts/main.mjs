@@ -38,7 +38,7 @@ import {
   handleFielLameRest
 } from "./fiel-lame/fl-state.mjs";
 import { STYLE_RANKS, FIEL_LAME_PATHS, getFielLameProgression } from "./fiel-lame/fl-engine.mjs";
-import { FielLameHUD, FielLameDTHUD } from "./fiel-lame/fl-hud.mjs";
+import { FielLameHUD, FielLameDTHUD, openWeaponMasteryPicker } from "./fiel-lame/fl-hud.mjs";
 import {
   registerFielLameAudioSettings,
   registerFielLameAudioSocket,
@@ -133,7 +133,8 @@ Hooks.once("ready", () => {
         STYLE_RANKS,
         FIEL_LAME_PATHS,
         FielLameHUD,
-        FielLameDTHUD
+        FielLameDTHUD,
+        openWeaponMasteryPicker
       },
       openCroupierHUD,
       openFielLameHUD,
@@ -277,6 +278,7 @@ Hooks.on("createItem", async (item) => {
     const fl = await getOrInitFielLameState(actor);
     await syncDevilTriggerItemUses(actor, fl);
     ui.notifications.info(`⚔️ Jauge de Style Fiel-Lame initialisée pour ${actor.name} (Rang D).`);
+    setTimeout(() => openWeaponMasteryPicker(actor), 600);
   } else if (item.type === "subclass" && (item.system?.classIdentifier === "fiel-lame" || /voie du /i.test(item.name ?? ""))) {
     if (detectFielLamePath(actor)) {
       await getOrInitFielLameState(actor);
