@@ -2,6 +2,8 @@ name: Release Foundry Module
 
 on:
   push:
+    branches:
+      - main
     tags:
       - "v*"
       - "[0-9]*"
@@ -21,6 +23,20 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Determine release version from module.json
+        id: meta
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            VERSION="${TAG#v}"
+          else
+            VERSION="$(jq -r '.version' module.json)"
+            TAG="v${VERSION}"
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "Releasing ${TAG} (version ${VERSION})"
+
       - name: Run unit tests
         run: |
           node tests/poker-engine.test.mjs
@@ -36,10 +52,10 @@ jobs:
           node tools/compile-pack.mjs src/packs/class-features packs/class-features
           node tools/compile-pack.mjs src/packs/jokers packs/jokers
 
-      - name: Prepare module.json for tag
+      - name: Prepare module.json for release
         run: |
-          TAG="${GITHUB_REF_NAME}"
-          VERSION="${TAG#v}"
+          TAG="${{ steps.meta.outputs.tag }}"
+          VERSION="${{ steps.meta.outputs.version }}"
           jq --arg v "$VERSION" \
              --arg dl "https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/module.zip" \
              --arg mf "https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/module.json" \
@@ -51,9 +67,11 @@ jobs:
         run: |
           zip -r module.zip module.json packs/ scripts/ templates/ styles/ lang/ macros/ docs/ sounds/
 
-      - name: Publish GitHub Release
+      - name: Publish GitHub Release automatically
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ${{ steps.meta.outputs.tag }}
           files: |
             module.json
             module.zip
