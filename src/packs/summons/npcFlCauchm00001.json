@@ -80,11 +80,11 @@
                            "disposition":  1,
                            "actorLink":  false,
                            "texture":  {
-                                           "src":  "icons/creatures/magical/spirit-fire-orange.webp"
+                                           "src":  "modules/dnd5e-classes-homebrew/assets/tokens/cauchemar-token.png"
                                        },
                            "height":  2
                        },
-    "img":  "icons/creatures/magical/spirit-fire-orange.webp",
+    "img":  "modules/dnd5e-classes-homebrew/assets/tokens/cauchemar-portrait.webp",
     "system":  {
                    "attributes":  {
                                       "ac":  {

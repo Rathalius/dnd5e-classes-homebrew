@@ -66,7 +66,7 @@ jobs:
 
       - name: Package module.zip
         run: |
-          zip -r module.zip module.json packs/ scripts/ templates/ styles/ lang/ macros/ docs/ sounds/
+          zip -r module.zip module.json packs/ scripts/ templates/ styles/ lang/ macros/ docs/ sounds/ assets/
 
       - name: Publish GitHub Release automatically
         uses: softprops/action-gh-release@v2

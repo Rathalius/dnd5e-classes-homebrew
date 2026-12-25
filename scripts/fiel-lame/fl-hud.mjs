@@ -226,10 +226,10 @@ export class FielLameDTHUD extends HandlebarsApplicationMixin(ApplicationV2) {
       pathInfo,
       runes,
       stances,
-      isVirtuose: state.selectedPath === "virtuose",
-      isNeant: state.selectedPath === "neant",
-      isCatalyseur: state.selectedPath === "catalyseur",
-      isGrimoire: state.selectedPath === "grimoire",
+      isVirtuose: level >= 3 && state.selectedPath === "virtuose",
+      isNeant: level >= 3 && state.selectedPath === "neant",
+      isCatalyseur: level >= 3 && state.selectedPath === "catalyseur",
+      isGrimoire: level >= 3 && state.selectedPath === "grimoire",
       canToggleDT: state.dtActive || state.dtCurrent >= 3,
       canActivateSDT: prog.hasSdt && state.dtCurrent >= 10 && state.sdtTurnsRemaining === 0
     };

@@ -132,8 +132,8 @@ export async function onDevilTriggerTransform(actor, isActive) {
       await token.document.update({
         "texture.scaleX": (state.preTransformToken.scaleX || 1) * 1.12,
         "texture.scaleY": (state.preTransformToken.scaleY || 1) * 1.12,
-        "light.bright": Math.max(10, state.preTransformToken.bright || 0),
-        "light.dim": Math.max(25, state.preTransformToken.dim || 0),
+        "light.bright": Math.max(2, state.preTransformToken.bright || 0),
+        "light.dim": Math.max(5, state.preTransformToken.dim || 0),
         "light.color": "#dc2626"
       });
     } else if (state.preTransformToken) {

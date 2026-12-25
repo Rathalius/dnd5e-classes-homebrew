@@ -80,11 +80,11 @@
                            "disposition":  1,
                            "actorLink":  false,
                            "texture":  {
-                                           "src":  "icons/magic/lightning/bolt-forked-blue-yellow.webp"
+                                           "src":  "modules/dnd5e-classes-homebrew/assets/tokens/foudre-token.png"
                                        },
                            "height":  1
                        },
-    "img":  "icons/magic/lightning/bolt-forked-blue-yellow.webp",
+    "img":  "modules/dnd5e-classes-homebrew/assets/tokens/foudre-portrait.webp",
     "system":  {
                    "attributes":  {
                                       "ac":  {

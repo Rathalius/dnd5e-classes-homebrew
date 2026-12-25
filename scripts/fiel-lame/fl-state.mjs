@@ -85,10 +85,10 @@ export async function getOrInitFielLameState(actor) {
   let state = actor.getFlag(MODULE_ID, FL_FLAG_KEY);
   const level = getActorFielLameLevel(actor);
   const prog = getFielLameProgression(level);
-  const detectedPath = detectFielLamePath(actor);
+  const detectedPath = level >= 3 ? (detectFielLamePath(actor) ?? "none") : "none";
 
   if (!state || typeof state.styleRank !== "number") {
-    state = buildInitialFielLameState(level, detectedPath ?? "none");
+    state = buildInitialFielLameState(level, detectedPath);
     await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
     return state;
   }
@@ -96,7 +96,7 @@ export async function getOrInitFielLameState(actor) {
   const needsSync =
     state.styleCap !== prog.styleCap ||
     state.dtMax !== prog.dtMax ||
-    (detectedPath && state.selectedPath !== detectedPath);
+    state.selectedPath !== detectedPath;
 
   if (needsSync) {
     state = foundry.utils.deepClone(state);
@@ -104,7 +104,17 @@ export async function getOrInitFielLameState(actor) {
     state.styleRank = Math.min(state.styleRank, prog.styleCap);
     state.dtMax = prog.dtMax;
     state.dtCurrent = Math.min(state.dtCurrent, prog.dtMax);
-    if (detectedPath) state.selectedPath = detectedPath;
+    state.selectedPath = detectedPath;
+    if (detectedPath !== "virtuose") {
+      state.activeStance = null;
+      state.activeStances = [];
+      if (actor.isOwner) {
+        const staleEffs = actor.effects.filter(e => e.getFlag(MODULE_ID, "flStanceId")).map(e => e.id);
+        if (staleEffs.length) await actor.deleteEmbeddedDocuments("ActiveEffect", staleEffs);
+        const staleFeats = actor.items.filter(i => i.getFlag(MODULE_ID, "flStanceId")).map(i => i.id);
+        if (staleFeats.length) await actor.deleteEmbeddedDocuments("Item", staleFeats);
+      }
+    }
     await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
   }
 
@@ -523,8 +533,8 @@ export async function handleFielLameRest(actor, isLongRest) {
     await removeTaggedEffect(actor, "sin-devil-trigger");
     await removeTaggedEffect(actor, "style-rank");
   } else {
-    // Repos court : récupère +2 charges de DT (plafonné à dtMax)
-    state.dtCurrent = state.dtMax > 0 ? Math.min(state.dtMax, (state.dtCurrent ?? 0) + 2) : 0;
+    // Repos court : fixe à 2 charges de DT (2/4, 2/6, 2/8, 2/10 — ne cumule pas au-delà de 2)
+    state.dtCurrent = state.dtMax > 0 ? Math.min(state.dtMax, 2) : 0;
   }
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
   await syncDevilTriggerItemUses(actor, state);
