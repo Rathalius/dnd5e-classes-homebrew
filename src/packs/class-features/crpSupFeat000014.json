@@ -9,7 +9,7 @@
 
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eEn \u003cstrong\u003eRéaction\u003c/strong\u003e (1 Charge de Deck) lorsqu\u0027une créature à 60 ft effectue un jet de d20, jouez 1 carte de votre main (renvoyée au sabot + reshuffle) pour ajouter ou soustraire \u003ccode\u003emin(5, ⌈valeur/2⌉)\u003c/code\u003e au résultat.\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eEn \u003cstrong\u003eRéaction\u003c/strong\u003e (1 Charge de Deck) lorsqu\u0027une créature à 60 ft effectue un jet de d20, jouez 1 carte de votre main (envoyée en pile de défausse jusqu\u0027au Repos long) pour ajouter ou soustraire \u003ccode\u003emin(5, ⌈valeur/2⌉)\u003c/code\u003e au résultat.\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eValeurs des figures :\u003c/strong\u003e \u003cstrong\u003eValet = 11\u003c/strong\u003e, \u003cstrong\u003eDame = 12\u003c/strong\u003e, \u003cstrong\u003eRoi = 13\u003c/strong\u003e, \u003cstrong\u003eAs = 14\u003c/strong\u003e.\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {
