@@ -6,10 +6,112 @@
     "_id":  "flCatFeat0000003",
     "system":  {
                    "activities":  {
+                                      "actFlCatBus00001":  {
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "units":  "ft",
+                                                                                               "size":  "",
+                                                                                               "width":  "",
+                                                                                               "type":  ""
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "ft",
+                                                                             "value":  "20"
+                                                                         },
+                                                               "type":  "save",
+                                                               "save":  {
+                                                                            "dc":  {
+                                                                                       "formula":  "",
+                                                                                       "calculation":  "cha"
+                                                                                   },
+                                                                            "ability":  [
+                                                                                            "str"
+                                                                                        ]
+                                                                        },
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "action"
+                                                                              },
+                                                               "name":  "Bras Démoniaque — Buster (1 DT)",
+                                                               "damage":  {
+                                                                              "onSave":  "none",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "number":  2,
+                                                                                                "types":  [
+                                                                                                              "bludgeoning"
+                                                                                                          ],
+                                                                                                "bonus":  "@abilities.cha.mod",
+                                                                                                "denomination":  8
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "_id":  "actFlCatBus00001",
+                                                               "consumption":  {
+                                                                                   "targets":  [
 
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               }
+                                                           },
+                                      "actFlCatExc00001":  {
+                                                               "damage":  {
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "number":  1,
+                                                                                                "types":  [
+                                                                                                              "fire"
+                                                                                                          ],
+                                                                                                "bonus":  "",
+                                                                                                "denomination":  6
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "name":  "Surcharge Exceed (+1d6 Feu/niv.)",
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "bonus"
+                                                                              },
+                                                               "type":  "damage",
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "ft",
+                                                                             "value":  "5"
+                                                                         },
+                                                               "_id":  "actFlCatExc00001"
+                                                           }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003e\u003cstrong\u003eGrappin / Buster (1 DT) :\u003c/strong\u003e attirez une cible (Taille M max) de 6 m vers vous, ou attirez-vous vers une cible Taille G+, puis projetez-la (2d8 + Mod. FOR/CHA contondant + \u003cem\u003eÀ terre\u003c/em\u003e sur JS FOR raté). \u003cstrong\u003eSurcharge (Exceed, Action Bonus) :\u003c/strong\u003e chargez 1 niveau d\u0027Exceed (max 3) ; votre prochaine attaque d\u0027arme dépense les niveaux pour +1d6 Feu par niveau (max +3d6).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eGrappin / Buster (1 DT) :\u003c/strong\u003e attirez une cible (Taille M max) de 20 ft vers vous, ou attirez-vous vers une cible Taille G+, puis projetez-la (2d8 + Mod. FOR/CHA contondant + \u003cem\u003eÀ terre\u003c/em\u003e sur JS FOR raté). \u003cstrong\u003eSurcharge (Exceed, Action Bonus) :\u003c/strong\u003e chargez 1 niveau d\u0027Exceed (max 3) ; votre prochaine attaque d\u0027arme dépense les niveaux pour +1d6 Feu par niveau (max +3d6).\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

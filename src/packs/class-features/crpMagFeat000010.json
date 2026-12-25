@@ -9,7 +9,7 @@
 
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eSur une \u003cstrong\u003eSuite\u003c/strong\u003e, une \u003cstrong\u003eCouleur\u003c/strong\u003e ou mieux, étendez les dégâts élémentaires de votre bonus \u003ccode\u003eMult. × Mod. CHA\u003c/code\u003e à jusqu\u0027à \u003cstrong\u003e2 autres créatures\u003c/strong\u003e situées à 6 m de la cible initiale (JS DEX DD Croupier pour moitié).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eSur une \u003cstrong\u003eSuite\u003c/strong\u003e, une \u003cstrong\u003eCouleur\u003c/strong\u003e ou mieux, étendez les dégâts élémentaires de votre bonus \u003ccode\u003eMult. × Mod. CHA\u003c/code\u003e à jusqu\u0027à \u003cstrong\u003e2 autres créatures\u003c/strong\u003e situées à 20 ft de la cible initiale (JS DEX DD Croupier pour moitié).\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

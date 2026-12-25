@@ -6,10 +6,112 @@
     "_id":  "flGriFeat0000017",
     "system":  {
                    "activities":  {
+                                      "actFlGriFin00001":  {
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "units":  "ft",
+                                                                                               "size":  "30",
+                                                                                               "width":  "",
+                                                                                               "type":  "radius"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "self",
+                                                                             "value":  ""
+                                                                         },
+                                                               "type":  "save",
+                                                               "save":  {
+                                                                            "dc":  {
+                                                                                       "formula":  "",
+                                                                                       "calculation":  "cha"
+                                                                                   },
+                                                                            "ability":  [
+                                                                                            "dex"
+                                                                                        ]
+                                                                        },
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "action"
+                                                                              },
+                                                               "name":  "Échec et Mat Royal — Barrage (SSS — 4 DT)",
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "number":  8,
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "bonus":  "",
+                                                                                                "denomination":  10
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "_id":  "actFlGriFin00001",
+                                                               "consumption":  {
+                                                                                   "targets":  [
 
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               }
+                                                           },
+                                      "actFlGriChk00001":  {
+                                                               "damage":  {
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "number":  4,
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "bonus":  "",
+                                                                                                "denomination":  8
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "name":  "Checkmate Royal (+4d8 par cible)",
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "special"
+                                                                              },
+                                                               "type":  "damage",
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "ft",
+                                                                             "value":  "20"
+                                                                         },
+                                                               "_id":  "actFlGriChk00001"
+                                                           }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003e\u003cstrong\u003ePrérequis :\u003c/strong\u003e Rang \u003cstrong\u003eSSS\u003c/strong\u003e (Action, 4 DT). Vos Familiers et votre Colosse déchaînent un barrage synchronisé dans un rayon de 9 m (\u003cstrong\u003e8d10 Force/Foudre\u003c/strong\u003e, JS DEX pour moitié), puis vous vous téléportez successivement sur jusqu\u0027à 3 ennemis affaiblis pour exécuter \u003cem\u003eCheckmate\u003c/em\u003e (+4d8 chacun).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003e\u003cstrong\u003ePrérequis :\u003c/strong\u003e Rang \u003cstrong\u003eSSS\u003c/strong\u003e (Action, 4 DT). Vos Familiers et votre Colosse déchaînent un barrage synchronisé dans un rayon de 30 ft (\u003cstrong\u003e8d10 Force/Foudre\u003c/strong\u003e, JS DEX pour moitié), puis vous vous téléportez successivement sur jusqu\u0027à 3 ennemis affaiblis pour exécuter \u003cem\u003eCheckmate\u003c/em\u003e (+4d8 chacun).\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

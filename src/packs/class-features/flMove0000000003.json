@@ -6,10 +6,68 @@
     "_id":  "flMove0000000003",
     "system":  {
                    "activities":  {
+                                      "actFlMoveHelm001":  {
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "units":  "ft",
+                                                                                               "size":  "5",
+                                                                                               "width":  "",
+                                                                                               "type":  "radius"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "self",
+                                                                             "value":  ""
+                                                                         },
+                                                               "type":  "save",
+                                                               "save":  {
+                                                                            "dc":  {
+                                                                                       "formula":  "",
+                                                                                       "calculation":  "cha"
+                                                                                   },
+                                                                            "ability":  [
+                                                                                            "dex"
+                                                                                        ]
+                                                                        },
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "action"
+                                                                              },
+                                                               "name":  "Plongée Météore (1 DT)",
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "number":  2,
+                                                                                                "types":  [
+                                                                                                              "bludgeoning"
+                                                                                                          ],
+                                                                                                "bonus":  "",
+                                                                                                "denomination":  6
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "_id":  "actFlMoveHelm001",
+                                                               "consumption":  {
+                                                                                   "targets":  [
 
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               }
+                                                           }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 1 rune DT (en l\u0027air ou après un saut). Frappe plongeante qui inflige +2d6 dégâts contondants/tranchants et crée une onde de choc de 1,5 m (JS DEX pour moitié).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 1 rune DT (en l\u0027air ou après un saut). Frappe plongeante qui inflige +2d6 dégâts contondants/tranchants et crée une onde de choc de 5 ft (JS DEX pour moitié).\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

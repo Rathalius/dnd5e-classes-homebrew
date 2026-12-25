@@ -9,7 +9,7 @@
 
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eVotre bonus \u003ccode\u003eMult. × Mod. CHA\u003c/code\u003e s\u0027ajoute en \u003cstrong\u003edégâts physiques du type de votre arme\u003c/strong\u003e. Sur une \u003cstrong\u003ePaire ou mieux\u003c/strong\u003e, vous pouvez dépenser \u003cstrong\u003e1 Charge de Deck\u003c/strong\u003e pour infliger la moitié de ce bonus à un second ennemi à 1,5 m (\u003cem\u003eCleave\u003c/em\u003e).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eVotre bonus \u003ccode\u003eMult. × Mod. CHA\u003c/code\u003e s\u0027ajoute en \u003cstrong\u003edégâts physiques du type de votre arme\u003c/strong\u003e. Sur une \u003cstrong\u003ePaire ou mieux\u003c/strong\u003e, vous pouvez dépenser \u003cstrong\u003e1 Charge de Deck\u003c/strong\u003e pour infliger la moitié de ce bonus à un second ennemi à 5 ft (\u003cem\u003eCleave\u003c/em\u003e).\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

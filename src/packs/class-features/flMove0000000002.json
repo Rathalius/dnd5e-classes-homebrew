@@ -6,10 +6,57 @@
     "_id":  "flMove0000000002",
     "system":  {
                    "activities":  {
+                                      "actFlMoveHigh001":  {
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "units":  "ft",
+                                                                                               "size":  "",
+                                                                                               "width":  "",
+                                                                                               "type":  ""
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "ft",
+                                                                             "value":  "5"
+                                                                         },
+                                                               "type":  "save",
+                                                               "save":  {
+                                                                            "dc":  {
+                                                                                       "formula":  "",
+                                                                                       "calculation":  "cha"
+                                                                                   },
+                                                                            "ability":  [
+                                                                                            "str"
+                                                                                        ]
+                                                                        },
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "action"
+                                                                              },
+                                                               "name":  "Ascension — Projection (1 DT)",
+                                                               "damage":  {
+                                                                              "onSave":  "none",
+                                                                              "parts":  [
 
+                                                                                        ]
+                                                                          },
+                                                               "_id":  "actFlMoveHigh001",
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               }
+                                                           }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 1 rune DT (remplace 1 attaque). Frappe ascendante qui projette une cible (Taille G max) à 3 m en l\u0027air (JS FOR) ; vous pouvez sauter avec elle pour enchaîner vos attaques aériennes avec Avantage.\u003c/p\u003e",
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 1 rune DT (remplace 1 attaque). Frappe ascendante qui projette une cible (Taille G max) à 10 ft en l\u0027air (JS FOR) ; vous pouvez sauter avec elle pour enchaîner vos attaques aériennes avec Avantage.\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

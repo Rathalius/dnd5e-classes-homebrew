@@ -6,7 +6,50 @@
     "_id":  "flMove0000000010",
     "system":  {
                    "activities":  {
+                                      "actFlMoveShow001":  {
+                                                               "damage":  {
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "number":  3,
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "bonus":  "",
+                                                                                                "denomination":  8
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "name":  "Rupture Démoniaque — 3 frappes (4 DT)",
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "action"
+                                                                              },
+                                                               "type":  "damage",
+                                                               "consumption":  {
+                                                                                   "targets":  [
 
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "ft",
+                                                                             "value":  "5"
+                                                                         },
+                                                               "_id":  "actFlMoveShow001"
+                                                           }
                                   },
                    "description":  {
                                        "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 4 runes DT (Action, niv. 15+, rang S+). Enchaînement de 3 frappes automatiques sur une cible avec 3 armes différentes ; chaque touche ajoute votre Dé de Style.\u003c/p\u003e",

@@ -6,10 +6,77 @@
     "_id":  "flVirFeat0000003",
     "system":  {
                    "activities":  {
+                                      "actFlVirSwrd0001":  {
+                                                               "damage":  {
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "number":  1,
+                                                                                                "types":  [
+                                                                                                              "slashing"
+                                                                                                          ],
+                                                                                                "bonus":  "",
+                                                                                                "denomination":  6
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "name":  "Maître d\u0027Armes — Frappe bonus",
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "bonus"
+                                                                              },
+                                                               "type":  "damage",
+                                                               "consumption":  {
+                                                                                   "targets":  [
 
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "ft",
+                                                                             "value":  "5"
+                                                                         },
+                                                               "_id":  "actFlVirSwrd0001"
+                                                           },
+                                      "actFlVirGrd00001":  {
+                                                               "roll":  {
+                                                                            "formula":  "1d8 + @abilities.cha.mod",
+                                                                            "name":  "Réduction Garde Royale",
+                                                                            "prompt":  false,
+                                                                            "visible":  false
+                                                                        },
+                                                               "name":  "Garde Royale — Réduction dégâts",
+                                                               "_id":  "actFlVirGrd00001",
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "type":  "utility",
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "reaction"
+                                                                              }
+                                                           }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eAu début de votre tour (ou 1×/tour gratuitement), choisissez une Stance : \u003cstrong\u003eFaucon\u003c/strong\u003e (AB : téléportation 4,5 m), \u003cstrong\u003eGarde Royale\u003c/strong\u003e (Réaction : réduit dégâts de 1d8 + Mod. CHA et stocke 1 charge, max 3), \u003cstrong\u003eMaître d\u0027Armes\u003c/strong\u003e (+1d6 frappe bonus ou double Botte), \u003cstrong\u003eFlingueur\u003c/strong\u003e (pas de désavantage à distance en mêlée, tir ricochet).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eAu début de votre tour (ou 1×/tour gratuitement), choisissez une Stance : \u003cstrong\u003eFaucon\u003c/strong\u003e (AB : téléportation 15 ft), \u003cstrong\u003eGarde Royale\u003c/strong\u003e (Réaction : réduit dégâts de 1d8 + Mod. CHA et stocke 1 charge, max 3), \u003cstrong\u003eMaître d\u0027Armes\u003c/strong\u003e (+1d6 frappe bonus ou double Botte), \u003cstrong\u003eFlingueur\u003c/strong\u003e (pas de désavantage à distance en mêlée, tir ricochet).\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

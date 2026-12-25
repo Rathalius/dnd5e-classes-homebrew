@@ -1,9 +1,9 @@
 <section class="fl-panel">
   <header class="fl-top">
-    <div class="fl-style-box" style="border-color: {{rankInfo.color}};">
+    <button type="button" class="fl-style-box" style="border-color: {{rankInfo.color}}; cursor: pointer;" data-action="announceStyle" title="🔊 Cliquer pour annoncer le rang de Style à tous les joueurs">
       <span class="fl-style-letter" style="color: {{rankInfo.color}};">{{rankInfo.letter}}</span>
-      <span class="fl-style-name">{{rankInfo.name}}</span>
-    </div>
+      <span class="fl-style-name">{{rankInfo.name}} 🔊</span>
+    </button>
 
     <div class="fl-stats">
       <div class="fl-title-row">
@@ -14,7 +14,7 @@
       </div>
       <div class="fl-bonuses">
         <span>Dé Style : <strong>{{#if rankInfo.die}}+{{rankInfo.die}}{{else}}—{{/if}}</strong></span>
-        <span>Vitesse : <strong>+{{rankInfo.speedBonus}} m</strong></span>
+        <span>Vitesse : <strong>+{{rankInfo.speedBonus}} ft</strong></span>
         <span>Crit : <strong>{{#if (eq rankInfo.critRange 19)}}19–20{{else}}20{{/if}}</strong></span>
       </div>
       <div class="fl-last-weapon">

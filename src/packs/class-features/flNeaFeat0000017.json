@@ -6,10 +6,68 @@
     "_id":  "flNeaFeat0000017",
     "system":  {
                    "activities":  {
+                                      "actFlNeaFin00001":  {
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "units":  "ft",
+                                                                                               "size":  "30",
+                                                                                               "width":  "",
+                                                                                               "type":  "radius"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "self",
+                                                                             "value":  ""
+                                                                         },
+                                                               "type":  "save",
+                                                               "save":  {
+                                                                            "dc":  {
+                                                                                       "formula":  "",
+                                                                                       "calculation":  "cha"
+                                                                                   },
+                                                                            "ability":  [
+                                                                                            "con"
+                                                                                        ]
+                                                                        },
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "action"
+                                                                              },
+                                                               "name":  "Jugement Final — JCE (SSS — 4 DT)",
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "number":  12,
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "bonus":  "",
+                                                                                                "denomination":  8
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "_id":  "actFlNeaFin00001",
+                                                               "consumption":  {
+                                                                                   "targets":  [
 
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               }
+                                                           }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003e\u003cstrong\u003ePrérequis :\u003c/strong\u003e Rang \u003cstrong\u003eSSS\u003c/strong\u003e et Concentration 3 (Action, 4 DT). Vous fendez l\u0027espace dans un rayon de 9 m autour de vous : jusqu\u0027à 6 cibles subissent \u003cstrong\u003e12d8 dégâts de Force\u003c/strong\u003e (JS CON pour moitié) et leur vitesse tombe à 0 jusqu\u0027à la fin de leur tour.\u003c/p\u003e",
+                                       "value":  "\u003cp\u003e\u003cstrong\u003ePrérequis :\u003c/strong\u003e Rang \u003cstrong\u003eSSS\u003c/strong\u003e et Concentration 3 (Action, 4 DT). Vous fendez l\u0027espace dans un rayon de 30 ft autour de vous : jusqu\u0027à 6 cibles subissent \u003cstrong\u003e12d8 dégâts de Force\u003c/strong\u003e (JS CON pour moitié) et leur vitesse tombe à 0 jusqu\u0027à la fin de leur tour.\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

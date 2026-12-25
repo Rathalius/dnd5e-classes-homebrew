@@ -9,7 +9,7 @@
 
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eEn dépensant \u003cstrong\u003e1 Charge de Deck\u003c/strong\u003e après avoir joué une main, appliquez l\u0027effet de l\u0027enseigne dominante : \u003cstrong\u003e♠ Nécrotique\u003c/strong\u003e (pas de récupération de PV jusqu\u0027à votre prochain tour), \u003cstrong\u003e♥ Feu\u003c/strong\u003e (+Mod. CHA feu au début de son tour), \u003cstrong\u003e♦ Foudre\u003c/strong\u003e (perd sa Réaction), \u003cstrong\u003e♣ Force\u003c/strong\u003e (repoussée de 3 m).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eEn dépensant \u003cstrong\u003e1 Charge de Deck\u003c/strong\u003e après avoir joué une main, appliquez l\u0027effet de l\u0027enseigne dominante : \u003cstrong\u003e♠ Nécrotique\u003c/strong\u003e (pas de récupération de PV jusqu\u0027à votre prochain tour), \u003cstrong\u003e♥ Feu\u003c/strong\u003e (+Mod. CHA feu au début de son tour), \u003cstrong\u003e♦ Foudre\u003c/strong\u003e (perd sa Réaction), \u003cstrong\u003e♣ Force\u003c/strong\u003e (repoussée de 10 ft).\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

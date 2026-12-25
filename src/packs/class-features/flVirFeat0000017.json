@@ -6,10 +6,68 @@
     "_id":  "flVirFeat0000017",
     "system":  {
                    "activities":  {
+                                      "actFlVirFin00001":  {
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "units":  "ft",
+                                                                                               "size":  "15",
+                                                                                               "width":  "",
+                                                                                               "type":  "radius"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "self",
+                                                                             "value":  ""
+                                                                         },
+                                                               "type":  "save",
+                                                               "save":  {
+                                                                            "dc":  {
+                                                                                       "formula":  "",
+                                                                                       "calculation":  "cha"
+                                                                                   },
+                                                                            "ability":  [
+                                                                                            "dex"
+                                                                                        ]
+                                                                        },
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "action"
+                                                                              },
+                                                               "name":  "Jugement du Virtuose (SSS — 4 DT)",
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "number":  10,
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "bonus":  "",
+                                                                                                "denomination":  10
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "_id":  "actFlVirFin00001",
+                                                               "consumption":  {
+                                                                                   "targets":  [
 
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               }
+                                                           }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003e\u003cstrong\u003ePrérequis :\u003c/strong\u003e Rang \u003cstrong\u003eSSS\u003c/strong\u003e (Action, 4 DT). Vous traversez le champ de bataille (12 m) en activant vos 4 Stances : toutes les créatures hostiles dans un rayon de 4,5 m subissent \u003cstrong\u003e10d10 dégâts de Force/Feu\u003c/strong\u003e (JS DEX pour moitié) et vous regagnez 2 charges de Garde Royale.\u003c/p\u003e",
+                                       "value":  "\u003cp\u003e\u003cstrong\u003ePrérequis :\u003c/strong\u003e Rang \u003cstrong\u003eSSS\u003c/strong\u003e (Action, 4 DT). Vous traversez le champ de bataille (40 ft) en activant vos 4 Stances : toutes les créatures hostiles dans un rayon de 15 ft subissent \u003cstrong\u003e10d10 dégâts de Force/Feu\u003c/strong\u003e (JS DEX pour moitié) et vous regagnez 2 charges de Garde Royale.\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

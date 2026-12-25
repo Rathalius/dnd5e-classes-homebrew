@@ -9,7 +9,7 @@
 
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eSi la main jouée contient au moins une carte \u003cstrong\u003e♠ Pique\u003c/strong\u003e, la vitesse de la cible est réduite de \u003cstrong\u003e3 m\u003c/strong\u003e et elle subit un \u003cstrong\u003eDésavantage\u003c/strong\u003e à sa prochaine attaque contre une créature autre que vous jusqu\u0027au début de votre prochain tour.\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eSi la main jouée contient au moins une carte \u003cstrong\u003e♠ Pique\u003c/strong\u003e, la vitesse de la cible est réduite de \u003cstrong\u003e10 ft\u003c/strong\u003e et elle subit un \u003cstrong\u003eDésavantage\u003c/strong\u003e à sa prochaine attaque contre une créature autre que vous jusqu\u0027au début de votre prochain tour.\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

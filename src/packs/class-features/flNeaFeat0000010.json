@@ -6,10 +6,53 @@
     "_id":  "flNeaFeat0000010",
     "system":  {
                    "activities":  {
+                                      "actFlNeaGrd00001":  {
+                                                               "damage":  {
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "number":  1,
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "bonus":  "",
+                                                                                                "denomination":  6
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "name":  "Garde Spectrale — Riposte (1 DT)",
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "reaction"
+                                                                              },
+                                                               "type":  "damage",
+                                                               "consumption":  {
+                                                                                   "targets":  [
 
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "ft",
+                                                                             "value":  "5"
+                                                                         },
+                                                               "_id":  "actFlNeaGrd00001"
+                                                           }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eEn \u003cstrong\u003eRéaction\u003c/strong\u003e (1 DT), téléportez-vous à 1,5 m d\u0027une cible marquée par une Lame Spectrale ou invoquez un anneau de lames (+3 CA jusqu\u0027au début de votre tour, 1d6 Force aux attaquants en mêlée).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eEn \u003cstrong\u003eRéaction\u003c/strong\u003e (1 DT), téléportez-vous à 5 ft d\u0027une cible marquée par une Lame Spectrale ou invoquez un anneau de lames (+3 CA jusqu\u0027au début de votre tour, 1d6 Force aux attaquants en mêlée).\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

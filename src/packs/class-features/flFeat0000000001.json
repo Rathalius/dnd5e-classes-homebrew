@@ -29,6 +29,50 @@
                                                                                   "value":  null,
                                                                                   "type":  "special"
                                                                               }
+                                                           },
+                                      "actFlStyleDie001":  {
+                                                               "damage":  {
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "@scale.fiel-lame.style-die",
+                                                                                                               "enabled":  true
+                                                                                                           },
+                                                                                                "number":  null,
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "bonus":  "",
+                                                                                                "denomination":  null
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "name":  "Dé de Style (1×/tour)",
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "special"
+                                                                              },
+                                                               "type":  "damage",
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "ft",
+                                                                             "value":  "5"
+                                                                         },
+                                                               "_id":  "actFlStyleDie001"
                                                            }
                                   },
                    "description":  {

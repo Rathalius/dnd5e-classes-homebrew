@@ -37,6 +37,11 @@ import {
 } from "./fiel-lame/fl-state.mjs";
 import { STYLE_RANKS, FIEL_LAME_PATHS, getFielLameProgression } from "./fiel-lame/fl-engine.mjs";
 import { FielLameHUD } from "./fiel-lame/fl-hud.mjs";
+import {
+  registerFielLameAudioSettings,
+  registerFielLameAudioSocket,
+  playStyleRankSound
+} from "./fiel-lame/fl-audio.mjs";
 
 const activeCroupierHuds = new Map();
 const activeFielLameHuds = new Map();
@@ -73,9 +78,11 @@ export function openFielLameHUD(actor = null) {
 
 Hooks.once("init", () => {
   console.log(`${MODULE_ID} | Initialisation du module Classes Homebrew D&D 5.5 (Croupier + Fiel-Lame)`);
+  registerFielLameAudioSettings();
 });
 
 Hooks.once("ready", () => {
+  registerFielLameAudioSocket();
   const mod = game.modules.get(MODULE_ID);
   if (mod) {
     mod.api = {
@@ -102,6 +109,7 @@ Hooks.once("ready", () => {
         toggleDevilTrigger,
         activateSinDevilTrigger,
         getFielLameProgression,
+        playStyleRankSound,
         STYLE_RANKS,
         FIEL_LAME_PATHS,
         FielLameHUD
@@ -176,13 +184,13 @@ Hooks.on("dnd5e.postUseActivity", (activity) => {
 
   if (id === "sabot-du-croupier" || /sabot du croupier/i.test(name)) {
     openCroupierHUD(actor);
-  } else if (id === "jauge-de-style" || /jauge de style/i.test(name)) {
+  } else if (activity._id === "actFlStyleHud001") {
     openFielLameHUD(actor);
-  } else if (id === "provocation-fl" || /provocation/i.test(name)) {
+  } else if (id === "provocation-fl" || activity._id === "actFlTaunt000001") {
     if (hasFielLameClass(actor)) triggerTaunt(actor, 1);
-  } else if (id === "devil-trigger-fl") {
+  } else if (id === "devil-trigger-fl" || activity._id === "actFlDevTrig0001") {
     if (hasFielLameClass(actor)) toggleDevilTrigger(actor);
-  } else if (id === "sin-devil-trigger-fl") {
+  } else if (activity._id === "actFlSinDevT0001") {
     if (hasFielLameClass(actor)) activateSinDevilTrigger(actor);
   }
 });

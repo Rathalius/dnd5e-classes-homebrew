@@ -9,7 +9,7 @@
 
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eEn dépensant \u003cstrong\u003e1 Charge de Deck\u003c/strong\u003e lorsque vous jouez un \u003cstrong\u003eBrelan ou mieux\u003c/strong\u003e, votre bonus \u003ccode\u003eMult. × Mod. CHA\u003c/code\u003e frappe toutes les créatures hostiles dans une émanation de \u003cstrong\u003e3 m\u003c/strong\u003e autour de vous (JS DEX DD Croupier pour demi-dégâts).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eEn dépensant \u003cstrong\u003e1 Charge de Deck\u003c/strong\u003e lorsque vous jouez un \u003cstrong\u003eBrelan ou mieux\u003c/strong\u003e, votre bonus \u003ccode\u003eMult. × Mod. CHA\u003c/code\u003e frappe toutes les créatures hostiles dans une émanation de \u003cstrong\u003e10 ft\u003c/strong\u003e autour de vous (JS DEX DD Croupier pour demi-dégâts).\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

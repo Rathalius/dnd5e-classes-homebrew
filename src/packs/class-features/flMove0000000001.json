@@ -6,10 +6,68 @@
     "_id":  "flMove0000000001",
     "system":  {
                    "activities":  {
+                                      "actFlMoveStng001":  {
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "units":  "ft",
+                                                                                               "size":  "",
+                                                                                               "width":  "",
+                                                                                               "type":  ""
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "ft",
+                                                                             "value":  "20"
+                                                                         },
+                                                               "type":  "save",
+                                                               "save":  {
+                                                                            "dc":  {
+                                                                                       "formula":  "",
+                                                                                       "calculation":  "cha"
+                                                                                   },
+                                                                            "ability":  [
+                                                                                            "str"
+                                                                                        ]
+                                                                        },
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "action"
+                                                                              },
+                                                               "name":  "Dard Perforant (1 DT)",
+                                                               "damage":  {
+                                                                              "onSave":  "none",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "number":  1,
+                                                                                                "types":  [
+                                                                                                              "piercing"
+                                                                                                          ],
+                                                                                                "bonus":  "",
+                                                                                                "denomination":  8
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "_id":  "actFlMoveStng001",
+                                                               "consumption":  {
+                                                                                   "targets":  [
 
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               }
+                                                           }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 1 rune DT (remplace 1 attaque). Foncez de 6 m en ligne droite sans attaque d\u0027opportunité et portez une estocade : +1d8 dégâts perforants et repousse la cible de 3 m (JS FOR ou \u003cem\u003eÀ terre\u003c/em\u003e).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 1 rune DT (remplace 1 attaque). Foncez de 20 ft en ligne droite sans attaque d\u0027opportunité et portez une estocade : +1d8 dégâts perforants et repousse la cible de 10 ft (JS FOR ou \u003cem\u003eÀ terre\u003c/em\u003e).\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

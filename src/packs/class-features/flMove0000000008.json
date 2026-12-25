@@ -6,10 +6,68 @@
     "_id":  "flMove0000000008",
     "system":  {
                    "activities":  {
+                                      "actFlMoveRain001":  {
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "units":  "ft",
+                                                                                               "size":  "10",
+                                                                                               "width":  "",
+                                                                                               "type":  "cylinder"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "self",
+                                                                             "value":  ""
+                                                                         },
+                                                               "type":  "save",
+                                                               "save":  {
+                                                                            "dc":  {
+                                                                                       "formula":  "",
+                                                                                       "calculation":  "cha"
+                                                                                   },
+                                                                            "ability":  [
+                                                                                            "dex"
+                                                                                        ]
+                                                                        },
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "action"
+                                                                              },
+                                                               "name":  "Pluie de Balles (2 DT)",
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "number":  3,
+                                                                                                "types":  [
+                                                                                                              "piercing"
+                                                                                                          ],
+                                                                                                "bonus":  "@abilities.dex.mod",
+                                                                                                "denomination":  6
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "_id":  "actFlMoveRain001",
+                                                               "consumption":  {
+                                                                                   "targets":  [
 
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               }
+                                                           }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 2 runes DT (Action, en l\u0027air, niv. 5+). Enchaînez des tirs en spirale dans un cylindre de 3 m sous vous : 3d6 + Mod. DEX dégâts perforants/force (JS DEX pour moitié).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 2 runes DT (Action, en l\u0027air, niv. 5+). Enchaînez des tirs en spirale dans un cylindre de 10 ft sous vous : 3d6 + Mod. DEX dégâts perforants/force (JS DEX pour moitié).\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

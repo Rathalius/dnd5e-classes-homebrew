@@ -76,6 +76,6 @@
 ## 4. Les 4 Decks (Sous-classes — Niv. 3, 6, 10, 14)
 
 - **Deck Mêlée (Lames / Fer)** : Armures intermédiaires, boucliers, armes martiales ; dégâts physiques d'arme, *Enchaînement*, *Frappe d'Acier (♠)*, *Tourbillon de Lames*, *Exécution Royale*.
-- **Deck Magie (Arcane / Chaos)** : *Trait Arcanique* (1d10 Force, 18 m, CHA), *Résonance d'Enseigne* (♠ Nécrotique, ♥ Feu, ♦ Foudre, ♣ Force), *Surcharge Élémentaire*, *Cascade Arcanique*, *Singularité du Chaos*.
+- **Deck Magie (Arcane / Chaos)** : *Trait Arcanique* (1d10 Force, 60 ft, CHA), *Résonance d'Enseigne* (♠ Nécrotique, ♥ Feu, ♦ Foudre, ♣ Force), *Surcharge Élémentaire*, *Cascade Arcanique*, *Singularité du Chaos*.
 - **Deck Support (Atouts / Contrôle)** : *Atout Tactique* (+CA temporaire & Avantage allié OU malus `-1d4` à `-1d8` ennemi), *Redistribution* (repositionnement sans AO), *Coup de Bluff* (buff + malus simultanés), *Maître de la Table*.
 - **Deck Soins (Cœurs / Grâce)** : *Grâce du Cœur* (PV rendus / excédent en PV temporaires), *Purification Cardiaque* (retrait d'états), *Battement Partagé* (PV temp. par ♥), *Miracle Royal* (soin de zone + retrait de 2 états).

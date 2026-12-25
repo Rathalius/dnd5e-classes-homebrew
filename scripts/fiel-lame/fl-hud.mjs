@@ -16,6 +16,7 @@ import {
   activateSinDevilTrigger
 } from "./fl-state.mjs";
 import { getFielLameProgression } from "./fl-engine.mjs";
+import { playStyleRankSound } from "./fl-audio.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
@@ -45,7 +46,8 @@ export class FielLameHUD extends HandlebarsApplicationMixin(ApplicationV2) {
       clickRune: FielLameHUD.#onClickRune,
       setStance: FielLameHUD.#onSetStance,
       adjustResource: FielLameHUD.#onAdjustResource,
-      readGrimoire: FielLameHUD.#onReadGrimoire
+      readGrimoire: FielLameHUD.#onReadGrimoire,
+      announceStyle: FielLameHUD.#onAnnounceStyle
     }
   };
 
@@ -222,5 +224,10 @@ export class FielLameHUD extends HandlebarsApplicationMixin(ApplicationV2) {
       content: `<p>📖 <strong>${this.actor.name}</strong> lit le Grimoire : <strong>+2 Runes de DT</strong> (${state.dtCurrent}/${state.dtMax}).</p>`
     });
     this.render({ force: false });
+  }
+
+  static async #onAnnounceStyle() {
+    const state = await getOrInitFielLameState(this.actor);
+    await playStyleRankSound(state.styleRank);
   }
 }

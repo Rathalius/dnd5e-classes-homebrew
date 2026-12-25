@@ -14,6 +14,7 @@ import {
   computeTurnStart,
   computeTurnEnd
 } from "./fl-engine.mjs";
+import { playStyleRankSound } from "./fl-audio.mjs";
 
 export const MODULE_ID = "dnd5e-classes-homebrew";
 export const FL_FLAG_KEY = "fielLameState";
@@ -144,6 +145,11 @@ export async function registerStyledAttack(actor, weaponId, actionType = "weapon
   const res = computeStyledAttack(state, { weaponId, weaponName, actionType, isCrit });
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, res.nextState);
 
+  // Annonceur sonore multijoueur lors d'une montée de rang
+  if (res.styleDelta > 0) {
+    playStyleRankSound(res.nextState.styleRank);
+  }
+
   const badges = [];
   if (res.isStale) {
     badges.push(`<span class="fl-badge stale">⚠️ Anti-Spam (+0 Style)</span>`);
@@ -163,7 +169,7 @@ export async function registerStyledAttack(actor, weaponId, actionType = "weapon
         <div class="fl-chat-card" style="border-left: 4px solid ${res.rankInfo.color}; padding-left: 8px;">
           <h3>⚔️ ${actor.name} — ${weaponName || weaponId}</h3>
           <div class="fl-chat-badges">${badges.join(" ")}</div>
-          <p><small>${dieNote} • Seuil Critique : ${res.rankInfo.critRange === 19 ? "19–20" : "20"} • Mobilité : +${res.rankInfo.speedBonus} m</small></p>
+          <p><small>${dieNote} • Seuil Critique : ${res.rankInfo.critRange === 19 ? "19–20" : "20"} • Mobilité : +${res.rankInfo.speedBonus} ft</small></p>
         </div>
       `
     });
@@ -179,6 +185,10 @@ export async function triggerTaunt(actor, enemyCount = 1) {
   const state = await getOrInitFielLameState(actor);
   const res = computeTaunt(state, enemyCount);
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, res.nextState);
+
+  if (res.styleGain > 0) {
+    playStyleRankSound(res.nextState.styleRank);
+  }
 
   // Active Effect rappelant que la prochaine attaque ennemie bénéficie de l'Avantage
   await applyTimedEffect(actor, {
@@ -240,7 +250,7 @@ export async function toggleDevilTrigger(actor) {
     name: "Devil Trigger",
     img: "icons/creatures/magical/spirit-fire-orange.webp",
     changes: [
-      { key: "system.attributes.movement.walk", type: "add", value: "3" },
+      { key: "system.attributes.movement.walk", type: "add", value: "10" },
       { key: "system.rolls.damage.mwak.bonus", type: "add", value: "+1d6" },
       { key: "system.rolls.damage.rwak.bonus", type: "add", value: "+1d6" }
     ],
@@ -253,7 +263,7 @@ export async function toggleDevilTrigger(actor) {
       <div class="fl-chat-card" style="border-left: 4px solid #ef4444; padding-left: 8px;">
         <h3>👹 DEVIL TRIGGER ACTIVÉ — ${actor.name}</h3>
         <p>Runes : <strong>${next.dtCurrent}/${next.dtMax}</strong> (draine 2 runes au début de chaque tour).</p>
-        <p><small>Effets : +3 m vitesse, +1d6 dégâts démoniaques par attaque d'arme, régénération +${getRegenMod(actor)} PV/tour.</small></p>
+        <p><small>Effets : +10 ft vitesse, +1d6 dégâts démoniaques par attaque d'arme, régénération +${getRegenMod(actor)} PV/tour.</small></p>
       </div>
     `
   });
@@ -288,7 +298,7 @@ export async function activateSinDevilTrigger(actor) {
     name: "Sin Devil Trigger",
     img: "icons/magic/fire/blast-jet-stream-embers-orange.webp",
     changes: [
-      { key: "system.attributes.movement.fly", type: "upgrade", value: "18" },
+      { key: "system.attributes.movement.fly", type: "upgrade", value: "60" },
       { key: "system.rolls.damage.mwak.bonus", type: "add", value: "+2d8" },
       { key: "system.rolls.damage.rwak.bonus", type: "add", value: "+2d8" }
     ],
@@ -300,7 +310,7 @@ export async function activateSinDevilTrigger(actor) {
     content: `
       <div class="fl-chat-card" style="border-left: 4px solid #a855f7; padding-left: 8px;">
         <h3>👑 SIN DEVIL TRIGGER — ${actor.name}</h3>
-        <p>10 runes consumées ! <strong>2 tours</strong> de forme apocalyptique : Vol 18 m, +2d8 dégâts démoniaques, résistances physiques/élémentaires.</p>
+        <p>10 runes consumées ! <strong>2 tours</strong> de forme apocalyptique : Vol 60 ft, +2d8 dégâts démoniaques, résistances physiques/élémentaires.</p>
         <p><small>⚠️ Contrecoup à la fin : DT à 0, Style retombé à D, 1 tour sans génération de DT.</small></p>
       </div>
     `
@@ -357,6 +367,7 @@ export async function handleFielLameTurnEnd(actor) {
   const { nextState, decayed, rankInfo } = computeTurnEnd(state);
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, nextState);
   if (decayed) {
+    if (nextState.styleRank === 0) playStyleRankSound("D");
     ui?.notifications?.info(`📉 ${actor.name} n'a ni attaqué ni provoqué : Style descend à ${rankInfo.letter}.`);
   }
 }
@@ -380,6 +391,9 @@ export async function handleFielLameDamageTaken(actor, damageAmount) {
 
   const res = computeDamageTaken(state, damageAmount, conSaveSucceeded);
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, res.nextState);
+  if (res.styleDrop > 0 && res.nextState.styleRank === 0) {
+    playStyleRankSound("D");
+  }
 
   if (typeof ChatMessage !== "undefined") {
     await ChatMessage.create({

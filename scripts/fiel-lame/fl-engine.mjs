@@ -6,11 +6,11 @@
 export const STYLE_RANKS = Object.freeze([
   { index: 0, letter: "D", name: "Dismal", color: "#64748b", die: null, speedBonus: 0, critRange: 20, dtGain: 1 },
   { index: 1, letter: "C", name: "Crazy", color: "#3b82f6", die: "1d4", speedBonus: 0, critRange: 20, dtGain: 1 },
-  { index: 2, letter: "B", name: "Badass", color: "#10b981", die: "1d6", speedBonus: 1.5, critRange: 20, dtGain: 1 },
-  { index: 3, letter: "A", name: "Apocalyptic", color: "#eab308", die: "1d8", speedBonus: 3, critRange: 20, dtGain: 2 },
-  { index: 4, letter: "S", name: "Savage", color: "#f97316", die: "1d10", speedBonus: 3, critRange: 19, dtGain: 2 },
-  { index: 5, letter: "SS", name: "Sick Skills", color: "#ef4444", die: "1d12", speedBonus: 4.5, critRange: 19, dtGain: 3 },
-  { index: 6, letter: "SSS", name: "Smokin' Sexy Style", color: "#a855f7", die: "2d6", speedBonus: 6, critRange: 19, dtGain: 3 }
+  { index: 2, letter: "B", name: "Badass", color: "#10b981", die: "1d6", speedBonus: 5, critRange: 20, dtGain: 1 },
+  { index: 3, letter: "A", name: "Apocalyptic", color: "#eab308", die: "1d8", speedBonus: 10, critRange: 20, dtGain: 2 },
+  { index: 4, letter: "S", name: "Savage", color: "#f97316", die: "1d10", speedBonus: 10, critRange: 19, dtGain: 2 },
+  { index: 5, letter: "SS", name: "Sick Skills", color: "#ef4444", die: "1d12", speedBonus: 15, critRange: 19, dtGain: 3 },
+  { index: 6, letter: "SSS", name: "Smokin' Sexy Style", color: "#a855f7", die: "2d6", speedBonus: 20, critRange: 19, dtGain: 3 }
 ]);
 
 export const FIEL_LAME_PATHS = Object.freeze({
@@ -22,10 +22,10 @@ export const FIEL_LAME_PATHS = Object.freeze({
 });
 
 export const VIRTUOSE_STANCES = Object.freeze({
-  trickster: { id: "trickster", name: "Faucon (Mobilité / Téléportation)", desc: "Action Bonus : téléportation 4,5 m ou Esquive partielle." },
+  trickster: { id: "trickster", name: "Faucon (Mobilité / Téléportation)", desc: "Action Bonus : téléportation 15 ft ou Esquive partielle." },
   royalguard: { id: "royalguard", name: "Garde Royale (Parade / Stockage)", desc: "Réaction : réduit dégâts de 1d8 + Mod. CHA et stocke 1 charge (max 3)." },
   swordmaster: { id: "swordmaster", name: "Maître d'Armes (Enchaînement)", desc: "Ajoute une frappe d'arme supplémentaire à 1d6 ou étend la Botte d'arme." },
-  gunslinger: { id: "gunslinger", name: "Flingueur (Pression à distance)", desc: "Ignore le rechargement/désavantage à 1,5 m ; tir ricochet sur 2e cible." }
+  gunslinger: { id: "gunslinger", name: "Flingueur (Pression à distance)", desc: "Ignore le rechargement/désavantage à 5 ft ; tir ricochet sur 2e cible." }
 });
 
 /**

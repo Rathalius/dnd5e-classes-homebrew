@@ -6,7 +6,50 @@
     "_id":  "flVirFeat0000010",
     "system":  {
                    "activities":  {
+                                      "actFlVirArs00001":  {
+                                                               "damage":  {
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "number":  1,
+                                                                                                "types":  [
+                                                                                                              "fire"
+                                                                                                          ],
+                                                                                                "bonus":  "",
+                                                                                                "denomination":  8
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "name":  "Arsenal Infini (+1d8 élémentaire)",
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "special"
+                                                                              },
+                                                               "type":  "damage",
+                                                               "consumption":  {
+                                                                                   "targets":  [
 
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "ft",
+                                                                             "value":  "5"
+                                                                         },
+                                                               "_id":  "actFlVirArs00001"
+                                                           }
                                   },
                    "description":  {
                                        "value":  "\u003cp\u003eLorsque vous changez de Stance et d\u0027arme dans le même tour, votre première attaque gagne \u003cstrong\u003e+1d8 dégâts élémentaires\u003c/strong\u003e (Feu, Foudre ou Force) et génère +1 rune DT supplémentaire (1×/tour).\u003c/p\u003e",

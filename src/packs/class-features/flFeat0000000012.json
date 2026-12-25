@@ -29,10 +29,69 @@
                                                                                   "value":  1,
                                                                                   "type":  "bonus"
                                                                               }
+                                                           },
+                                      "actFlSdtBlast001":  {
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "units":  "ft",
+                                                                                               "size":  "20",
+                                                                                               "width":  "",
+                                                                                               "type":  "radius"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "self",
+                                                                             "value":  ""
+                                                                         },
+                                                               "type":  "save",
+                                                               "save":  {
+                                                                            "dc":  {
+                                                                                       "formula":  "",
+                                                                                       "calculation":  "cha"
+                                                                                   },
+                                                                            "ability":  [
+                                                                                            "dex"
+                                                                                        ]
+                                                                        },
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "action"
+                                                                              },
+                                                               "name":  "Frappe Apocalyptique (Zone SDT)",
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "number":  6,
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "bonus":  "",
+                                                                                                "denomination":  10
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "_id":  "actFlSdtBlast001",
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               }
                                                            }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003ePar une \u003cstrong\u003eAction bonus\u003c/strong\u003e avec une jauge pleine (\u003cstrong\u003e10 runes\u003c/strong\u003e), entrez en forme apocalyptique pendant \u003cstrong\u003e2 tours\u003c/strong\u003e : \u003cstrong\u003eVol 18 m\u003c/strong\u003e, \u003cstrong\u003e+2d8 dégâts démoniaques\u003c/strong\u003e par attaque, résistances physiques/élémentaires et accès à une frappe de zone dévastatrice (6d10 Force/Feu, rayon 6 m, JS DEX). \u003cstrong\u003eContrecoup :\u003c/strong\u003e à la fin des 2 tours, DT à 0, Style retombé à D, et impossible de générer du DT jusqu\u0027au début du tour suivant.\u003c/p\u003e",
+                                       "value":  "\u003cp\u003ePar une \u003cstrong\u003eAction bonus\u003c/strong\u003e avec une jauge pleine (\u003cstrong\u003e10 runes\u003c/strong\u003e), entrez en forme apocalyptique pendant \u003cstrong\u003e2 tours\u003c/strong\u003e : \u003cstrong\u003eVol 60 ft\u003c/strong\u003e, \u003cstrong\u003e+2d8 dégâts démoniaques\u003c/strong\u003e par attaque, résistances physiques/élémentaires et accès à une frappe de zone dévastatrice (6d10 Force/Feu, rayon 20 ft, JS DEX). \u003cstrong\u003eContrecoup :\u003c/strong\u003e à la fin des 2 tours, DT à 0, Style retombé à D, et impossible de générer du DT jusqu\u0027au début du tour suivant.\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

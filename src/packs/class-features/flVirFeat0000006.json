@@ -6,7 +6,50 @@
     "_id":  "flVirFeat0000006",
     "system":  {
                    "activities":  {
+                                      "actFlVirLib00001":  {
+                                                               "damage":  {
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "number":  2,
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "bonus":  "",
+                                                                                                "denomination":  8
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "name":  "Libération Royale (par charge)",
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "action"
+                                                                              },
+                                                               "type":  "damage",
+                                                               "consumption":  {
+                                                                                   "targets":  [
 
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "ft",
+                                                                             "value":  "5"
+                                                                         },
+                                                               "_id":  "actFlVirLib00001"
+                                                           }
                                   },
                    "description":  {
                                        "value":  "\u003cp\u003eEn \u003cstrong\u003eGarde Royale\u003c/strong\u003e, dépensez vos charges stockées sur une frappe de mêlée pour infliger \u003cstrong\u003e+2d8 dégâts de Force par charge\u003c/strong\u003e (jusqu\u0027à 6d8) et gagner +1 rang de Style. Sous \u003cstrong\u003eDT\u003c/strong\u003e, vous pouvez changer de Stance 2×/tour.\u003c/p\u003e",

@@ -41,13 +41,13 @@
                                                                                   "type":  "action"
                                                                               },
                                                                "range":  {
-                                                                             "units":  "m",
-                                                                             "value":  18
+                                                                             "units":  "ft",
+                                                                             "value":  60
                                                                          }
                                                            }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eVous pouvez lancer un \u003cstrong\u003eTrait Arcanique\u003c/strong\u003e (attaque de sort à distance 18 m, CHA, \u003ccode\u003e1d10\u003c/code\u003e Force) à la place d\u0027une attaque d\u0027arme. Votre bonus \u003ccode\u003eMult. × Mod. CHA\u003c/code\u003e est infligé en dégâts élémentaires selon l\u0027enseigne dominante : \u003cstrong\u003e♠ Nécrotique\u003c/strong\u003e, \u003cstrong\u003e♥ Feu\u003c/strong\u003e, \u003cstrong\u003e♦ Foudre\u003c/strong\u003e, \u003cstrong\u003e♣ Force\u003c/strong\u003e.\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eVous pouvez lancer un \u003cstrong\u003eTrait Arcanique\u003c/strong\u003e (attaque de sort à distance 60 ft, CHA, \u003ccode\u003e1d10\u003c/code\u003e Force) à la place d\u0027une attaque d\u0027arme. Votre bonus \u003ccode\u003eMult. × Mod. CHA\u003c/code\u003e est infligé en dégâts élémentaires selon l\u0027enseigne dominante : \u003cstrong\u003e♠ Nécrotique\u003c/strong\u003e, \u003cstrong\u003e♥ Feu\u003c/strong\u003e, \u003cstrong\u003e♦ Foudre\u003c/strong\u003e, \u003cstrong\u003e♣ Force\u003c/strong\u003e.\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

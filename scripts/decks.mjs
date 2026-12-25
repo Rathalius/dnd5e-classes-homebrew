@@ -6,7 +6,7 @@ export const MAGIC_SUIT_DAMAGE = Object.freeze({
   spades: { type: "necrotic", label: "Nécrotique", rider: "La cible ne peut pas récupérer de PV jusqu'à votre prochain tour (1 Charge)." },
   hearts: { type: "fire", label: "Feu", rider: "Brûlure : subit +Mod. CHA dégâts de feu au début de son prochain tour (1 Charge)." },
   diamonds: { type: "lightning", label: "Foudre", rider: "Électrocutée : ne peut pas prendre de réaction jusqu'au début de son prochain tour (1 Charge)." },
-  clubs: { type: "force", label: "Force", rider: "Onde de choc : repoussée de 3 m en ligne droite (1 Charge)." }
+  clubs: { type: "force", label: "Force", rider: "Onde de choc : repoussée de 10 ft en ligne droite (1 Charge)." }
 });
 
 export const DECKS = Object.freeze({
@@ -116,10 +116,10 @@ export function resolveDeckEffect({
       const hasFace = playedCards.some(c => c.rank >= 11);
       const notes = [`Ajoute **+${totalBonus}** dégâts physiques (type de l'arme) à votre attaque.`];
       if (handEval.tier >= 2) {
-        notes.push(`*Enchaînement* : 1 Charge de Deck pour infliger **+${Math.floor(totalBonus / 2)}** à un 2e ennemi à 1,5 m.`);
+        notes.push(`*Enchaînement* : 1 Charge de Deck pour infliger **+${Math.floor(totalBonus / 2)}** à un 2e ennemi à 5 ft.`);
       }
       if (level >= 6 && hasSpade) {
-        notes.push(`*Frappe d'Acier (♠)* : Vitesse cible -3 m et Désavantage aux attaques contre vos alliés.`);
+        notes.push(`*Frappe d'Acier (♠)* : Vitesse cible -10 ft et Désavantage aux attaques contre vos alliés.`);
       }
       if (level >= 14 && hasFace && handEval.tier >= 3) {
         notes.push(`*Exécution Royale* : Ignore les résistances physiques ; JS FOR ou *À terre*.`);
@@ -140,7 +140,7 @@ export function resolveDeckEffect({
         notes.push(`*Surcharge (${suitInfo.label})* : ${suitInfo.rider}`);
       }
       if (level >= 10 && (handEval.id === "flush" || handEval.id === "straight" || handEval.tier >= 7)) {
-        notes.push(`*Cascade Arcanique* : Étendez les dégâts à 2 autres cibles à 6 m (JS DEX pour moitié).`);
+        notes.push(`*Cascade Arcanique* : Étendez les dégâts à 2 autres cibles à 20 ft (JS DEX pour moitié).`);
       }
       return {
         mode: "damage",
@@ -155,8 +155,8 @@ export function resolveDeckEffect({
       const acBonus = Math.min(effectiveMult, 4);
       const malusDie = effectiveMult >= 4 ? "1d8" : effectiveMult >= 3 ? "1d6" : "1d4";
       const notes = [
-        `Allié (18 m) : **+${acBonus} CA** jusqu'au début de votre prochain tour + **Avantage** au prochain jet d'attaque/sauvegarde (valeur d'atout : ${totalBonus}).`,
-        `OU Ennemi (18 m) : **-${malusDie}** au prochain jet d'attaque ou sauvegarde.`
+        `Allié (60 ft) : **+${acBonus} CA** jusqu'au début de votre prochain tour + **Avantage** au prochain jet d'attaque/sauvegarde (valeur d'atout : ${totalBonus}).`,
+        `OU Ennemi (60 ft) : **-${malusDie}** au prochain jet d'attaque ou sauvegarde.`
       ];
       if (level >= 6) {
         notes.push(`*Redistribution* : 1 Charge de Deck pour déplacer jusqu'à ${effectiveMult} allié(s) de moitié vitesse sans attaque d'opportunité.`);
@@ -176,14 +176,14 @@ export function resolveDeckEffect({
 
     case "soins": {
       const heartsCount = playedCards.filter(c => c.suit === "hearts").length;
-      const notes = [`Soigne une cible alliée à 18 m de **+${totalBonus} PV** (excédent ou cible pleine : PV temporaires).`];
+      const notes = [`Soigne une cible alliée à 60 ft de **+${totalBonus} PV** (excédent ou cible pleine : PV temporaires).`];
       if (level >= 6 && handEval.tier >= 4) {
         notes.push(`*Purification Cardiaque* : Retire gratuitement 1 état (Aveuglé, Assourdi, Charmé, Effrayé, Empoisonné ou Paralysé).`);
       } else if (level >= 6 && handEval.tier >= 2) {
         notes.push(`*Purification Cardiaque* : 1 Charge de Deck pour retirer 1 état préjudiciable.`);
       }
       if (level >= 10 && heartsCount > 0) {
-        notes.push(`*Battement Partagé (${heartsCount}×♥)* : +${heartsCount * Math.max(1, chaMod)} PV temporaires à un 2e allié à 9 m.`);
+        notes.push(`*Battement Partagé (${heartsCount}×♥)* : +${heartsCount * Math.max(1, chaMod)} PV temporaires à un 2e allié à 30 ft.`);
       }
       return {
         mode: "heal",

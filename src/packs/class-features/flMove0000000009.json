@@ -6,10 +6,68 @@
     "_id":  "flMove0000000009",
     "system":  {
                    "activities":  {
+                                      "actFlMoveReal001":  {
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "units":  "ft",
+                                                                                               "size":  "",
+                                                                                               "width":  "",
+                                                                                               "type":  ""
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "ft",
+                                                                             "value":  "5"
+                                                                         },
+                                                               "type":  "save",
+                                                               "save":  {
+                                                                            "dc":  {
+                                                                                       "formula":  "",
+                                                                                       "calculation":  "cha"
+                                                                                   },
+                                                                            "ability":  [
+                                                                                            "con"
+                                                                                        ]
+                                                                        },
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "action"
+                                                                              },
+                                                               "name":  "Impact Sismique (3 DT)",
+                                                               "damage":  {
+                                                                              "onSave":  "none",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "number":  5,
+                                                                                                "types":  [
+                                                                                                              "fire"
+                                                                                                          ],
+                                                                                                "bonus":  "",
+                                                                                                "denomination":  8
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "_id":  "actFlMoveReal001",
+                                                               "consumption":  {
+                                                                                   "targets":  [
 
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               }
+                                                           }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 3 runes DT (Action, niv. 11+, rang A+). Uppercut dévastateur en mêlée : dégâts de l\u0027arme + 5d8 Feu/Force et projette la cible de 6 m (\u003cem\u003eÉtourdi\u003c/em\u003e jusqu\u0027à la fin de son tour sur JS CON raté).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 3 runes DT (Action, niv. 11+, rang A+). Uppercut dévastateur en mêlée : dégâts de l\u0027arme + 5d8 Feu/Force et projette la cible de 20 ft (\u003cem\u003eÉtourdi\u003c/em\u003e jusqu\u0027à la fin de son tour sur JS CON raté).\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

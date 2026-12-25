@@ -6,7 +6,50 @@
     "_id":  "flMove0000000004",
     "system":  {
                    "activities":  {
+                                      "actFlMoveDans001":  {
+                                                               "damage":  {
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "number":  1,
+                                                                                                "types":  [
+                                                                                                              "slashing"
+                                                                                                          ],
+                                                                                                "bonus":  "",
+                                                                                                "denomination":  6
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "name":  "Danse Macabre — Frappe rapide (2 DT)",
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "bonus"
+                                                                              },
+                                                               "type":  "damage",
+                                                               "consumption":  {
+                                                                                   "targets":  [
 
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "ft",
+                                                                             "value":  "5"
+                                                                         },
+                                                               "_id":  "actFlMoveDans001"
+                                                           }
                                   },
                    "description":  {
                                        "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 2 runes DT (Action Bonus, rang B+). Déchaînez 2 frappes rapides avec une arme légère/différente (dégâts de l\u0027arme sans modificateur, mais compte comme technique distincte pour le Style).\u003c/p\u003e",
