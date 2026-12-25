@@ -6,6 +6,7 @@
 import {
   evaluatePokerHand,
   discardAndDrawFromDeck,
+  returnShuffleAndRedraw,
   resetFullDeck
 } from "./poker-engine.mjs";
 import { evaluateJokers } from "./jokers.mjs";
@@ -296,8 +297,9 @@ export async function playHand(actor, selectedCardIds, targetToken = null, optio
 }
 
 /**
- * Défausse 1 à 5 cartes : consomme 1 charge de Défausse, place les cartes en pile de défausse
- * (récupérées au Repos long) et pioche depuis le sabot restant jusqu'à 5 cartes.
+ * Défausse 1 à 5 cartes : consomme 1 charge de Défausse, remet les cartes défaussées dans le sabot,
+ * exécute un Fisher-Yates shuffle sur le sabot et repioche pour compléter la main jusqu'à 5 cartes.
+ * (Ne modifie pas `discardPile`, qui contient uniquement les cartes jouées jusqu'au Repos long.)
  *
  * @param {Actor} actor
  * @param {string[]} selectedCardIds
@@ -313,14 +315,13 @@ export async function discardAndRedraw(actor, selectedCardIds) {
     return null;
   }
   if (state.deck.length === 0) {
-    ui?.notifications?.warn("Le sabot est vide : prenez un Repos long pour récupérer vos 52 cartes.");
+    ui?.notifications?.warn("Le sabot est vide : impossible de renouveler vos cartes avant un Repos long.");
     return null;
   }
 
-  const { removedCards, drawnCards, nextHand, nextDeck, nextDiscardPile } = discardAndDrawFromDeck(
+  const { removedCards, drawnCards, nextHand, nextDeck } = returnShuffleAndRedraw(
     state.deck,
     state.hand,
-    state.discardPile ?? [],
     selectedCardIds,
     HAND_SIZE
   );
@@ -329,7 +330,6 @@ export async function discardAndRedraw(actor, selectedCardIds) {
     ...foundry.utils.deepClone(state),
     hand: nextHand,
     deck: nextDeck,
-    discardPile: nextDiscardPile,
     discardCharges: {
       ...state.discardCharges,
       value: Math.max(0, state.discardCharges.value - 1)
@@ -347,7 +347,7 @@ export async function discardAndRedraw(actor, selectedCardIds) {
         <div class="croupier-chat-card croupier-chat-discard">
           <h3>♻️ Défausse tactique (${updatedState.discardCharges.value}/${updatedState.discardCharges.max} restantes)</h3>
           <div class="croupier-chat-cards">${discardedHtml}</div>
-          <p><small>🗑️ Cartes retirées jusqu'au Repos long • ${drawnCards.length} piochée(s) • Sabot : ${updatedState.deck.length}/52.</small></p>
+          <p><small>🔀 Cartes remises dans le sabot, sabot remélangé (Fisher-Yates), ${drawnCards.length} nouvelle(s) carte(s) piochée(s) • Sabot : ${updatedState.deck.length} (Jouées en défausse : ${updatedState.discardPile.length}/52).</small></p>
         </div>
       `
     });

@@ -4,6 +4,7 @@ import {
   fisherYatesShuffle,
   evaluatePokerHand,
   discardAndDrawFromDeck,
+  returnShuffleAndRedraw,
   resetFullDeck
 } from "../scripts/poker-engine.mjs";
 import { evaluateJokers } from "../scripts/jokers.mjs";
@@ -39,12 +40,21 @@ assert.equal(evaluatePokerHand([
   card(10, "spades"), card(11, "spades"), card(12, "spades"), card(13, "spades"), card(14, "spades")
 ]).id, "straight_flush");
 
-// 2. Test du retrait des cartes jouées (pile de défausse) et récupération au Repos long
+// 2. Test Défausse tactique (retour sabot + shuffle) vs Main jouée (retirée en défausse jusqu'au Repos long)
 let { deck, hand, discardPile } = resetFullDeck(5);
 assert.equal(hand.length, 5);
 assert.equal(deck.length, 47);
 assert.equal(discardPile.length, 0);
 
+// Défausse tactique : les cartes défaussées retournent dans le sabot + shuffle, discardPile reste à 0
+const discRes = returnShuffleAndRedraw(deck, hand, [hand[0].id, hand[1].id], 5);
+deck = discRes.nextDeck;
+hand = discRes.nextHand;
+assert.equal(hand.length, 5, "Main complétée à 5 après défausse");
+assert.equal(deck.length, 47, "Sabot conserve ses 47 cartes après défausse + shuffle");
+assert.equal(discardPile.length, 0, "La défausse tactique ne retire pas de cartes en discardPile");
+
+// Mains jouées : les cartes jouées partent en discardPile jusqu'au Repos long
 while (hand.length > 0) {
   const toPlay = hand.slice(0, Math.min(3, hand.length)).map(c => c.id);
   const res = discardAndDrawFromDeck(deck, hand, discardPile, toPlay, 5);
@@ -55,7 +65,7 @@ while (hand.length > 0) {
   const allIds = new Set([...hand, ...deck, ...discardPile].map(c => c.id));
   assert.equal(allIds.size, 52, "Les 52 cartes doivent rester uniques sans doublon");
 }
-assert.equal(discardPile.length, 52, "Toutes les 52 cartes finissent en défausse avant le Repos long");
+assert.equal(discardPile.length, 52, "Toutes les 52 cartes jouées finissent en défausse avant le Repos long");
 
 // Repos long : récupération complète des 52 cartes
 const afterLongRest = resetFullDeck(5);
