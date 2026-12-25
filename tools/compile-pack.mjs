@@ -28,6 +28,7 @@ async function compilePack() {
 
   let docCount = 0;
   let folderCount = 0;
+  const prefix = isActorPack ? "actors" : "items";
 
   const makeStats = () => ({
     coreVersion: "14.368",
@@ -57,8 +58,6 @@ async function compilePack() {
     if (!/^[a-zA-Z0-9]{16}$/.test(data._id)) {
       throw new Error(`Invalid document _id in ${f}: ${data._id}`);
     }
-
-    const prefix = isActorPack ? "actors" : "items";
 
     if (Array.isArray(data.effects)) {
       const effectIds = [];
