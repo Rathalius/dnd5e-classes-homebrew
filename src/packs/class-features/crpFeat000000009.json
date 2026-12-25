@@ -6,7 +6,37 @@
     "_id":  "crpFeat000000009",
     "system":  {
                    "activities":  {
-
+                                      "actCrpMainCh0001":  {
+                                                               "roll":  {
+                                                                            "formula":  "",
+                                                                            "name":  "",
+                                                                            "prompt":  false,
+                                                                            "visible":  false
+                                                                        },
+                                                               "name":  "Activer Main Chaude (Carte Sauvage)",
+                                                               "_id":  "actCrpMainCh0001",
+                                                               "consumption":  {
+                                                                                   "targets":  [
+                                                                                                   {
+                                                                                                       "scaling":  {
+                                                                                                                       "mode":  ""
+                                                                                                                   },
+                                                                                                       "value":  "1",
+                                                                                                       "target":  "",
+                                                                                                       "type":  "itemUses"
+                                                                                                   }
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "type":  "utility",
+                                                               "activation":  {
+                                                                                  "condition":  "Lorsque vous jouez une main de poker",
+                                                                                  "value":  null,
+                                                                                  "type":  "special"
+                                                                              }
+                                                           }
                                   },
                    "description":  {
                                        "value":  "\u003cp\u003eUne fois par \u003cstrong\u003eRepos court ou long\u003c/strong\u003e, lorsque vous jouez une main de poker, vous pouvez déclarer qu\u0027une carte de votre main agit comme une \u003cstrong\u003eCarte Sauvage\u003c/strong\u003e (valeur et enseigne libres) afin de compléter une combinaison supérieure.\u003c/p\u003e",
@@ -17,7 +47,17 @@
                                 "subtype":  ""
                             },
                    "requirements":  "Croupier 9",
-                   "identifier":  "main-chaude"
+                   "identifier":  "main-chaude",
+                   "uses":  {
+                                "spent":  0,
+                                "recovery":  [
+                                                 {
+                                                     "type":  "recoverAll",
+                                                     "period":  "sr"
+                                                 }
+                                             ],
+                                "max":  "1"
+                            }
                },
     "type":  "feat",
     "img":  "icons/magic/fire/barrier-wall-flame-ring-yellow.webp",

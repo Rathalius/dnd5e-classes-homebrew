@@ -13,6 +13,7 @@ import {
   getOrInitState,
   playHand,
   discardAndRedraw,
+  burnOneCardForEvasion,
   handleCroupierTurnStart,
   handleCroupierRest
 } from "./croupier-state.mjs";
@@ -38,7 +39,7 @@ import {
   handleFielLameRest
 } from "./fiel-lame/fl-state.mjs";
 import { STYLE_RANKS, FIEL_LAME_PATHS, getFielLameProgression } from "./fiel-lame/fl-engine.mjs";
-import { FielLameHUD, FielLameDTHUD, openWeaponMasteryPicker } from "./fiel-lame/fl-hud.mjs";
+import { FielLameHUD, FielLameDTHUD } from "./fiel-lame/fl-hud.mjs";
 import {
   registerFielLameAudioSettings,
   registerFielLameAudioSocket,
@@ -133,8 +134,7 @@ Hooks.once("ready", () => {
         STYLE_RANKS,
         FIEL_LAME_PATHS,
         FielLameHUD,
-        FielLameDTHUD,
-        openWeaponMasteryPicker
+        FielLameDTHUD
       },
       openCroupierHUD,
       openFielLameHUD,
@@ -248,6 +248,8 @@ Hooks.on("dnd5e.postUseActivity", (activity) => {
 
   if (id === "sabot-du-croupier" || /sabot du croupier/i.test(name)) {
     openCroupierHUD(actor);
+  } else if (activity._id === "actCrpEsqv000001") {
+    burnOneCardForEvasion(actor);
   } else if (activity._id === "actFlStyleHud001") {
     openFielLameHUD(actor);
   } else if (id === "provocation-fl" || activity._id === "actFlTaunt000001") {
@@ -278,7 +280,6 @@ Hooks.on("createItem", async (item) => {
     const fl = await getOrInitFielLameState(actor);
     await syncDevilTriggerItemUses(actor, fl);
     ui.notifications.info(`⚔️ Jauge de Style Fiel-Lame initialisée pour ${actor.name} (Rang D).`);
-    setTimeout(() => openWeaponMasteryPicker(actor), 600);
   } else if (item.type === "subclass" && (item.system?.classIdentifier === "fiel-lame" || /voie du /i.test(item.name ?? ""))) {
     if (detectFielLamePath(actor)) {
       await getOrInitFielLameState(actor);

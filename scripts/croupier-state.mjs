@@ -348,6 +348,39 @@ export async function discardAndRedraw(actor, selectedCardIds) {
 }
 
 /**
+ * Défausse définitivement 1 carte de la main vers `discardPile` (jusqu'au Repos long)
+ * et pioche 1 carte du sabot restant (utilisé par Esquive du Joueur).
+ * @param {Actor} actor
+ */
+export async function burnOneCardForEvasion(actor) {
+  const state = await getOrInitState(actor);
+  if (!state.hand.length) {
+    ui?.notifications?.warn("Aucune carte en main pour utiliser Esquive du Joueur.");
+    return null;
+  }
+  const card = state.hand[0];
+  const { drawnCards, nextHand, nextDeck, nextDiscardPile } = discardAndDrawFromDeck(
+    state.deck,
+    state.hand,
+    state.discardPile ?? [],
+    [card.id],
+    HAND_SIZE
+  );
+  const updated = {
+    ...foundry.utils.deepClone(state),
+    hand: nextHand,
+    deck: nextDeck,
+    discardPile: nextDiscardPile
+  };
+  await actor.setFlag(MODULE_ID, FLAG_KEY, updated);
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `<p>🛡️ <strong>Esquive du Joueur :</strong> ${actor.name} défausse définitivement <span class="croupier-chip ${card.color}">${card.label}${card.symbol}</span> (pile de défausse jusqu'au Repos long, ${drawnCards.length} piochée) et réduit les dégâts de <strong>moitié</strong> !</p>`
+  });
+  return updated;
+}
+
+/**
  * Réinitialise l'indicateur de défausse du tour au début du tour du Croupier.
  * @param {Actor} actor
  */

@@ -24,64 +24,6 @@ import { playStyleRankSound } from "./fl-audio.mjs";
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
 /**
- * Ouvre une fenêtre permettant au joueur de choisir librement ses Bottes d'arme (Weapon Masteries 5.5)
- * et les enregistre directement dans `actor.system.traits.weaponProf.mastery.value`.
- * @param {Actor} actor
- */
-export async function openWeaponMasteryPicker(actor) {
-  const level = getActorFielLameLevel(actor);
-  const prog = getFielLameProgression(level);
-  const maxChoices = prog.weaponMasteries;
-
-  const currentSet = new Set(Array.from(actor.system?.traits?.weaponProf?.mastery?.value ?? []));
-  const weaponKeys = Object.keys(CONFIG.DND5E?.weaponIds ?? {}).sort();
-
-  const itemsHtml = weaponKeys.map(key => {
-    const label = CONFIG.DND5E?.weaponProficienciesMap?.[key]
-      ?? game.i18n?.localize?.(`DND5E.Weapon${key.charAt(0).toUpperCase()}${key.slice(1)}`)
-      ?? key;
-    const display = label.startsWith("DND5E.") ? key.charAt(0).toUpperCase() + key.slice(1) : label;
-    const checked = currentSet.has(key) ? "checked" : "";
-    return `
-      <label style="display:flex;align-items:center;gap:6px;padding:3px 6px;border:1px solid var(--color-border);border-radius:4px;cursor:pointer;">
-        <input type="checkbox" name="mastery" value="${key}" ${checked} />
-        <span>${display}</span>
-      </label>
-    `;
-  }).join("");
-
-  const selected = await DialogV2.wait({
-    window: { title: `⚔️ Bottes d'arme — Choisissez jusqu'à ${maxChoices} armes (Niv. ${level})` },
-    content: `
-      <form>
-        <p><small>Sélectionnez jusqu'à <strong>${maxChoices} armes</strong> pour activer leurs <em>Bottes d'arme (Weapon Masteries 5.5)</em> sur votre fiche :</small></p>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:340px;overflow-y:auto;padding:4px;">
-          ${itemsHtml}
-        </div>
-      </form>
-    `,
-    buttons: [
-      {
-        action: "save",
-        label: "Valider mes Bottes d'arme",
-        icon: "fa-solid fa-check",
-        default: true,
-        callback: (_e, btn) => {
-          const checked = [...btn.form.querySelectorAll('input[name="mastery"]:checked')].map(el => el.value);
-          return checked.slice(0, maxChoices);
-        }
-      },
-      { action: "cancel", label: "Annuler" }
-    ],
-    rejectClose: false
-  });
-
-  if (!Array.isArray(selected)) return;
-  await actor.update({ "system.traits.weaponProf.mastery.value": selected });
-  ui.notifications.info(`⚔️ Bottes d'arme enregistrées (${selected.length}/${maxChoices}) : ${selected.join(", ") || "Aucune"}.`);
-}
-
-/**
  * 1) HUD Note de Style (D → SSS)
  */
 export class FielLameHUD extends HandlebarsApplicationMixin(ApplicationV2) {
@@ -103,8 +45,7 @@ export class FielLameHUD extends HandlebarsApplicationMixin(ApplicationV2) {
       declareAttack: FielLameHUD.#onDeclareAttack,
       taunt: FielLameHUD.#onTaunt,
       announceStyle: FielLameHUD.#onAnnounceStyle,
-      openDTHud: FielLameHUD.#onOpenDTHud,
-      pickMasteries: FielLameHUD.#onPickMasteries
+      openDTHud: FielLameHUD.#onOpenDTHud
     }
   };
 
@@ -216,10 +157,6 @@ export class FielLameHUD extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static #onOpenDTHud() {
     game.modules.get(MODULE_ID)?.api?.fielLame?.openDTHUD?.(this.actor);
-  }
-
-  static async #onPickMasteries() {
-    await openWeaponMasteryPicker(this.actor);
   }
 }
 

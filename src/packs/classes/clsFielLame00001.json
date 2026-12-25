@@ -75,8 +75,8 @@
                                                                  "grants":  [
                                                                                 "armor:lgt",
                                                                                 "armor:med",
-                                                                                "weapons:sim",
-                                                                                "weapons:mar"
+                                                                                "weapon:sim",
+                                                                                "weapon:mar"
                                                                             ],
                                                                  "mode":  "default",
                                                                  "allowReplacements":  false
@@ -575,6 +575,110 @@
                                            "icon":  "icons/weapons/swords/sword-guard-flanged-purple.webp",
                                            "type":  "ScaleValue",
                                            "title":  "Bottes d\u0027arme (Weapon Masteries)"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/weapons/swords/sword-guard-flanged-purple.webp",
+                                           "_id":  "advFlMast0000001",
+                                           "configuration":  {
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  3,
+                                                                                     "pool":  [
+                                                                                                  "weapon:sim:*",
+                                                                                                  "weapon:mar:*"
+                                                                                              ]
+                                                                                 }
+                                                                             ],
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "mode":  "mastery",
+                                                                 "allowReplacements":  true
+                                                             },
+                                           "level":  1,
+                                           "type":  "Trait",
+                                           "title":  "Bottes d\u0027arme (Weapon Mastery)"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/weapons/swords/sword-guard-flanged-purple.webp",
+                                           "_id":  "advFlMast0000005",
+                                           "configuration":  {
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  1,
+                                                                                     "pool":  [
+                                                                                                  "weapon:sim:*",
+                                                                                                  "weapon:mar:*"
+                                                                                              ]
+                                                                                 }
+                                                                             ],
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "mode":  "mastery",
+                                                                 "allowReplacements":  true
+                                                             },
+                                           "level":  5,
+                                           "type":  "Trait",
+                                           "title":  "Botte d\u0027arme supplémentaire (Niv. 5)"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/weapons/swords/sword-guard-flanged-purple.webp",
+                                           "_id":  "advFlMast0000011",
+                                           "configuration":  {
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  1,
+                                                                                     "pool":  [
+                                                                                                  "weapon:sim:*",
+                                                                                                  "weapon:mar:*"
+                                                                                              ]
+                                                                                 }
+                                                                             ],
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "mode":  "mastery",
+                                                                 "allowReplacements":  true
+                                                             },
+                                           "level":  11,
+                                           "type":  "Trait",
+                                           "title":  "Botte d\u0027arme supplémentaire (Niv. 11)"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/weapons/swords/sword-guard-flanged-purple.webp",
+                                           "_id":  "advFlMast0000017",
+                                           "configuration":  {
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  1,
+                                                                                     "pool":  [
+                                                                                                  "weapon:sim:*",
+                                                                                                  "weapon:mar:*"
+                                                                                              ]
+                                                                                 }
+                                                                             ],
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "mode":  "mastery",
+                                                                 "allowReplacements":  true
+                                                             },
+                                           "level":  17,
+                                           "type":  "Trait",
+                                           "title":  "Botte d\u0027arme supplémentaire (Niv. 17)"
                                        }
                                    ],
                    "identifier":  "fiel-lame"

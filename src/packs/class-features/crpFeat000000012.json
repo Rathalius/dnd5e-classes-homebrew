@@ -9,7 +9,7 @@
 
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eUne fois par tour, juste avant de jouer votre main de poker, vous pouvez défausser et repiocher \u003cstrong\u003e1 carte gratuitement\u003c/strong\u003e (retour au sabot + reshuffle) sans dépenser de charge de Défausse.\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eUne fois par tour, juste avant de jouer votre main de poker, vous pouvez \u003cstrong\u003edéfausser 1 carte\u003c/strong\u003e (envoyée en pile de défausse jusqu\u0027au Repos long) et repiocher \u003cstrong\u003e1 carte gratuitement\u003c/strong\u003e depuis votre sabot sans utiliser votre Action bonus.\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {
