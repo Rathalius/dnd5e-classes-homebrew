@@ -29,7 +29,7 @@ export class CroupierHUD extends HandlebarsApplicationMixin(ApplicationV2) {
     super(options);
     this.actor = actor;
     this.selectedCardIds = new Set();
-    this.autoApplyHp = false;
+    this.autoApplyHp = true;
   }
 
   static DEFAULT_OPTIONS = {
