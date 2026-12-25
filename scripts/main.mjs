@@ -13,7 +13,6 @@ import {
   getOrInitState,
   playHand,
   discardAndRedraw,
-  rechargeDiscards,
   handleCroupierTurnStart,
   handleCroupierRest
 } from "./croupier-state.mjs";
@@ -93,7 +92,6 @@ Hooks.once("ready", () => {
         getOrInitState,
         playHand,
         discardAndRedraw,
-        rechargeDiscards,
         handleCroupierRest,
         evaluatePokerHand,
         evaluateJokers,

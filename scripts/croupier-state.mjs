@@ -83,6 +83,7 @@ export function buildInitialState(level = 1, selectedDeck = "none") {
     deck,
     hand,
     discardPile,
+    discardedThisTurn: false,
     discardCharges: { value: prog.discardMax, max: prog.discardMax },
     deckCharges: { value: prog.deckChargesMax, max: prog.deckChargesMax },
     jokerSlots: prog.jokerSlots,
@@ -155,14 +156,13 @@ export function previewHandResult(actor, state, selectedCardIds, { breakCap = fa
     handEval,
     playedCards,
     selectedDeck: state.selectedDeck,
-    discardChargesRemaining: state.discardCharges.value,
+    discardedThisTurn: Boolean(state.discardedThisTurn),
     level,
     chaMod
   });
 
-  const rawMult = handEval.baseMult + jokerResult.multBonus;
-  const effectiveCap = breakCap && level >= 20 ? state.multCap + 2 : state.multCap;
-  const effectiveMult = Math.min(rawMult, effectiveCap);
+  // Aucun plafond artificiel : chaque main de poker récompense sa rareté (×1 à ×8) + Jokers
+  const effectiveMult = handEval.baseMult + jokerResult.multBonus;
   const chaBonus = effectiveMult * chaMod;
   const totalBonus = chaBonus + jokerResult.flatBonus;
 
@@ -181,8 +181,6 @@ export function previewHandResult(actor, state, selectedCardIds, { breakCap = fa
     handEval,
     jokerResult,
     chaMod,
-    rawMult,
-    effectiveCap,
     effectiveMult,
     chaBonus,
     totalBonus,
@@ -273,7 +271,7 @@ export async function playHand(actor, selectedCardIds, targetToken = null, optio
         <div class="croupier-chat-cards">${cardsHtml}</div>
       </header>
       <div class="croupier-chat-math">
-        <span>Mult. <strong>×${preview.effectiveMult}</strong>${preview.rawMult > preview.effectiveCap ? ` <em>(plafonné de ×${preview.rawMult})</em>` : ""} × CHA <strong>+${preview.chaMod}</strong> = <strong>+${preview.chaBonus}</strong></span>
+        <span>Mult. <strong>×${preview.effectiveMult}</strong>${preview.jokerResult.multBonus > 0 ? ` <em>(main ×${preview.handEval.baseMult} + Jokers +${preview.jokerResult.multBonus})</em>` : ""} × CHA <strong>+${preview.chaMod}</strong> = <strong>+${preview.chaBonus}</strong></span>
         ${preview.jokerResult.flatBonus > 0 ? `<span> + Jetons Jokers <strong>+${preview.jokerResult.flatBonus}</strong></span>` : ""}
         <div class="croupier-chat-total">${preview.deckEffect.summary}</div>
       </div>
@@ -297,7 +295,7 @@ export async function playHand(actor, selectedCardIds, targetToken = null, optio
 }
 
 /**
- * Défausse 1 à 5 cartes : consomme 1 charge de Défausse, remet les cartes défaussées dans le sabot,
+ * Défausse 1 à 5 cartes (illimitée — coûte 1 Action Bonus) : remet les cartes défaussées dans le sabot,
  * exécute un Fisher-Yates shuffle sur le sabot et repioche pour compléter la main jusqu'à 5 cartes.
  * (Ne modifie pas `discardPile`, qui contient uniquement les cartes jouées jusqu'au Repos long.)
  *
@@ -308,10 +306,6 @@ export async function discardAndRedraw(actor, selectedCardIds) {
   const state = await getOrInitState(actor);
   if (!Array.isArray(selectedCardIds) || selectedCardIds.length === 0) {
     ui?.notifications?.warn("Sélectionnez au moins 1 carte à défausser.");
-    return null;
-  }
-  if (state.discardCharges.value <= 0) {
-    ui?.notifications?.warn("Aucune charge de Défausse restante (récupération sur Repos court/long).");
     return null;
   }
   if (state.deck.length === 0) {
@@ -330,10 +324,7 @@ export async function discardAndRedraw(actor, selectedCardIds) {
     ...foundry.utils.deepClone(state),
     hand: nextHand,
     deck: nextDeck,
-    discardCharges: {
-      ...state.discardCharges,
-      value: Math.max(0, state.discardCharges.value - 1)
-    }
+    discardedThisTurn: true
   };
   await actor.setFlag(MODULE_ID, FLAG_KEY, updatedState);
 
@@ -345,7 +336,7 @@ export async function discardAndRedraw(actor, selectedCardIds) {
       speaker: ChatMessage.getSpeaker({ actor }),
       content: `
         <div class="croupier-chat-card croupier-chat-discard">
-          <h3>♻️ Défausse tactique (${updatedState.discardCharges.value}/${updatedState.discardCharges.max} restantes)</h3>
+          <h3>♻️ Défausse tactique (Action Bonus)</h3>
           <div class="croupier-chat-cards">${discardedHtml}</div>
           <p><small>🔀 Cartes remises dans le sabot, sabot remélangé (Fisher-Yates), ${drawnCards.length} nouvelle(s) carte(s) piochée(s) • Sabot : ${updatedState.deck.length} (Jouées en défausse : ${updatedState.discardPile.length}/52).</small></p>
         </div>
@@ -357,40 +348,17 @@ export async function discardAndRedraw(actor, selectedCardIds) {
 }
 
 /**
- * Recharge les charges de Défausse du Croupier au maximum.
- * @param {Actor} actor
- * @param {{ silent?: boolean, reason?: string }} [options={}]
- */
-export async function rechargeDiscards(actor, { silent = false, reason = "" } = {}) {
-  const state = await getOrInitState(actor);
-  if (state.discardCharges.value >= state.discardCharges.max) return state;
-
-  const next = foundry.utils.deepClone(state);
-  next.discardCharges.value = next.discardCharges.max;
-  await actor.setFlag(MODULE_ID, FLAG_KEY, next);
-
-  if (!silent) {
-    const suffix = reason ? ` (${reason})` : "";
-    ui?.notifications?.info(
-      `♻️ ${actor.name} : Défausses rechargées (${next.discardCharges.value}/${next.discardCharges.max})${suffix}.`
-    );
-  }
-  return next;
-}
-
-/**
- * Au début du tour du Croupier en combat : si au moins une défausse a été utilisée,
- * recharge automatiquement toutes ses Défausses.
+ * Réinitialise l'indicateur de défausse du tour au début du tour du Croupier.
  * @param {Actor} actor
  */
 export async function handleCroupierTurnStart(actor) {
   if (!hasCroupierClass(actor)) return null;
   const existing = actor.getFlag(MODULE_ID, FLAG_KEY);
-  if (!existing) return null;
-  if ((existing.discardCharges?.value ?? 0) < (existing.discardCharges?.max ?? 0)) {
-    return rechargeDiscards(actor, { reason: "début de tour" });
-  }
-  return existing;
+  if (!existing || !existing.discardedThisTurn) return existing;
+  const next = foundry.utils.deepClone(existing);
+  next.discardedThisTurn = false;
+  await actor.setFlag(MODULE_ID, FLAG_KEY, next);
+  return next;
 }
 
 /**

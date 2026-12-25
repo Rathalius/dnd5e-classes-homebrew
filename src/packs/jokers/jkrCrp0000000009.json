@@ -9,7 +9,7 @@
 
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003e\u003cstrong\u003eRareté :\u003c/strong\u003e Peu commun\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eEffet (gauche → droite) :\u003c/strong\u003e +1 au multiplicateur s\u0027il ne vous reste 0 charge de Défausse.\u003c/p\u003e\u003cp\u003e\u003cem\u003eÉquipez ce Joker dans la Table du Croupier (bouton ⚙️ Configurer Deck \u0026amp; Jokers).\u003c/em\u003e\u003c/p\u003e",
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eRareté :\u003c/strong\u003e Peu commun\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eEffet (gauche → droite) :\u003c/strong\u003e +1 au multiplicateur si vous n\u0027avez pas utilisé de Défausse durant ce tour.\u003c/p\u003e\u003cp\u003e\u003cem\u003eÉquipez ce Joker dans la Table du Croupier (bouton ⚙️ Configurer Deck \u0026amp; Jokers).\u003c/em\u003e\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

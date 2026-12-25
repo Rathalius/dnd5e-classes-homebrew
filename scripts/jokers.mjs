@@ -114,11 +114,11 @@ export const JOKER_CATALOG = Object.freeze({
     id: "joker-acrobate",
     name: "Joker Acrobate",
     rarity: "Peu commun",
-    description: "+1 au multiplicateur s'il ne vous reste aucune charge de Défausse.",
+    description: "+1 au multiplicateur si vous n'avez pas utilisé de Défausse durant ce tour.",
     apply(ctx) {
-      if ((ctx.discardChargesRemaining ?? 1) === 0) {
+      if (!ctx.discardedThisTurn) {
         ctx.multBonus += 1;
-        ctx.logs.push(`${this.name} (+1 mult, 0 défausse)`);
+        ctx.logs.push(`${this.name} (+1 mult, sans défausse ce tour)`);
       }
     }
   },

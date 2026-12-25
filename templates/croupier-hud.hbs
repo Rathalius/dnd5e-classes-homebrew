@@ -4,7 +4,6 @@
       <span class="croupier-badge deck-badge">{{deckInfo.shortName}}</span>
       <span class="croupier-stat">Niv. <strong>{{level}}</strong></span>
       <span class="croupier-stat">CHA <strong>+{{chaMod}}</strong></span>
-      <span class="croupier-stat">Plafond <strong>×{{state.multCap}}</strong></span>
       <span class="croupier-stat" title="Cartes restantes dans le sabot (récupération complète au Repos long)">
         Sabot <strong>{{deckCount}}</strong>
       </span>
@@ -19,11 +18,8 @@
 
   <div class="croupier-resources">
     <div class="resource-pill">
-      <span>♻️ Défausses :</span>
-      <strong>{{state.discardCharges.value}} / {{state.discardCharges.max}}</strong>
-      <button type="button" class="mini-btn" data-action="rechargeDiscards" title="Recharger les Défausses au maximum">
-        <i class="fa-solid fa-rotate-right"></i>
-      </button>
+      <span>♻️ Défausse :</span>
+      <strong>∞ (Action Bonus)</strong>
     </div>
     <div class="resource-pill">
       <span>⚡ Charges Deck :</span>
@@ -75,7 +71,7 @@
     {{#if preview}}
       <div class="preview-main">
         <strong>{{preview.handEval.name}}</strong>
-        <span>• Mult. <strong>×{{preview.effectiveMult}}</strong> × CHA +{{preview.chaMod}}{{#if preview.jokerResult.flatBonus}} + {{preview.jokerResult.flatBonus}} (Jokers){{/if}}</span>
+        <span>• Mult. <strong>×{{preview.effectiveMult}}</strong>{{#if preview.jokerResult.multBonus}} <em>(main ×{{preview.handEval.baseMult}} + Jokers +{{preview.jokerResult.multBonus}})</em>{{/if}} × CHA +{{preview.chaMod}}{{#if preview.jokerResult.flatBonus}} + {{preview.jokerResult.flatBonus}} (Jokers){{/if}}</span>
         <span class="preview-total">→ {{preview.deckEffect.summary}}</span>
       </div>
       {{#if preview.jokerResult.logs.length}}
@@ -91,7 +87,7 @@
       <i class="fa-solid fa-play"></i> Jouer la main ({{selectedCount}})
     </button>
     <button type="button" class="btn-discard" data-action="discardCards" {{#unless canDiscard}}disabled{{/unless}}>
-      <i class="fa-solid fa-rotate"></i> Défausser ({{state.discardCharges.value}})
+      <i class="fa-solid fa-rotate"></i> Défausser (AB)
     </button>
     <button type="button" class="btn-secondary" data-action="clearSelection" {{#unless selectedCount}}disabled{{/unless}}>
       Effacer

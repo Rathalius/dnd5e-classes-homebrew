@@ -13,8 +13,7 @@ import {
   getActorChaMod,
   previewHandResult,
   playHand,
-  discardAndRedraw,
-  rechargeDiscards
+  discardAndRedraw
 } from "./croupier-state.mjs";
 import { DECKS } from "./decks.mjs";
 import { JOKER_CATALOG } from "./jokers.mjs";
@@ -49,7 +48,6 @@ export class CroupierHUD extends HandlebarsApplicationMixin(ApplicationV2) {
       toggleCard: CroupierHUD.#onToggleCard,
       playHand: CroupierHUD.#onPlayHand,
       discardCards: CroupierHUD.#onDiscardCards,
-      rechargeDiscards: CroupierHUD.#onRechargeDiscards,
       spendDeckCharge: CroupierHUD.#onSpendDeckCharge,
       configureSetup: CroupierHUD.#onConfigureSetup,
       toggleAutoHp: CroupierHUD.#onToggleAutoHp,
@@ -110,7 +108,7 @@ export class CroupierHUD extends HandlebarsApplicationMixin(ApplicationV2) {
       })),
       selectedCount: selectedArray.length,
       canPlay: selectedArray.length >= 1 && selectedArray.length <= 5,
-      canDiscard: selectedArray.length >= 1 && state.discardCharges.value > 0 && state.deck.length > 0,
+      canDiscard: selectedArray.length >= 1 && state.deck.length > 0,
       canSpendDeckCharge: state.deckCharges.value > 0,
       equippedJokers,
       emptyJokerSlots: Math.max(0, state.jokerSlots - equippedJokers.length),
@@ -155,11 +153,6 @@ export class CroupierHUD extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!ids.length) return;
     await discardAndRedraw(this.actor, ids);
     this.selectedCardIds.clear();
-    this.render({ force: false });
-  }
-
-  static async #onRechargeDiscards() {
-    await rechargeDiscards(this.actor, { reason: "manuel" });
     this.render({ force: false });
   }
 

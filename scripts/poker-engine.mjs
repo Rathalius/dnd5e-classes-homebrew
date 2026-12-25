@@ -30,12 +30,12 @@ export const HAND_RANKS = Object.freeze({
   HIGH_CARD: { id: "high_card", name: "Carte haute", baseMult: 1, tier: 1 },
   ONE_PAIR: { id: "one_pair", name: "Paire", baseMult: 2, tier: 2 },
   TWO_PAIR: { id: "two_pair", name: "Double Paire", baseMult: 3, tier: 3 },
-  THREE_OF_A_KIND: { id: "three_of_a_kind", name: "Brelan", baseMult: 3, tier: 4 },
-  STRAIGHT: { id: "straight", name: "Suite", baseMult: 4, tier: 5 },
-  FLUSH: { id: "flush", name: "Couleur", baseMult: 4, tier: 6 },
-  FULL_HOUSE: { id: "full_house", name: "Full", baseMult: 4, tier: 7 },
-  FOUR_OF_A_KIND: { id: "four_of_a_kind", name: "Carré", baseMult: 5, tier: 8 },
-  STRAIGHT_FLUSH: { id: "straight_flush", name: "Quinte Flush", baseMult: 5, tier: 9 }
+  THREE_OF_A_KIND: { id: "three_of_a_kind", name: "Brelan", baseMult: 4, tier: 4 },
+  STRAIGHT: { id: "straight", name: "Suite", baseMult: 5, tier: 5 },
+  FLUSH: { id: "flush", name: "Couleur", baseMult: 5, tier: 6 },
+  FULL_HOUSE: { id: "full_house", name: "Full", baseMult: 6, tier: 7 },
+  FOUR_OF_A_KIND: { id: "four_of_a_kind", name: "Carré", baseMult: 7, tier: 8 },
+  STRAIGHT_FLUSH: { id: "straight_flush", name: "Quinte Flush", baseMult: 8, tier: 9 }
 });
 
 /**
