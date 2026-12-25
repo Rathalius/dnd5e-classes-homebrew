@@ -13,6 +13,8 @@ import {
   getOrInitState,
   playHand,
   discardAndRedraw,
+  rechargeDiscards,
+  handleCroupierTurnStart,
   handleCroupierRest
 } from "./croupier-state.mjs";
 import { evaluatePokerHand, fisherYatesShuffle, createStandardDeck } from "./poker-engine.mjs";
@@ -91,6 +93,7 @@ Hooks.once("ready", () => {
         getOrInitState,
         playHand,
         discardAndRedraw,
+        rechargeDiscards,
         handleCroupierRest,
         evaluatePokerHand,
         evaluateJokers,
@@ -249,6 +252,9 @@ Hooks.on("updateCombat", async (combat, changed) => {
   const currActor = combat.combatant?.actor ?? null;
   if (currActor && hasFielLameClass(currActor)) {
     await handleFielLameTurnStart(currActor);
+  }
+  if (currActor && hasCroupierClass(currActor)) {
+    await handleCroupierTurnStart(currActor);
   }
 });
 

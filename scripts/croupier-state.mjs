@@ -357,6 +357,43 @@ export async function discardAndRedraw(actor, selectedCardIds) {
 }
 
 /**
+ * Recharge les charges de Défausse du Croupier au maximum.
+ * @param {Actor} actor
+ * @param {{ silent?: boolean, reason?: string }} [options={}]
+ */
+export async function rechargeDiscards(actor, { silent = false, reason = "" } = {}) {
+  const state = await getOrInitState(actor);
+  if (state.discardCharges.value >= state.discardCharges.max) return state;
+
+  const next = foundry.utils.deepClone(state);
+  next.discardCharges.value = next.discardCharges.max;
+  await actor.setFlag(MODULE_ID, FLAG_KEY, next);
+
+  if (!silent) {
+    const suffix = reason ? ` (${reason})` : "";
+    ui?.notifications?.info(
+      `♻️ ${actor.name} : Défausses rechargées (${next.discardCharges.value}/${next.discardCharges.max})${suffix}.`
+    );
+  }
+  return next;
+}
+
+/**
+ * Au début du tour du Croupier en combat : si au moins une défausse a été utilisée,
+ * recharge automatiquement toutes ses Défausses.
+ * @param {Actor} actor
+ */
+export async function handleCroupierTurnStart(actor) {
+  if (!hasCroupierClass(actor)) return null;
+  const existing = actor.getFlag(MODULE_ID, FLAG_KEY);
+  if (!existing) return null;
+  if ((existing.discardCharges?.value ?? 0) < (existing.discardCharges?.max ?? 0)) {
+    return rechargeDiscards(actor, { reason: "début de tour" });
+  }
+  return existing;
+}
+
+/**
  * Gère les Repos courts et longs :
  * - Repos court : restaure les charges tactiques (Défausses + 1 Charge de Deck) sans réinitialiser le sabot.
  * - Repos long : restaure toutes les charges tactiques ET récupère/remélange les 52 cartes (5 en main, 47 en sabot).
