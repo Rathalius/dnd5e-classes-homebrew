@@ -1,0 +1,416 @@
+/**
+ * Gestion de l'état Foundry VTT du Fiel-Lame (`flags["dnd5e-classes-homebrew"].fielLameState`),
+ * Active Effects v2 (DT, SDT, Provocation) et fonctions d'automatisation.
+ */
+
+import {
+  STYLE_RANKS,
+  FIEL_LAME_PATHS,
+  VIRTUOSE_STANCES,
+  getFielLameProgression,
+  computeStyledAttack,
+  computeTaunt,
+  computeDamageTaken,
+  computeTurnStart,
+  computeTurnEnd
+} from "./fl-engine.mjs";
+
+export const MODULE_ID = "dnd5e-classes-homebrew";
+export const FL_FLAG_KEY = "fielLameState";
+
+export function hasFielLameClass(actor) {
+  return Boolean(
+    actor?.items?.find(
+      i => i.type === "class" && (i.system?.identifier === "fiel-lame" || /fiel[- ]?lame/i.test(i.name ?? ""))
+    )
+  );
+}
+
+export function getActorFielLameLevel(actor) {
+  const cls = actor?.items?.find(
+    i => i.type === "class" && (i.system?.identifier === "fiel-lame" || /fiel[- ]?lame/i.test(i.name ?? ""))
+  );
+  if (cls?.system?.levels) return cls.system.levels;
+  return actor?.system?.details?.level ?? 1;
+}
+
+export function detectFielLamePath(actor) {
+  const sub = actor?.items?.find(
+    i => i.type === "subclass" && (i.system?.classIdentifier === "fiel-lame" || /voie du /i.test(i.name ?? ""))
+  );
+  if (!sub) return null;
+  const id = (sub.system?.identifier || sub.name || "").toLowerCase();
+  if (id.includes("virtuose") || id.includes("dante")) return "virtuose";
+  if (id.includes("neant") || id.includes("néant") || id.includes("vergil")) return "neant";
+  if (id.includes("catalyseur") || id.includes("nero")) return "catalyseur";
+  if (id.includes("grimoire")) return "grimoire";
+  return null;
+}
+
+export function getRegenMod(actor) {
+  const cha = actor?.system?.abilities?.cha?.mod ?? 0;
+  const con = actor?.system?.abilities?.con?.mod ?? 0;
+  return Math.max(1, cha, con);
+}
+
+export function buildInitialFielLameState(level = 1, selectedPath = "none") {
+  const prog = getFielLameProgression(level);
+  return {
+    styleRank: 0,
+    styleCap: prog.styleCap,
+    lastWeaponId: null,
+    lastWeaponName: null,
+    lastActionType: null,
+    actedThisTurn: false,
+    critAdvantageSourceWeaponId: null,
+    critAdvantageSourceWeaponName: null,
+    dtCurrent: 0,
+    dtMax: prog.dtMax,
+    dtActive: false,
+    sdtTurnsRemaining: 0,
+    sdtBacklash: false,
+    shortRestDtReady: false,
+    selectedPath,
+    activeStance: "swordmaster",
+    royalGuardCharges: 0,
+    concentration: 0,
+    exceedLevel: 0,
+    grimoireActive: false
+  };
+}
+
+export async function getOrInitFielLameState(actor) {
+  let state = actor.getFlag(MODULE_ID, FL_FLAG_KEY);
+  const level = getActorFielLameLevel(actor);
+  const prog = getFielLameProgression(level);
+  const detectedPath = detectFielLamePath(actor);
+
+  if (!state || typeof state.styleRank !== "number") {
+    state = buildInitialFielLameState(level, detectedPath ?? "none");
+    await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+    return state;
+  }
+
+  const needsSync =
+    state.styleCap !== prog.styleCap ||
+    state.dtMax !== prog.dtMax ||
+    (detectedPath && state.selectedPath !== detectedPath);
+
+  if (needsSync) {
+    state = foundry.utils.deepClone(state);
+    state.styleCap = prog.styleCap;
+    state.styleRank = Math.min(state.styleRank, prog.styleCap);
+    state.dtMax = prog.dtMax;
+    state.dtCurrent = Math.min(state.dtCurrent, prog.dtMax);
+    if (detectedPath) state.selectedPath = detectedPath;
+    await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+  }
+
+  return state;
+}
+
+/**
+ * Crée un Active Effect v2 conforme au contrat dnd5e 6.x (_id 16 chars, type "base", statuses []).
+ */
+async function applyTimedEffect(actor, { flagTag, name, img, changes, rounds = 10 }) {
+  await removeTaggedEffect(actor, flagTag);
+  const effectData = {
+    _id: foundry.utils.randomID(),
+    name,
+    img,
+    type: "base",
+    statuses: [],
+    system: { changes },
+    duration: { value: rounds, units: "rounds", expiry: "turnStart" },
+    flags: { [MODULE_ID]: { flEffectTag: flagTag } }
+  };
+  await actor.createEmbeddedDocuments("ActiveEffect", [effectData]);
+}
+
+async function removeTaggedEffect(actor, flagTag) {
+  const ids = actor.effects
+    .filter(e => e.getFlag(MODULE_ID, "flEffectTag") === flagTag)
+    .map(e => e.id);
+  if (ids.length) {
+    await actor.deleteEmbeddedDocuments("ActiveEffect", ids);
+  }
+}
+
+/**
+ * Enregistre une attaque stylée (anti-spam + synergie critique + gain Style & DT).
+ */
+export async function registerStyledAttack(actor, weaponId, actionType = "weapon", isCrit = false, weaponName = "") {
+  const state = await getOrInitFielLameState(actor);
+  const res = computeStyledAttack(state, { weaponId, weaponName, actionType, isCrit });
+  await actor.setFlag(MODULE_ID, FL_FLAG_KEY, res.nextState);
+
+  const badges = [];
+  if (res.isStale) {
+    badges.push(`<span class="fl-badge stale">⚠️ Anti-Spam (+0 Style)</span>`);
+  } else {
+    badges.push(`<span class="fl-badge up">🔥 Style ${res.rankInfo.letter} (${res.rankInfo.name})</span>`);
+  }
+  if (res.dtGain > 0) badges.push(`<span class="fl-badge dt">+${res.dtGain} Rune(s) DT (${res.nextState.dtCurrent}/${res.nextState.dtMax})</span>`);
+  if (res.consumedCritAdvantage) badges.push(`<span class="fl-badge crit">⚡ Avantage Post-Critique consommé !</span>`);
+  if (res.grantedCritAdvantage) badges.push(`<span class="fl-badge crit">💥 CRITIQUE ! Prochaine attaque avec une autre arme = Avantage</span>`);
+
+  const dieNote = res.rankInfo.die ? `Dé de Style (1×/tour) : <strong>+${res.rankInfo.die}</strong>` : "Dé de Style : —";
+
+  if (typeof ChatMessage !== "undefined") {
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      content: `
+        <div class="fl-chat-card" style="border-left: 4px solid ${res.rankInfo.color}; padding-left: 8px;">
+          <h3>⚔️ ${actor.name} — ${weaponName || weaponId}</h3>
+          <div class="fl-chat-badges">${badges.join(" ")}</div>
+          <p><small>${dieNote} • Seuil Critique : ${res.rankInfo.critRange === 19 ? "19–20" : "20"} • Mobilité : +${res.rankInfo.speedBonus} m</small></p>
+        </div>
+      `
+    });
+  }
+
+  return res;
+}
+
+/**
+ * Déclenche une Provocation (Taunt — Action Bonus).
+ */
+export async function triggerTaunt(actor, enemyCount = 1) {
+  const state = await getOrInitFielLameState(actor);
+  const res = computeTaunt(state, enemyCount);
+  await actor.setFlag(MODULE_ID, FL_FLAG_KEY, res.nextState);
+
+  // Active Effect rappelant que la prochaine attaque ennemie bénéficie de l'Avantage
+  await applyTimedEffect(actor, {
+    flagTag: "taunt-vulnerable",
+    name: "Provocation (Ouverture)",
+    img: "icons/skills/social/peace-luck-insult.webp",
+    changes: [],
+    rounds: 1
+  });
+
+  if (typeof ChatMessage !== "undefined") {
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      content: `
+        <div class="fl-chat-card" style="border-left: 4px solid ${res.rankInfo.color}; padding-left: 8px;">
+          <h3>😈 Provocation — ${actor.name}</h3>
+          <p>Ennemis en mêlée : <strong>${enemyCount}</strong> → Style <strong>${res.rankInfo.letter}</strong> (+${res.styleGain})${res.dtGain ? ` • +${res.dtGain} DT` : ""}.</p>
+          <p><small>⚠️ La prochaine attaque ennemie contre ${actor.name} bénéficie de l'<strong>Avantage</strong>.</small></p>
+        </div>
+      `
+    });
+  }
+
+  return res;
+}
+
+/**
+ * Active ou coupe le Devil Trigger (Action Bonus, min 3 runes pour activer, gratuit à couper).
+ */
+export async function toggleDevilTrigger(actor) {
+  const state = await getOrInitFielLameState(actor);
+  if (state.sdtTurnsRemaining > 0) {
+    ui?.notifications?.warn("Sin Devil Trigger déjà actif !");
+    return null;
+  }
+
+  const next = foundry.utils.deepClone(state);
+  if (next.dtActive) {
+    next.dtActive = false;
+    await actor.setFlag(MODULE_ID, FL_FLAG_KEY, next);
+    await removeTaggedEffect(actor, "devil-trigger");
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      content: `<p>🔥 <strong>${actor.name}</strong> coupe son <strong>Devil Trigger</strong> (${next.dtCurrent}/${next.dtMax} runes conservées).</p>`
+    });
+    return next;
+  }
+
+  if (next.dtCurrent < 3) {
+    ui?.notifications?.warn("Il faut au moins 3 runes de DT pour activer le Devil Trigger.");
+    return null;
+  }
+
+  next.dtActive = true;
+  await actor.setFlag(MODULE_ID, FL_FLAG_KEY, next);
+
+  await applyTimedEffect(actor, {
+    flagTag: "devil-trigger",
+    name: "Devil Trigger",
+    img: "icons/creatures/magical/spirit-fire-orange.webp",
+    changes: [
+      { key: "system.attributes.movement.walk", type: "add", value: "3" },
+      { key: "system.rolls.damage.mwak.bonus", type: "add", value: "+1d6" },
+      { key: "system.rolls.damage.rwak.bonus", type: "add", value: "+1d6" }
+    ],
+    rounds: 10
+  });
+
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `
+      <div class="fl-chat-card" style="border-left: 4px solid #ef4444; padding-left: 8px;">
+        <h3>👹 DEVIL TRIGGER ACTIVÉ — ${actor.name}</h3>
+        <p>Runes : <strong>${next.dtCurrent}/${next.dtMax}</strong> (draine 2 runes au début de chaque tour).</p>
+        <p><small>Effets : +3 m vitesse, +1d6 dégâts démoniaques par attaque d'arme, régénération +${getRegenMod(actor)} PV/tour.</small></p>
+      </div>
+    `
+  });
+
+  return next;
+}
+
+/**
+ * Active le Sin Devil Trigger (Niv. 17+, brûle 10 runes pour 2 tours apocalyptiques + contrecoup).
+ */
+export async function activateSinDevilTrigger(actor) {
+  const state = await getOrInitFielLameState(actor);
+  const level = getActorFielLameLevel(actor);
+  if (level < 17) {
+    ui?.notifications?.warn("Sin Devil Trigger se débloque au niveau 17.");
+    return null;
+  }
+  if (state.dtCurrent < 10) {
+    ui?.notifications?.warn(`Sin Devil Trigger requiert une jauge pleine (10 runes, actuel : ${state.dtCurrent}).`);
+    return null;
+  }
+
+  const next = foundry.utils.deepClone(state);
+  next.dtCurrent = 0;
+  next.dtActive = false;
+  next.sdtTurnsRemaining = 2;
+  await actor.setFlag(MODULE_ID, FL_FLAG_KEY, next);
+
+  await removeTaggedEffect(actor, "devil-trigger");
+  await applyTimedEffect(actor, {
+    flagTag: "sin-devil-trigger",
+    name: "Sin Devil Trigger",
+    img: "icons/magic/fire/blast-jet-stream-embers-orange.webp",
+    changes: [
+      { key: "system.attributes.movement.fly", type: "upgrade", value: "18" },
+      { key: "system.rolls.damage.mwak.bonus", type: "add", value: "+2d8" },
+      { key: "system.rolls.damage.rwak.bonus", type: "add", value: "+2d8" }
+    ],
+    rounds: 2
+  });
+
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `
+      <div class="fl-chat-card" style="border-left: 4px solid #a855f7; padding-left: 8px;">
+        <h3>👑 SIN DEVIL TRIGGER — ${actor.name}</h3>
+        <p>10 runes consumées ! <strong>2 tours</strong> de forme apocalyptique : Vol 18 m, +2d8 dégâts démoniaques, résistances physiques/élémentaires.</p>
+        <p><small>⚠️ Contrecoup à la fin : DT à 0, Style retombé à D, 1 tour sans génération de DT.</small></p>
+      </div>
+    `
+  });
+
+  return next;
+}
+
+export async function handleFielLameCombatStart(actor) {
+  if (!hasFielLameClass(actor)) return;
+  const state = foundry.utils.deepClone(await getOrInitFielLameState(actor));
+  state.styleRank = 0;
+  state.lastWeaponId = null;
+  state.lastWeaponName = null;
+  state.actedThisTurn = false;
+  state.critAdvantageSourceWeaponId = null;
+  state.critAdvantageSourceWeaponName = null;
+
+  if (state.shortRestDtReady && state.dtMax > 0) {
+    state.dtCurrent = Math.max(state.dtCurrent, Math.min(2, state.dtMax));
+    state.shortRestDtReady = false;
+    ui?.notifications?.info(`🔥 ${actor.name} démarre le combat avec l'Étincelle Démoniaque (${state.dtCurrent} runes DT) !`);
+  }
+
+  await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+}
+
+export async function handleFielLameTurnStart(actor) {
+  if (!hasFielLameClass(actor)) return;
+  const state = await getOrInitFielLameState(actor);
+  const regen = getRegenMod(actor);
+  const { nextState, healed, dtEnded, sdtEndedWithBacklash } = computeTurnStart(state, regen);
+  await actor.setFlag(MODULE_ID, FL_FLAG_KEY, nextState);
+
+  if (healed > 0 && actor.isOwner) {
+    const hp = actor.system?.attributes?.hp;
+    if (hp && hp.value > 0 && hp.value < hp.max) {
+      await actor.update({ "system.attributes.hp.value": Math.min(hp.max, hp.value + healed) });
+    }
+  }
+  if (dtEnded) {
+    await removeTaggedEffect(actor, "devil-trigger");
+    ui?.notifications?.info(`🔥 ${actor.name} : Devil Trigger désactivé (runes insuffisantes).`);
+  }
+  if (sdtEndedWithBacklash) {
+    await removeTaggedEffect(actor, "sin-devil-trigger");
+    ui?.notifications?.warn(`💀 ${actor.name} : Contrecoup Sin Devil Trigger (Style D, DT 0).`);
+  }
+}
+
+export async function handleFielLameTurnEnd(actor) {
+  if (!hasFielLameClass(actor)) return;
+  const state = await getOrInitFielLameState(actor);
+  const { nextState, decayed, rankInfo } = computeTurnEnd(state);
+  await actor.setFlag(MODULE_ID, FL_FLAG_KEY, nextState);
+  if (decayed) {
+    ui?.notifications?.info(`📉 ${actor.name} n'a ni attaqué ni provoqué : Style descend à ${rankInfo.letter}.`);
+  }
+}
+
+export async function handleFielLameDamageTaken(actor, damageAmount) {
+  if (!hasFielLameClass(actor) || damageAmount <= 0) return;
+  const state = await getOrInitFielLameState(actor);
+  const dc = Math.max(10, Math.floor(damageAmount / 2));
+
+  // Jet de sauvegarde de Constitution automatique pour tenter de limiter la chute à -1
+  let conSaveSucceeded = false;
+  let rollTotal = null;
+  try {
+    const conSaveMod = actor.system?.abilities?.con?.save?.value ?? actor.system?.abilities?.con?.mod ?? 0;
+    const roll = await new Roll("1d20 + @mod", { mod: conSaveMod }).evaluate();
+    rollTotal = roll.total;
+    conSaveSucceeded = roll.total >= dc;
+  } catch {
+    conSaveSucceeded = false;
+  }
+
+  const res = computeDamageTaken(state, damageAmount, conSaveSucceeded);
+  await actor.setFlag(MODULE_ID, FL_FLAG_KEY, res.nextState);
+
+  if (typeof ChatMessage !== "undefined") {
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      content: `
+        <div class="fl-chat-card">
+          <h4>🩸 ${actor.name} encaisse ${damageAmount} dégâts</h4>
+          <p>JS CON (DD ${dc}) : <strong>${rollTotal ?? "?"}</strong> (${conSaveSucceeded ? "Réussi → -1 Style" : "Échoué → -2 Style"}) → Rang <strong>${res.rankInfo.letter}</strong>${res.dtGain ? ` • +${res.dtGain} DT` : ""}.</p>
+        </div>
+      `
+    });
+  }
+}
+
+export async function handleFielLameRest(actor, isLongRest) {
+  if (!hasFielLameClass(actor)) return null;
+  const state = foundry.utils.deepClone(await getOrInitFielLameState(actor));
+  state.shortRestDtReady = true; // Étincelle Démoniaque prête pour le prochain combat (2 runes DT)
+  state.royalGuardCharges = 0;
+  state.exceedLevel = 0;
+  state.sdtBacklash = false;
+  if (isLongRest) {
+    state.styleRank = 0;
+    state.dtActive = false;
+    state.sdtTurnsRemaining = 0;
+    state.concentration = 0;
+    await removeTaggedEffect(actor, "devil-trigger");
+    await removeTaggedEffect(actor, "sin-devil-trigger");
+  }
+  await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+  return state;
+}
+
+export { STYLE_RANKS, FIEL_LAME_PATHS, VIRTUOSE_STANCES };

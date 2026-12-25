@@ -1,0 +1,25 @@
+{
+    "name":  "Synergie Critique",
+    "effects":  [
+
+                ],
+    "_id":  "flFeat0000000004",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eLorsque vous infligez un \u003cstrong\u003ecoup critique\u003c/strong\u003e avec une arme, votre prochaine attaque effectuée avec une \u003cstrong\u003earme différente\u003c/strong\u003e avant la fin de votre tour suivant bénéficie automatiquement de l\u0027\u003cstrong\u003eAvantage\u003c/strong\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Fiel-Lame 1",
+                   "identifier":  "synergie-critique"
+               },
+    "type":  "feat",
+    "img":  "icons/skills/melee/blood-slash-foam-red.webp",
+    "folder":  "fldFlBase0000001"
+}

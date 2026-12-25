@@ -1,0 +1,25 @@
+{
+    "name":  "Onde Tranchante (Drive)",
+    "effects":  [
+
+                ],
+    "_id":  "flMove0000000006",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 2 runes DT (Action, niv. 5+). Projetez une lame d\u0027énergie sur une ligne de 9 m × 1,5 m : 3d8 + Mod. CHA dégâts de Force (JS DEX DD Fiel-Lame pour moitié).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Moveset — 2 DT",
+                   "identifier":  "move-drive"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/lightning/bolt-beam-strike-blue.webp",
+    "folder":  "fldFlMove0000001"
+}

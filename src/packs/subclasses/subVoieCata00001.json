@@ -1,0 +1,123 @@
+{
+    "name":  "Voie du Catalyseur (Nero)",
+    "effects":  [
+
+                ],
+    "_id":  "subVoieCata00001",
+    "system":  {
+                   "spellcasting":  {
+                                        "progression":  "none",
+                                        "ability":  "cha"
+                                    },
+                   "classIdentifier":  "fiel-lame",
+                   "description":  {
+                                       "value":  "\u003cp\u003eBrutalité rythmique via le Bras Démoniaque (grappin \u0026 projection Buster) et la mécanique de Surcharge (Exceed).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "advancement":  [
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/skills/melee/blood-slash-foam-red.webp",
+                                           "_id":  "advCatGrnt000003",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flCatFeat0000003"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  3,
+                                           "type":  "ItemGrant",
+                                           "title":  "Bras Démoniaque \u0026 Surcharge (Exceed)"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/fire/barrier-wall-flame-ring-yellow.webp",
+                                           "_id":  "advCatGrnt000006",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flCatFeat0000006"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  6,
+                                           "type":  "ItemGrant",
+                                           "title":  "MAX-Act"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/skills/melee/blade-tips-triple-steel.webp",
+                                           "_id":  "advCatGrnt000010",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flCatFeat0000010"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  10,
+                                           "type":  "ItemGrant",
+                                           "title":  "Briseur de Colosse"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
+                                           "_id":  "advCatGrnt000014",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flCatFeat0000014"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  14,
+                                           "type":  "ItemGrant",
+                                           "title":  "Ailes du Catalyseur"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/fire/blast-jet-stream-embers-orange.webp",
+                                           "_id":  "advCatGrnt000017",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flCatFeat0000017"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  17,
+                                           "type":  "ItemGrant",
+                                           "title":  "Finisher SSS : Buster Apocalyptique"
+                                       }
+                                   ],
+                   "identifier":  "voie-du-catalyseur"
+               },
+    "type":  "subclass",
+    "img":  "icons/skills/melee/blood-slash-foam-red.webp"
+}

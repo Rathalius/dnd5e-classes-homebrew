@@ -1,0 +1,48 @@
+{
+    "name":  "Jauge de Style (D → SSS)",
+    "effects":  [
+
+                ],
+    "_id":  "flFeat0000000001",
+    "system":  {
+                   "activities":  {
+                                      "actFlStyleHud001":  {
+                                                               "roll":  {
+                                                                            "formula":  "",
+                                                                            "name":  "",
+                                                                            "prompt":  false,
+                                                                            "visible":  false
+                                                                        },
+                                                               "name":  "Ouvrir le HUD Fiel-Lame",
+                                                               "_id":  "actFlStyleHud001",
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "type":  "utility",
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  null,
+                                                                                  "type":  "special"
+                                                                              }
+                                                           }
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eVous démarrez chaque combat au rang \u003cstrong\u003eD\u003c/strong\u003e. Réussir une attaque avec une \u003cstrong\u003earme ou technique différente\u003c/strong\u003e de la précédente augmente votre Style de \u003cstrong\u003e+1 rang\u003c/strong\u003e (anti-spam : répéter la même arme accorde +0). Subir des dégâts fait chuter de \u003cstrong\u003e-2 rangs\u003c/strong\u003e (\u003cstrong\u003e-1\u003c/strong\u003e sur JS CON DD 10 ou moitié des dégâts). Finir votre tour sans attaquer ni provoquer fait chuter de \u003cstrong\u003e-1 rang\u003c/strong\u003e. Cliquez sur \u003cem\u003eUtiliser\u003c/em\u003e pour ouvrir le HUD Fiel-Lame.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Fiel-Lame 1",
+                   "identifier":  "jauge-de-style"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/fire/barrier-wall-flame-ring-yellow.webp",
+    "folder":  "fldFlBase0000001"
+}

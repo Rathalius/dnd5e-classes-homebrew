@@ -1,0 +1,48 @@
+{
+    "name":  "Provocation (Taunt)",
+    "effects":  [
+
+                ],
+    "_id":  "flFeat0000000003",
+    "system":  {
+                   "activities":  {
+                                      "actFlTaunt000001":  {
+                                                               "roll":  {
+                                                                            "formula":  "",
+                                                                            "name":  "",
+                                                                            "prompt":  false,
+                                                                            "visible":  false
+                                                                        },
+                                                               "name":  "Provocation (Taunt)",
+                                                               "_id":  "actFlTaunt000001",
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "type":  "utility",
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "bonus"
+                                                                              }
+                                                           }
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003ePar une \u003cstrong\u003eAction bonus\u003c/strong\u003e, provoquez vos adversaires : vous gagnez \u003cstrong\u003e+1 rang de Style\u003c/strong\u003e (ou \u003cstrong\u003e+2 rangs\u003c/strong\u003e si au moins 2 ennemis sont à portée de mêlée) et +1 rune DT, mais la prochaine attaque ennemie contre vous bénéficie de l\u0027\u003cstrong\u003eAvantage\u003c/strong\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Fiel-Lame 1",
+                   "identifier":  "provocation-fl"
+               },
+    "type":  "feat",
+    "img":  "icons/skills/social/peace-luck-insult.webp",
+    "folder":  "fldFlBase0000001"
+}

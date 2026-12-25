@@ -1,0 +1,48 @@
+{
+    "name":  "Sin Devil Trigger (SDT)",
+    "effects":  [
+
+                ],
+    "_id":  "flFeat0000000012",
+    "system":  {
+                   "activities":  {
+                                      "actFlSinDevT0001":  {
+                                                               "roll":  {
+                                                                            "formula":  "",
+                                                                            "name":  "",
+                                                                            "prompt":  false,
+                                                                            "visible":  false
+                                                                        },
+                                                               "name":  "Activer Sin Devil Trigger",
+                                                               "_id":  "actFlSinDevT0001",
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "type":  "utility",
+                                                               "activation":  {
+                                                                                  "condition":  "Jauge pleine (10 runes)",
+                                                                                  "value":  1,
+                                                                                  "type":  "bonus"
+                                                                              }
+                                                           }
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003ePar une \u003cstrong\u003eAction bonus\u003c/strong\u003e avec une jauge pleine (\u003cstrong\u003e10 runes\u003c/strong\u003e), entrez en forme apocalyptique pendant \u003cstrong\u003e2 tours\u003c/strong\u003e : \u003cstrong\u003eVol 18 m\u003c/strong\u003e, \u003cstrong\u003e+2d8 dégâts démoniaques\u003c/strong\u003e par attaque, résistances physiques/élémentaires et accès à une frappe de zone dévastatrice (6d10 Force/Feu, rayon 6 m, JS DEX). \u003cstrong\u003eContrecoup :\u003c/strong\u003e à la fin des 2 tours, DT à 0, Style retombé à D, et impossible de générer du DT jusqu\u0027au début du tour suivant.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Fiel-Lame 17",
+                   "identifier":  "sin-devil-trigger-fl"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/fire/blast-jet-stream-embers-orange.webp",
+    "folder":  "fldFlBase0000001"
+}

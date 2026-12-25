@@ -1,0 +1,25 @@
+{
+    "name":  "Finisher SSS : Échec et Mat Royal",
+    "effects":  [
+
+                ],
+    "_id":  "flGriFeat0000017",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003ePrérequis :\u003c/strong\u003e Rang \u003cstrong\u003eSSS\u003c/strong\u003e (Action, 4 DT). Vos Familiers et votre Colosse déchaînent un barrage synchronisé dans un rayon de 9 m (\u003cstrong\u003e8d10 Force/Foudre\u003c/strong\u003e, JS DEX pour moitié), puis vous vous téléportez successivement sur jusqu\u0027à 3 ennemis affaiblis pour exécuter \u003cem\u003eCheckmate\u003c/em\u003e (+4d8 chacun).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Grimoire 17",
+                   "identifier":  "grimoire-finisher"
+               },
+    "type":  "feat",
+    "img":  "icons/sundries/gaming/chess-king-gray.webp",
+    "folder":  "fldFlGrim0000001"
+}

@@ -1,0 +1,25 @@
+{
+    "name":  "Arsenal Infini",
+    "effects":  [
+
+                ],
+    "_id":  "flVirFeat0000010",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eLorsque vous changez de Stance et d\u0027arme dans le même tour, votre première attaque gagne \u003cstrong\u003e+1d8 dégâts élémentaires\u003c/strong\u003e (Feu, Foudre ou Force) et génère +1 rune DT supplémentaire (1×/tour).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Virtuose 10",
+                   "identifier":  "virtuose-arsenal"
+               },
+    "type":  "feat",
+    "img":  "icons/skills/melee/blade-tips-double-blue.webp",
+    "folder":  "fldFlVirt0000001"
+}

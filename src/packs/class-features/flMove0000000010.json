@@ -1,0 +1,25 @@
+{
+    "name":  "Rupture Démoniaque (Showdown)",
+    "effects":  [
+
+                ],
+    "_id":  "flMove0000000010",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 4 runes DT (Action, niv. 15+, rang S+). Enchaînement de 3 frappes automatiques sur une cible avec 3 armes différentes ; chaque touche ajoute votre Dé de Style.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Moveset — 4 DT",
+                   "identifier":  "move-showdown"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/fire/dagger-rune-enchant-blue-gray.webp",
+    "folder":  "fldFlMove0000001"
+}

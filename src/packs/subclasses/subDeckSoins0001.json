@@ -1,73 +1,103 @@
 {
-  "_id": "subDeckSoins0001",
-  "name": "Deck Soins (Cœurs / Grâce)",
-  "type": "subclass",
-  "img": "icons/magic/holy/prayer-hands-glowing-yellow.webp",
-  "system": {
-    "description": {
-      "value": "<p>Un Croupier bienveillant qui transmute chaque combinaison en vitalité. Ce Deck convertit <code>Mult. × Mod. CHA</code> en <strong>PV soignés</strong> (l'excédent devient des <strong>PV temporaires</strong>) et purifie les états préjudiciables sur les grosses mains.</p>",
-      "chat": ""
-    },
-    "identifier": "deck-soins",
-    "classIdentifier": "croupier",
-    "spellcasting": {
-      "progression": "none",
-      "ability": "cha"
-    },
-    "advancement": [
-      {
-        "_id": "advSoiGrnt000003",
-        "type": "ItemGrant",
-        "level": 3,
-        "title": "Grâce du Cœur",
-        "icon": "icons/svg/heal.svg",
-        "configuration": {
-          "items": [{ "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpSoiFeat000003", "optional": false }],
-          "optional": false,
-          "spell": null
-        },
-        "value": {}
-      },
-      {
-        "_id": "advSoiGrnt000006",
-        "type": "ItemGrant",
-        "level": 6,
-        "title": "Purification Cardiaque",
-        "icon": "icons/svg/regen.svg",
-        "configuration": {
-          "items": [{ "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpSoiFeat000006", "optional": false }],
-          "optional": false,
-          "spell": null
-        },
-        "value": {}
-      },
-      {
-        "_id": "advSoiGrnt000010",
-        "type": "ItemGrant",
-        "level": 10,
-        "title": "Battement Partagé",
-        "icon": "icons/svg/heal.svg",
-        "configuration": {
-          "items": [{ "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpSoiFeat000010", "optional": false }],
-          "optional": false,
-          "spell": null
-        },
-        "value": {}
-      },
-      {
-        "_id": "advSoiGrnt000014",
-        "type": "ItemGrant",
-        "level": 14,
-        "title": "Miracle Royal",
-        "icon": "icons/magic/holy/prayer-hands-glowing-yellow.webp",
-        "configuration": {
-          "items": [{ "uuid": "Compendium.dnd5e-classes-homebrew.class-features.Item.crpSoiFeat000014", "optional": false }],
-          "optional": false,
-          "spell": null
-        },
-        "value": {}
-      }
-    ]
-  },
-  "effects": []
+    "_id":  "subDeckSoins0001",
+    "name":  "Deck Soins (Cœurs / Grâce)",
+    "type":  "subclass",
+    "img":  "icons/magic/life/heart-cross-green.webp",
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eUn Croupier bienveillant qui transmute chaque combinaison en vitalité. Ce Deck convertit \u003ccode\u003eMult. × Mod. CHA\u003c/code\u003e en \u003cstrong\u003ePV soignés\u003c/strong\u003e (l\u0027excédent devient des \u003cstrong\u003ePV temporaires\u003c/strong\u003e) et purifie les états préjudiciables sur les grosses mains.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "identifier":  "deck-soins",
+                   "classIdentifier":  "croupier",
+                   "spellcasting":  {
+                                        "progression":  "none",
+                                        "ability":  "cha"
+                                    },
+                   "advancement":  [
+                                       {
+                                           "_id":  "advSoiGrnt000003",
+                                           "type":  "ItemGrant",
+                                           "level":  3,
+                                           "title":  "Grâce du Cœur",
+                                           "icon":  "icons/magic/life/heart-cross-green.webp",
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.crpSoiFeat000003",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             },
+                                           "value":  {
+
+                                                     }
+                                       },
+                                       {
+                                           "_id":  "advSoiGrnt000006",
+                                           "type":  "ItemGrant",
+                                           "level":  6,
+                                           "title":  "Purification Cardiaque",
+                                           "icon":  "icons/magic/life/ankh-gold-blue.webp",
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.crpSoiFeat000006",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             },
+                                           "value":  {
+
+                                                     }
+                                       },
+                                       {
+                                           "_id":  "advSoiGrnt000010",
+                                           "type":  "ItemGrant",
+                                           "level":  10,
+                                           "title":  "Battement Partagé",
+                                           "icon":  "icons/magic/life/heart-area-circle-red-green.webp",
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.crpSoiFeat000010",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             },
+                                           "value":  {
+
+                                                     }
+                                       },
+                                       {
+                                           "_id":  "advSoiGrnt000014",
+                                           "type":  "ItemGrant",
+                                           "level":  14,
+                                           "title":  "Miracle Royal",
+                                           "icon":  "icons/magic/life/cross-explosion-burst-green.webp",
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.crpSoiFeat000014",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             },
+                                           "value":  {
+
+                                                     }
+                                       }
+                                   ]
+               },
+    "effects":  [
+
+                ]
 }

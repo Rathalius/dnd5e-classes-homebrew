@@ -1,0 +1,25 @@
+{
+    "name":  "Présence du Chasseur",
+    "effects":  [
+
+                ],
+    "_id":  "flFeat0000000011",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eVous gagnez la maîtrise des jets de sauvegarde de \u003cstrong\u003eSagesse\u003c/strong\u003e. Lorsqu\u0027une créature vous rate en mêlée pendant que vous êtes en rang \u003cstrong\u003eA+\u003c/strong\u003e, vous gagnez +1 rune de DT (1×/round).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Fiel-Lame 13",
+                   "identifier":  "presence-du-chasseur"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
+    "folder":  "fldFlBase0000001"
+}

@@ -22,7 +22,9 @@ jobs:
           node-version: "22"
 
       - name: Run unit tests
-        run: node tests/poker-engine.test.mjs
+        run: |
+          node tests/poker-engine.test.mjs
+          node tests/fiel-lame.test.mjs
 
       - name: Install classic-level for LevelDB compendium compilation
         run: npm install --no-save classic-level

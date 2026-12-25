@@ -1,0 +1,25 @@
+{
+    "name":  "Quatre Stances du Virtuose",
+    "effects":  [
+
+                ],
+    "_id":  "flVirFeat0000003",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eAu début de votre tour (ou 1×/tour gratuitement), choisissez une Stance : \u003cstrong\u003eFaucon\u003c/strong\u003e (AB : téléportation 4,5 m), \u003cstrong\u003eGarde Royale\u003c/strong\u003e (Réaction : réduit dégâts de 1d8 + Mod. CHA et stocke 1 charge, max 3), \u003cstrong\u003eMaître d\u0027Armes\u003c/strong\u003e (+1d6 frappe bonus ou double Botte), \u003cstrong\u003eFlingueur\u003c/strong\u003e (pas de désavantage à distance en mêlée, tir ricochet).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Virtuose 3",
+                   "identifier":  "virtuose-stances"
+               },
+    "type":  "feat",
+    "img":  "icons/weapons/swords/sword-guard-flanged-purple.webp",
+    "folder":  "fldFlVirt0000001"
+}

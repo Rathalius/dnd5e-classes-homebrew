@@ -2,17 +2,15 @@
 
 Collection de classes homebrew complètes (**Compendiums natifs D&D 5e** + automatisation Foundry VTT v13/v14, système `dnd5e` v4+/v6+).
 
-## Contenu des Compendiums (dossier « Classes Homebrew D&D 5.5 »)
+## Classes incluses (Compendium « Classes Homebrew D&D 5.5 »)
 
-1. **Classes Homebrew** :
-   - **Croupier** (`class`, niveaux 1 à 20 avec `HitPoints`, maîtrises, 4 `ScaleValue`, `Subclass` niv. 3, ASI/Dons niv. 4/8/12/16/19 et `ItemGrant` automatiques).
-2. **Sous-classes (Decks & Archétypes)** :
-   - **Deck Mêlée (Lames / Fer)** (`subclass` niv. 3, 6, 10, 14)
-   - **Deck Magie (Arcane / Chaos)** (`subclass` 1/3 lanceur CHA, niv. 3, 6, 10, 14)
-   - **Deck Support (Atouts / Contrôle)** (`subclass` niv. 3, 6, 10, 14)
-   - **Deck Soins (Cœurs / Grâce)** (`subclass` niv. 3, 6, 10, 14)
-3. **Capacités de classe** : les 29 capacités complètes de la classe et des 4 Decks.
-4. **Jokers (Reliques du Croupier)** : les 12 Jokers (Communs, Peu communs, Rares).
+1. **Le Croupier** *(inspiré de Balatro)* — [Fiche complète](docs/classe-croupier-5.5.md)
+   - Sabot de 52 cartes (cartes jouées retirées en défausse, récupérées et remélangées au Repos long)
+   - 4 Decks (Mêlée, Magie, Support, Soins) & 12 Jokers (gauche → droite, anti-boucle)
+2. **Le Fiel-Lame** *(inspiré de Devil May Cry)*
+   - Jauge de Style dynamique (`D → C → B → A → S → SS → SSS`) avec anti-spam, Synergie Critique, Provocation et chute de Style
+   - Devil Trigger (DT), Étincelle Démoniaque sur Repos court, et Sin Devil Trigger (SDT niv. 17)
+   - 4 Voies (Virtuose, Néant, Catalyseur, Grimoire) & 10 Techniques Démoniaques (Moveset)
 
 ## Installation sur un serveur Foundry VTT (Manifest URL)
 
@@ -24,7 +22,6 @@ https://github.com/Rathalius/dnd5e-classes-homebrew/releases/latest/download/mod
 
 ## Utilisation en jeu (sans aucune macro requise)
 
-1. Activez le module **Classes Homebrew D&D 5.5** dans votre monde D&D 5e.
-2. Ouvrez l'onglet **Compendiums → Classes Homebrew D&D 5.5 → Classes Homebrew** et glissez-déposez **Croupier** sur votre fiche de personnage.
-3. Au niveau 3, l'avancement **Deck du Croupier** vous invite à choisir l'une des **4 sous-classes** depuis le compendium **Sous-classes**.
-4. Pour ouvrir la **Table du Croupier** (5 cartes, poker, Jokers, défausse) : cliquez sur la capacité **Sabot du Croupier** sur votre fiche ou sur le bouton **Table du Croupier** dans l'en-tête de la fiche.
+1. Glissez-déposez la classe (**Croupier** ou **Fiel-Lame**) depuis le dossier de compendiums **Classes Homebrew D&D 5.5** sur votre fiche de personnage.
+2. Choisissez votre sous-classe au niveau 3 (**Deck** ou **Voie**).
+3. Cliquez sur la capacité signature (**Sabot du Croupier** ou **Jauge de Style**) ou sur le bouton dans l'en-tête de la fiche pour ouvrir le HUD dédié.

@@ -32,7 +32,7 @@
                                                            }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eVous disposez d\u0027une main permanente de \u003cstrong\u003e5 cartes\u003c/strong\u003e tirées d\u0027un sabot enchanté de \u003cstrong\u003e52 cartes\u003c/strong\u003e (♠ ♥ ♦ ♣, 2 à As), visible par vous et le MJ.\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eRègle anti-triche :\u003c/strong\u003e Dès que des cartes sont jouées ou défaussées, elles retournent \u003cstrong\u003eimmédiatement dans le sabot de 52 cartes\u003c/strong\u003e, qui est aussitôt remélangé (Fisher-Yates) avant de repiocher jusqu\u0027à 5 cartes. Cliquez sur \u003cem\u003eUtiliser\u003c/em\u003e pour ouvrir la \u003cstrong\u003eTable du Croupier\u003c/strong\u003e.\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eVous disposez d\u0027une main de \u003cstrong\u003e5 cartes\u003c/strong\u003e tirées de votre sabot enchanté de \u003cstrong\u003e52 cartes\u003c/strong\u003e (♠ ♥ ♦ ♣, 2 à As), visible par vous et le MJ.\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eGestion du sabot :\u003c/strong\u003e Chaque carte jouée (ou défaussée) est \u003cstrong\u003eretirée du sabot\u003c/strong\u003e (placée dans votre pile de défausse) et vous repiochez jusqu\u0027à 5 cartes parmi celles restantes. Lors d\u0027un \u003cstrong\u003eRepos long\u003c/strong\u003e, vous récupérez l\u0027intégralité de vos \u003cstrong\u003e52 cartes\u003c/strong\u003e, remélangées aléatoirement (Fisher-Yates) avec une nouvelle main de 5 cartes.\u003c/p\u003e\u003cp\u003eCliquez sur \u003cem\u003eUtiliser\u003c/em\u003e pour ouvrir la \u003cstrong\u003eTable du Croupier\u003c/strong\u003e.\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {
@@ -43,6 +43,6 @@
                    "identifier":  "sabot-du-croupier"
                },
     "type":  "feat",
-    "img":  "icons/sundries/gaming/playing-cards.webp",
+    "img":  "icons/sundries/gaming/game-playing-cards-deck.webp",
     "folder":  "fldCrpBase000001"
 }

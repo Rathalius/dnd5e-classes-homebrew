@@ -1,0 +1,25 @@
+{
+    "name":  "Acrobatie Infernale",
+    "effects":  [
+
+                ],
+    "_id":  "flFeat0000000008",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eVous ne subissez aucun dégât de chute jusqu\u0027à 18 m, gagnez la capacité de \u003cstrong\u003eDouble Saut Arcanique\u003c/strong\u003e (saut de 4,5 m en plein air 1×/tour) et bénéficiez de l\u0027Avantage aux jets de sauvegarde de Dextérité contre les effets visibles tant que votre Style est au moins \u003cstrong\u003eB\u003c/strong\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Fiel-Lame 7",
+                   "identifier":  "acrobatie-infernale"
+               },
+    "type":  "feat",
+    "img":  "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
+    "folder":  "fldFlBase0000001"
+}

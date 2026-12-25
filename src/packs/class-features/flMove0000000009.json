@@ -1,0 +1,25 @@
+{
+    "name":  "Impact Sismique (Real Impact)",
+    "effects":  [
+
+                ],
+    "_id":  "flMove0000000009",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 3 runes DT (Action, niv. 11+, rang A+). Uppercut dévastateur en mêlée : dégâts de l\u0027arme + 5d8 Feu/Force et projette la cible de 6 m (\u003cem\u003eÉtourdi\u003c/em\u003e jusqu\u0027à la fin de son tour sur JS CON raté).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Moveset — 3 DT",
+                   "identifier":  "move-real-impact"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/fire/blast-jet-stream-embers-orange.webp",
+    "folder":  "fldFlMove0000001"
+}

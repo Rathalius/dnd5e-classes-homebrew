@@ -1,0 +1,25 @@
+{
+    "name":  "Ailes du Catalyseur",
+    "effects":  [
+
+                ],
+    "_id":  "flCatFeat0000014",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eSous \u003cstrong\u003eDevil Trigger\u003c/strong\u003e, deux bras spectraux jaillissent de votre dos : +1 attaque de griffe spectrale gratuite par tour (1d10 + Mod. CHA Force, compte comme arme différente) et vitesse de vol de 9 m.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Catalyseur 14",
+                   "identifier":  "catalyseur-ailes"
+               },
+    "type":  "feat",
+    "img":  "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
+    "folder":  "fldFlCata0000001"
+}

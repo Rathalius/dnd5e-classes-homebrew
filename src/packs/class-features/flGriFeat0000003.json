@@ -1,0 +1,25 @@
+{
+    "name":  "Familiers d\u0027Ombre \u0026 Échec et Mat (Checkmate)",
+    "effects":  [
+
+                ],
+    "_id":  "flGriFeat0000003",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eVous manifestez \u003cstrong\u003e2 Familiers\u003c/strong\u003e (\u003cem\u003eOmbre\u003c/em\u003e en mêlée 1d8 tranchant ; \u003cem\u003eFoudre\u003c/em\u003e à distance 18 m 1d8 foudre, utilisant votre bonus d\u0027attaque CHA). Leurs attaques font monter votre \u003cstrong\u003eJauge de Style\u003c/strong\u003e (en alternant Ombre/Foudre !), mais \u003cstrong\u003ene peuvent réduire une cible en dessous de 1 PV\u003c/strong\u003e. Vous devez porter le coup de grâce en mêlée (\u003cem\u003eCheckmate\u003c/em\u003e) pour achever une cible à ≤ Mod. CHA × 2 PV (téléportation 6 m incluse + +2 runes DT).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Grimoire 3",
+                   "identifier":  "grimoire-familiers"
+               },
+    "type":  "feat",
+    "img":  "icons/sundries/gaming/card-astronomy-pink.webp",
+    "folder":  "fldFlGrim0000001"
+}

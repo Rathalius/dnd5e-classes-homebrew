@@ -1,0 +1,25 @@
+{
+    "name":  "Tempo Impitoyable",
+    "effects":  [
+
+                ],
+    "_id":  "flFeat0000000010",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eVos changements d\u0027arme gratuits deviennent \u003cstrong\u003eillimités\u003c/strong\u003e. Lorsque vous atteignez le rang \u003cstrong\u003eS\u003c/strong\u003e ou supérieur, vous pouvez dépenser 1 rune de DT pour effectuer une attaque d\u0027arme supplémentaire en Action bonus.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Fiel-Lame 11",
+                   "identifier":  "tempo-impitoyable"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/lightning/bolt-forked-blue-yellow.webp",
+    "folder":  "fldFlBase0000001"
+}

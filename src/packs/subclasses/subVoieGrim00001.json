@@ -1,0 +1,123 @@
+{
+    "name":  "Voie du Grimoire (V)",
+    "effects":  [
+
+                ],
+    "_id":  "subVoieGrim00001",
+    "system":  {
+                   "spellcasting":  {
+                                        "progression":  "none",
+                                        "ability":  "cha"
+                                    },
+                   "classIdentifier":  "fiel-lame",
+                   "description":  {
+                                       "value":  "\u003cp\u003eTactique à distance via 2 Familiers (Ombre \u0026 Foudre) qui font grimper le Style, lecture du Grimoire pour charger le DT, et coup de grâce Checkmate en mêlée.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "advancement":  [
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/sundries/gaming/card-astronomy-pink.webp",
+                                           "_id":  "advGriGrnt000003",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flGriFeat0000003"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  3,
+                                           "type":  "ItemGrant",
+                                           "title":  "Familiers d\u0027Ombre \u0026 Checkmate"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/sundries/books/book-open-purple.webp",
+                                           "_id":  "advGriGrnt000006",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flGriFeat0000006"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  6,
+                                           "type":  "ItemGrant",
+                                           "title":  "Lecture du Grimoire"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/defensive/barrier-shield-dome-blue-purple.webp",
+                                           "_id":  "advGriGrnt000010",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flGriFeat0000010"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  10,
+                                           "type":  "ItemGrant",
+                                           "title":  "Promotion Démoniaque"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/creatures/magical/spirit-fire-orange.webp",
+                                           "_id":  "advGriGrnt000014",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flGriFeat0000014"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  14,
+                                           "type":  "ItemGrant",
+                                           "title":  "Cauchemar (Colosse d\u0027Ombre)"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/sundries/gaming/chess-king-gray.webp",
+                                           "_id":  "advGriGrnt000017",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flGriFeat0000017"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  17,
+                                           "type":  "ItemGrant",
+                                           "title":  "Finisher SSS : Échec et Mat Royal"
+                                       }
+                                   ],
+                   "identifier":  "voie-du-grimoire"
+               },
+    "type":  "subclass",
+    "img":  "icons/sundries/books/book-open-purple.webp"
+}

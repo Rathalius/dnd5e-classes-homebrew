@@ -1,0 +1,25 @@
+{
+    "name":  "Plongée Météore (Helm Breaker)",
+    "effects":  [
+
+                ],
+    "_id":  "flMove0000000003",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 1 rune DT (en l\u0027air ou après un saut). Frappe plongeante qui inflige +2d6 dégâts contondants/tranchants et crée une onde de choc de 1,5 m (JS DEX pour moitié).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Moveset — 1 DT",
+                   "identifier":  "move-helm-breaker"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/fire/beam-jet-stream-yellow.webp",
+    "folder":  "fldFlMove0000001"
+}

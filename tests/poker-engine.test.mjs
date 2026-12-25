@@ -3,7 +3,8 @@ import {
   createStandardDeck,
   fisherYatesShuffle,
   evaluatePokerHand,
-  returnShuffleAndRedraw
+  discardAndDrawFromDeck,
+  resetFullDeck
 } from "../scripts/poker-engine.mjs";
 import { evaluateJokers } from "../scripts/jokers.mjs";
 import { getProgressionForLevel, resolveDeckEffect } from "../scripts/decks.mjs";
@@ -38,21 +39,29 @@ assert.equal(evaluatePokerHand([
   card(10, "spades"), card(11, "spades"), card(12, "spades"), card(13, "spades"), card(14, "spades")
 ]).id, "straight_flush");
 
-// 2. Test de l'invariant anti-triche (52 cartes uniques, reshuffle automatique sur 100 tours)
-let deck = fisherYatesShuffle(createStandardDeck());
-let hand = deck.splice(0, 5);
-for (let turn = 0; turn < 100; turn++) {
-  const countToPlay = (turn % 5) + 1;
-  const selectedIds = hand.slice(0, countToPlay).map(c => c.id);
-  const res = returnShuffleAndRedraw(deck, hand, selectedIds, 5);
+// 2. Test du retrait des cartes jouées (pile de défausse) et récupération au Repos long
+let { deck, hand, discardPile } = resetFullDeck(5);
+assert.equal(hand.length, 5);
+assert.equal(deck.length, 47);
+assert.equal(discardPile.length, 0);
+
+while (hand.length > 0) {
+  const toPlay = hand.slice(0, Math.min(3, hand.length)).map(c => c.id);
+  const res = discardAndDrawFromDeck(deck, hand, discardPile, toPlay, 5);
   deck = res.nextDeck;
   hand = res.nextHand;
-
-  assert.equal(hand.length, 5, "La main doit toujours revenir à 5 cartes");
-  assert.equal(deck.length, 47, "Le sabot doit toujours contenir 47 cartes");
-  const allIds = new Set([...hand, ...deck].map(c => c.id));
-  assert.equal(allIds.size, 52, "Les 52 cartes doivent rester uniques sans perte ni doublon");
+  discardPile = res.nextDiscardPile;
+  assert.equal(deck.length + hand.length + discardPile.length, 52, "Invariant 52 cartes respecté");
+  const allIds = new Set([...hand, ...deck, ...discardPile].map(c => c.id));
+  assert.equal(allIds.size, 52, "Les 52 cartes doivent rester uniques sans doublon");
 }
+assert.equal(discardPile.length, 52, "Toutes les 52 cartes finissent en défausse avant le Repos long");
+
+// Repos long : récupération complète des 52 cartes
+const afterLongRest = resetFullDeck(5);
+assert.equal(afterLongRest.hand.length, 5);
+assert.equal(afterLongRest.deck.length, 47);
+assert.equal(afterLongRest.discardPile.length, 0);
 
 // 3. Test des Jokers (gauche -> droite) et sécurité anti-boucle infinie
 const pairHand = [card(12, "hearts", "D"), card(12, "spades", "D"), card(6, "hearts", "6")];

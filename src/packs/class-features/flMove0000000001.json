@@ -1,0 +1,25 @@
+{
+    "name":  "Dard Perforant (Stinger)",
+    "effects":  [
+
+                ],
+    "_id":  "flMove0000000001",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 1 rune DT (remplace 1 attaque). Foncez de 6 m en ligne droite sans attaque d\u0027opportunité et portez une estocade : +1d8 dégâts perforants et repousse la cible de 3 m (JS FOR ou \u003cem\u003eÀ terre\u003c/em\u003e).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Moveset — 1 DT",
+                   "identifier":  "move-stinger"
+               },
+    "type":  "feat",
+    "img":  "icons/skills/melee/blade-tip-energy-green.webp",
+    "folder":  "fldFlMove0000001"
+}

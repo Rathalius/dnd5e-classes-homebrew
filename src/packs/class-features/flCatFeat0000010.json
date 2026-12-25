@@ -1,0 +1,25 @@
+{
+    "name":  "Briseur de Colosse",
+    "effects":  [
+
+                ],
+    "_id":  "flCatFeat0000010",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eVotre \u003cem\u003eBuster\u003c/em\u003e fonctionne désormais jusqu\u0027aux créatures de taille \u003cstrong\u003eTrès Grande (TG)\u003c/strong\u003e, inflige \u003cstrong\u003e4d8\u003c/strong\u003e dégâts contondants et ignore les résistances aux dégâts physiques. Sous \u003cstrong\u003eDT\u003c/strong\u003e, le Buster ne coûte plus que 0 DT (1×/tour).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Catalyseur 10",
+                   "identifier":  "catalyseur-colosse"
+               },
+    "type":  "feat",
+    "img":  "icons/skills/melee/blade-tips-triple-steel.webp",
+    "folder":  "fldFlCata0000001"
+}

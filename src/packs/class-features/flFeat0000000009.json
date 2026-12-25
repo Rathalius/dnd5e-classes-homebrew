@@ -1,0 +1,25 @@
+{
+    "name":  "Fureur Ininterrompue",
+    "effects":  [
+
+                ],
+    "_id":  "flFeat0000000009",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eVous ajoutez votre \u003cstrong\u003eMod. CHA\u003c/strong\u003e aux jets de sauvegarde de Constitution effectués pour limiter la chute de Style lorsque vous encaissez des dégâts. De plus, votre Dé de Style peut s\u0027appliquer sur une seconde cible si vous effectuez un coup critique.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Fiel-Lame 9",
+                   "identifier":  "fureur-ininterrompue"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/control/buff-luck-fortune-gold.webp",
+    "folder":  "fldFlBase0000001"
+}

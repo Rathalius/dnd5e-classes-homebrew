@@ -1,0 +1,25 @@
+{
+    "name":  "Finisher SSS : Buster Apocalyptique",
+    "effects":  [
+
+                ],
+    "_id":  "flCatFeat0000017",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003ePrérequis :\u003c/strong\u003e Rang \u003cstrong\u003eSSS\u003c/strong\u003e (Action, 4 DT). Saisissez une cible (jusqu\u0027à Gigantesque) et écrasez-la dans une explosion d\u0027Exceed : \u003cstrong\u003e10d10 + 3d6 Feu\u003c/strong\u003e (JS FOR pour moitié, \u003cem\u003eÉtourdi\u003c/em\u003e 1 tour en cas d\u0027échec) + onde de choc 4d8 dans un rayon de 4,5 m.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Catalyseur 17",
+                   "identifier":  "catalyseur-finisher"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/fire/blast-jet-stream-embers-orange.webp",
+    "folder":  "fldFlCata0000001"
+}

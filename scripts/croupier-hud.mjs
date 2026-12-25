@@ -100,14 +100,15 @@ export class CroupierHUD extends HandlebarsApplicationMixin(ApplicationV2) {
       deckInfo,
       state,
       deckCount: state.deck.length,
-      totalCards: state.deck.length + state.hand.length,
+      discardPileCount: state.discardPile?.length ?? 0,
+      totalCards: state.deck.length + state.hand.length + (state.discardPile?.length ?? 0),
       hand: state.hand.map(c => ({
         ...c,
         selected: this.selectedCardIds.has(c.id)
       })),
       selectedCount: selectedArray.length,
       canPlay: selectedArray.length >= 1 && selectedArray.length <= 5,
-      canDiscard: selectedArray.length >= 1 && state.discardCharges.value > 0,
+      canDiscard: selectedArray.length >= 1 && state.discardCharges.value > 0 && state.deck.length > 0,
       canSpendDeckCharge: state.deckCharges.value > 0,
       equippedJokers,
       emptyJokerSlots: Math.max(0, state.jokerSlots - equippedJokers.length),

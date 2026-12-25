@@ -1,0 +1,25 @@
+{
+    "name":  "Cauchemar (Colosse d\u0027Ombre)",
+    "effects":  [
+
+                ],
+    "_id":  "flGriFeat0000014",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eLorsque vous activez votre \u003cstrong\u003eDevil Trigger\u003c/strong\u003e (ou dépensez 3 DT), vous invoquez un \u003cstrong\u003eColosse d\u0027Ombre\u003c/strong\u003e (Taille G) qui tombe du ciel : rayon 4,5 m, 5d8 dégâts de Force (JS DEX pour moitié) et attaque en mêlée (2d10 + Mod. CHA Force).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Grimoire 14",
+                   "identifier":  "grimoire-cauchemar"
+               },
+    "type":  "feat",
+    "img":  "icons/creatures/magical/spirit-fire-orange.webp",
+    "folder":  "fldFlGrim0000001"
+}

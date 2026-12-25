@@ -1,0 +1,121 @@
+<section class="fl-panel">
+  <header class="fl-top">
+    <div class="fl-style-box" style="border-color: {{rankInfo.color}};">
+      <span class="fl-style-letter" style="color: {{rankInfo.color}};">{{rankInfo.letter}}</span>
+      <span class="fl-style-name">{{rankInfo.name}}</span>
+    </div>
+
+    <div class="fl-stats">
+      <div class="fl-title-row">
+        <span class="fl-path-badge">{{pathInfo.shortName}}</span>
+        <span>Niv. <strong>{{level}}</strong></span>
+        <span>Plafond <strong>{{prog.styleCapLetter}}</strong></span>
+        <span>Swaps <strong>{{freeSwapsLabel}}</strong></span>
+      </div>
+      <div class="fl-bonuses">
+        <span>Dé Style : <strong>{{#if rankInfo.die}}+{{rankInfo.die}}{{else}}—{{/if}}</strong></span>
+        <span>Vitesse : <strong>+{{rankInfo.speedBonus}} m</strong></span>
+        <span>Crit : <strong>{{#if (eq rankInfo.critRange 19)}}19–20{{else}}20{{/if}}</strong></span>
+      </div>
+      <div class="fl-last-weapon">
+        Dernière arme : <strong>{{#if state.lastWeaponName}}{{state.lastWeaponName}}{{else}}Aucune{{/if}}</strong>
+        {{#if state.actedThisTurn}}<span class="fl-acted-ok">✓ Actif</span>{{else}}<span class="fl-acted-warn">⏳ Pas encore agi</span>{{/if}}
+      </div>
+    </div>
+  </header>
+
+  {{#if state.critAdvantageSourceWeaponName}}
+    <div class="fl-crit-banner">
+      ⚡ <strong>Avantage Post-Critique PRÊT !</strong> Changez d'arme (ne réutilisez pas <em>{{state.critAdvantageSourceWeaponName}}</em>).
+    </div>
+  {{/if}}
+
+  {{#if state.sdtTurnsRemaining}}
+    <div class="fl-sdt-banner">
+      👑 <strong>SIN DEVIL TRIGGER ACTIF</strong> — {{state.sdtTurnsRemaining}} tour(s) restant(s) !
+    </div>
+  {{/if}}
+
+  {{#if state.sdtBacklash}}
+    <div class="fl-backlash-banner">
+      💀 <strong>Contrecoup SDT :</strong> Génération de DT bloquée jusqu'au début du prochain tour.
+    </div>
+  {{/if}}
+
+  {{#if runes.length}}
+    <div class="fl-dt-section">
+      <div class="fl-dt-header">
+        <span>🔥 Runes DT : <strong>{{state.dtCurrent}} / {{state.dtMax}}</strong></span>
+        {{#if state.dtActive}}<span class="fl-dt-on">DT ACTIF (-2/tour)</span>{{/if}}
+        {{#if state.shortRestDtReady}}<span class="fl-spark-badge" title="Démarre le prochain combat à 2 runes DT">✨ Étincelle prête</span>{{/if}}
+      </div>
+      <div class="fl-runes-row">
+        {{#each runes}}
+          <button
+            type="button"
+            class="fl-rune {{#if this.filled}}is-filled{{/if}}"
+            data-action="clickRune"
+            data-rune-index="{{this.index}}"
+            title="Rune {{this.index}}"
+          >◆</button>
+        {{/each}}
+      </div>
+    </div>
+  {{/if}}
+
+  {{#if isVirtuose}}
+    <div class="fl-sub-box">
+      <div class="fl-sub-title">Stance (Virtuose) • Garde Royale : <strong>{{state.royalGuardCharges}}/3</strong>
+        <button type="button" class="fl-mini-btn" data-action="adjustResource" data-key="royalGuardCharges" data-delta="1" data-max="3">+</button>
+        <button type="button" class="fl-mini-btn" data-action="adjustResource" data-key="royalGuardCharges" data-delta="-1" data-max="3">-</button>
+      </div>
+      <div class="fl-stance-grid">
+        {{#each stances}}
+          <button type="button" class="fl-stance-btn {{#if this.active}}is-active{{/if}}" data-action="setStance" data-stance="{{this.id}}" title="{{this.desc}}">
+            {{this.name}}
+          </button>
+        {{/each}}
+      </div>
+    </div>
+  {{/if}}
+
+  {{#if isNeant}}
+    <div class="fl-sub-box">
+      <span>⚡ Concentration (Néant) : <strong>{{state.concentration}} / 3</strong></span>
+      <button type="button" class="fl-mini-btn" data-action="adjustResource" data-key="concentration" data-delta="1" data-max="3">+</button>
+      <button type="button" class="fl-mini-btn" data-action="adjustResource" data-key="concentration" data-delta="-1" data-max="3">-</button>
+    </div>
+  {{/if}}
+
+  {{#if isCatalyseur}}
+    <div class="fl-sub-box">
+      <span>🔥 Surcharge / Exceed (Catalyseur) : <strong>{{state.exceedLevel}} / 3</strong></span>
+      <button type="button" class="fl-mini-btn" data-action="adjustResource" data-key="exceedLevel" data-delta="1" data-max="3">+1</button>
+      <button type="button" class="fl-mini-btn" data-action="adjustResource" data-key="exceedLevel" data-delta="-3" data-max="3">Reset</button>
+    </div>
+  {{/if}}
+
+  {{#if isGrimoire}}
+    <div class="fl-sub-box">
+      <span>📖 Voie du Grimoire</span>
+      <button type="button" class="fl-mini-btn" data-action="readGrimoire">Lire le Grimoire (+2 DT)</button>
+    </div>
+  {{/if}}
+
+  <footer class="fl-actions">
+    <button type="button" class="fl-btn-primary" data-action="declareAttack">
+      <i class="fa-solid fa-swords"></i> Attaque / Arme
+    </button>
+    <button type="button" data-action="taunt">
+      <i class="fa-solid fa-face-angry"></i> Provocation
+    </button>
+    <button type="button" data-action="toggleDT" {{#unless canToggleDT}}disabled{{/unless}}>
+      {{#if state.dtActive}}Couper DT{{else}}Activer DT{{/if}}
+    </button>
+    {{#if prog.hasSdt}}
+      <button type="button" class="fl-btn-sdt" data-action="activateSDT" {{#unless canActivateSDT}}disabled{{/unless}}>
+        SDT (10)
+      </button>
+    {{/if}}
+  </footer>
+</section>

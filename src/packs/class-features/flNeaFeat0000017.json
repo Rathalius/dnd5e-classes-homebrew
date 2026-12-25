@@ -1,0 +1,25 @@
+{
+    "name":  "Finisher SSS : Jugement Final (JCE)",
+    "effects":  [
+
+                ],
+    "_id":  "flNeaFeat0000017",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003ePrérequis :\u003c/strong\u003e Rang \u003cstrong\u003eSSS\u003c/strong\u003e et Concentration 3 (Action, 4 DT). Vous fendez l\u0027espace dans un rayon de 9 m autour de vous : jusqu\u0027à 6 cibles subissent \u003cstrong\u003e12d8 dégâts de Force\u003c/strong\u003e (JS CON pour moitié) et leur vitesse tombe à 0 jusqu\u0027à la fin de leur tour.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Néant 17",
+                   "identifier":  "neant-finisher"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/lightning/bolt-forked-blue-yellow.webp",
+    "folder":  "fldFlNean0000001"
+}

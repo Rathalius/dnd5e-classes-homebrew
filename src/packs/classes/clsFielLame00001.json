@@ -1,0 +1,527 @@
+{
+    "name":  "Fiel-Lame",
+    "effects":  [
+
+                ],
+    "_id":  "clsFielLame00001",
+    "system":  {
+                   "levels":  1,
+                   "wealth":  "5d4 * 10",
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cem\u003e« Ce n\u0027est pas de tuer le démon qui compte. C\u0027est la manière dont tu danses entre ses lames. »\u003c/em\u003e\u003c/p\u003e\u003cp\u003eCombattant martial ultra-mobile inspiré de \u003cem\u003eDevil May Cry\u003c/em\u003e, basé sur \u003cstrong\u003eDextérité (DEX)\u003c/strong\u003e ou \u003cstrong\u003eForce (FOR)\u003c/strong\u003e + \u003cstrong\u003eCharisme (CHA)\u003c/strong\u003e. Enchaînez vos armes sans spammer grâce à l\u0027\u003cstrong\u003eArsenal Fluide\u003c/strong\u003e, grimpez dans la \u003cstrong\u003eJauge de Style (D → SSS)\u003c/strong\u003e, exploitez la \u003cstrong\u003eSynergie Critique\u003c/strong\u003e et déchaînez votre \u003cstrong\u003eDevil Trigger\u003c/strong\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "hd":  {
+                              "additional":  "",
+                              "spent":  0,
+                              "denomination":  "d10"
+                          },
+                   "primaryAbility":  {
+                                          "all":  false,
+                                          "value":  [
+                                                        "dex",
+                                                        "str",
+                                                        "cha"
+                                                    ]
+                                      },
+                   "startingEquipment":  [
+
+                                         ],
+                   "spellcasting":  {
+                                        "progression":  "none",
+                                        "ability":  "cha"
+                                    },
+                   "advancement":  [
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+
+                                                             },
+                                           "_id":  "advFlHP000000001",
+                                           "icon":  "systems/dnd5e/icons/svg/hit-points.svg",
+                                           "type":  "HitPoints",
+                                           "title":  "Points de vie"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "choices":  [
+
+                                                                             ],
+                                                                 "grants":  [
+                                                                                "saves:dex",
+                                                                                "saves:cha"
+                                                                            ],
+                                                                 "mode":  "default",
+                                                                 "allowReplacements":  false
+                                                             },
+                                           "_id":  "advFlSave0000001",
+                                           "level":  1,
+                                           "type":  "Trait",
+                                           "title":  "Jets de sauvegarde"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "choices":  [
+
+                                                                             ],
+                                                                 "grants":  [
+                                                                                "armor:lgt",
+                                                                                "armor:med",
+                                                                                "weapons:sim",
+                                                                                "weapons:mar"
+                                                                            ],
+                                                                 "mode":  "default",
+                                                                 "allowReplacements":  false
+                                                             },
+                                           "_id":  "advFlProf0000001",
+                                           "level":  1,
+                                           "type":  "Trait",
+                                           "title":  "Armures \u0026 Armes"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  3,
+                                                                                     "pool":  [
+                                                                                                  "skills:acr",
+                                                                                                  "skills:ath",
+                                                                                                  "skills:itm",
+                                                                                                  "skills:prc",
+                                                                                                  "skills:prf",
+                                                                                                  "skills:ste",
+                                                                                                  "skills:arc",
+                                                                                                  "skills:ins"
+                                                                                              ]
+                                                                                 }
+                                                                             ],
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "mode":  "default",
+                                                                 "allowReplacements":  false
+                                                             },
+                                           "_id":  "advFlSkil0000001",
+                                           "level":  1,
+                                           "type":  "Trait",
+                                           "title":  "Compétences de classe"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "scale":  {
+                                                                               "2":  {
+                                                                                         "value":  4
+                                                                                     },
+                                                                               "11":  {
+                                                                                          "value":  8
+                                                                                      },
+                                                                               "17":  {
+                                                                                          "value":  10
+                                                                                      },
+                                                                               "5":  {
+                                                                                         "value":  6
+                                                                                     }
+                                                                           },
+                                                                 "type":  "number",
+                                                                 "identifier":  "dt-max",
+                                                                 "distance":  {
+                                                                                  "units":  ""
+                                                                              }
+                                                             },
+                                           "_id":  "advFlScDT0000001",
+                                           "icon":  "icons/creatures/magical/spirit-fire-orange.webp",
+                                           "type":  "ScaleValue",
+                                           "title":  "Runes de DT Max"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "scale":  {
+                                                                               "5":  {
+                                                                                         "number":  1,
+                                                                                         "faces":  10
+                                                                                     },
+                                                                               "17":  {
+                                                                                          "number":  2,
+                                                                                          "faces":  6
+                                                                                      },
+                                                                               "1":  {
+                                                                                         "number":  1,
+                                                                                         "faces":  6
+                                                                                     },
+                                                                               "11":  {
+                                                                                          "number":  1,
+                                                                                          "faces":  12
+                                                                                      }
+                                                                           },
+                                                                 "type":  "dice",
+                                                                 "identifier":  "style-die",
+                                                                 "distance":  {
+                                                                                  "units":  ""
+                                                                              }
+                                                             },
+                                           "_id":  "advFlScDie000001",
+                                           "icon":  "icons/magic/fire/barrier-wall-flame-ring-yellow.webp",
+                                           "type":  "ScaleValue",
+                                           "title":  "Dé de Style Max"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/fire/barrier-wall-flame-ring-yellow.webp",
+                                           "_id":  "advFlGrnt0000001",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flFeat0000000001"
+                                                                               },
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flFeat0000000002"
+                                                                               },
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flFeat0000000003"
+                                                                               },
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flFeat0000000004"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  1,
+                                           "type":  "ItemGrant",
+                                           "title":  "Capacités de niveau 1"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/creatures/magical/spirit-fire-orange.webp",
+                                           "_id":  "advFlGrnt0000002",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flFeat0000000005"
+                                                                               },
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flFeat0000000006"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  2,
+                                           "type":  "ItemGrant",
+                                           "title":  "Devil Trigger \u0026 Étincelle Démoniaque"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/weapons/swords/sword-guard-flanged-purple.webp",
+                                           "_id":  "advFlSubc0000003",
+                                           "configuration":  {
+
+                                                             },
+                                           "level":  3,
+                                           "type":  "Subclass",
+                                           "title":  "Voie du Fiel-Lame (Sous-classe)"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/symbols/triangle-glowing-green.webp",
+                                           "_id":  "advFlASI00000004",
+                                           "configuration":  {
+                                                                 "locked":  [
+
+                                                                            ],
+                                                                 "recommendation":  null,
+                                                                 "fixed":  {
+
+                                                                           },
+                                                                 "points":  2,
+                                                                 "cap":  2,
+                                                                 "max":  20
+                                                             },
+                                           "level":  4,
+                                           "type":  "AbilityScoreImprovement",
+                                           "title":  "Amélioration de caractéristiques"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/skills/melee/blade-tips-triple-steel.webp",
+                                           "_id":  "advFlGrnt0000005",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flFeat0000000007"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  5,
+                                           "type":  "ItemGrant",
+                                           "title":  "Attaque supplémentaire"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
+                                           "_id":  "advFlGrnt0000007",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flFeat0000000008"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  7,
+                                           "type":  "ItemGrant",
+                                           "title":  "Acrobatie Infernale"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/symbols/triangle-glowing-green.webp",
+                                           "_id":  "advFlASI00000008",
+                                           "configuration":  {
+                                                                 "locked":  [
+
+                                                                            ],
+                                                                 "recommendation":  null,
+                                                                 "fixed":  {
+
+                                                                           },
+                                                                 "points":  2,
+                                                                 "cap":  2,
+                                                                 "max":  20
+                                                             },
+                                           "level":  8,
+                                           "type":  "AbilityScoreImprovement",
+                                           "title":  "Amélioration de caractéristiques"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/control/buff-luck-fortune-gold.webp",
+                                           "_id":  "advFlGrnt0000009",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flFeat0000000009"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  9,
+                                           "type":  "ItemGrant",
+                                           "title":  "Fureur Ininterrompue"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/lightning/bolt-forked-blue-yellow.webp",
+                                           "_id":  "advFlGrnt0000011",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flFeat0000000010"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  11,
+                                           "type":  "ItemGrant",
+                                           "title":  "Tempo Impitoyable"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/symbols/triangle-glowing-green.webp",
+                                           "_id":  "advFlASI00000012",
+                                           "configuration":  {
+                                                                 "locked":  [
+
+                                                                            ],
+                                                                 "recommendation":  null,
+                                                                 "fixed":  {
+
+                                                                           },
+                                                                 "points":  2,
+                                                                 "cap":  2,
+                                                                 "max":  20
+                                                             },
+                                           "level":  12,
+                                           "type":  "AbilityScoreImprovement",
+                                           "title":  "Amélioration de caractéristiques"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "choices":  [
+
+                                                                             ],
+                                                                 "grants":  [
+                                                                                "saves:wis"
+                                                                            ],
+                                                                 "mode":  "default",
+                                                                 "allowReplacements":  false
+                                                             },
+                                           "_id":  "advFlSave0000013",
+                                           "level":  13,
+                                           "type":  "Trait",
+                                           "title":  "Présence du Chasseur (JS Sagesse)"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
+                                           "_id":  "advFlGrnt0000013",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flFeat0000000011"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  13,
+                                           "type":  "ItemGrant",
+                                           "title":  "Présence du Chasseur"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/symbols/triangle-glowing-green.webp",
+                                           "_id":  "advFlASI00000016",
+                                           "configuration":  {
+                                                                 "locked":  [
+
+                                                                            ],
+                                                                 "recommendation":  null,
+                                                                 "fixed":  {
+
+                                                                           },
+                                                                 "points":  2,
+                                                                 "cap":  2,
+                                                                 "max":  20
+                                                             },
+                                           "level":  16,
+                                           "type":  "AbilityScoreImprovement",
+                                           "title":  "Amélioration de caractéristiques"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/fire/blast-jet-stream-embers-orange.webp",
+                                           "_id":  "advFlGrnt0000017",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flFeat0000000012"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  17,
+                                           "type":  "ItemGrant",
+                                           "title":  "Sin Devil Trigger"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/symbols/triangle-glowing-green.webp",
+                                           "_id":  "advFlASI00000019",
+                                           "configuration":  {
+                                                                 "locked":  [
+
+                                                                            ],
+                                                                 "recommendation":  null,
+                                                                 "fixed":  {
+
+                                                                           },
+                                                                 "points":  2,
+                                                                 "cap":  2,
+                                                                 "max":  20
+                                                             },
+                                           "level":  19,
+                                           "type":  "AbilityScoreImprovement",
+                                           "title":  "Don Épique / Amélioration"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/control/buff-luck-fortune-rainbow.webp",
+                                           "_id":  "advFlGrnt0000020",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flFeat0000000013"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  20,
+                                           "type":  "ItemGrant",
+                                           "title":  "Légende Vivante (SSS)"
+                                       }
+                                   ],
+                   "identifier":  "fiel-lame"
+               },
+    "type":  "class",
+    "img":  "icons/weapons/swords/sword-guard-flanged-purple.webp"
+}

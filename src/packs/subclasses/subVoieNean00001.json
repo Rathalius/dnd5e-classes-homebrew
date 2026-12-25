@@ -1,0 +1,123 @@
+{
+    "name":  "Voie du Néant (Vergil)",
+    "effects":  [
+
+                ],
+    "_id":  "subVoieNean00001",
+    "system":  {
+                   "spellcasting":  {
+                                        "progression":  "none",
+                                        "ability":  "cha"
+                                    },
+                   "classIdentifier":  "fiel-lame",
+                   "description":  {
+                                       "value":  "\u003cp\u003ePrécision chirurgicale et pression via une jauge de Concentration (0–3), Lames Spectrales et Entaille Dimensionnelle.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "advancement":  [
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/fire/dagger-rune-enchant-blue-gray.webp",
+                                           "_id":  "advNeaGrnt000003",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flNeaFeat0000003"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  3,
+                                           "type":  "ItemGrant",
+                                           "title":  "Concentration \u0026 Lames Spectrales"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/lightning/bolt-beam-strike-blue.webp",
+                                           "_id":  "advNeaGrnt000006",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flNeaFeat0000006"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  6,
+                                           "type":  "ItemGrant",
+                                           "title":  "Entaille Dimensionnelle"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/defensive/illusion-evasion-echo-purple.webp",
+                                           "_id":  "advNeaGrnt000010",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flNeaFeat0000010"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  10,
+                                           "type":  "ItemGrant",
+                                           "title":  "Pas du Néant \u0026 Garde Spectrale"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/defensive/barrier-shield-dome-blue-purple.webp",
+                                           "_id":  "advNeaGrnt000014",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flNeaFeat0000014"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  14,
+                                           "type":  "ItemGrant",
+                                           "title":  "Doppelgänger d\u0027Ombre"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/lightning/bolt-forked-blue-yellow.webp",
+                                           "_id":  "advNeaGrnt000017",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flNeaFeat0000017"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  17,
+                                           "type":  "ItemGrant",
+                                           "title":  "Finisher SSS : Jugement Final"
+                                       }
+                                   ],
+                   "identifier":  "voie-du-neant"
+               },
+    "type":  "subclass",
+    "img":  "icons/magic/fire/dagger-rune-enchant-blue-gray.webp"
+}

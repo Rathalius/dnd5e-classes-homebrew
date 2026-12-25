@@ -1,0 +1,123 @@
+{
+    "name":  "Voie du Virtuose (Dante)",
+    "effects":  [
+
+                ],
+    "_id":  "subVoieVirt00001",
+    "system":  {
+                   "spellcasting":  {
+                                        "progression":  "none",
+                                        "ability":  "cha"
+                                    },
+                   "classIdentifier":  "fiel-lame",
+                   "description":  {
+                                       "value":  "\u003cp\u003ePolyvalence absolue grâce à 4 Stances interchangeables (Faucon, Garde Royale, Maître d\u0027Armes, Flingueur) et contre-attaque stockée.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "advancement":  [
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/weapons/swords/sword-guard-flanged-purple.webp",
+                                           "_id":  "advVirGrnt000003",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flVirFeat0000003"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  3,
+                                           "type":  "ItemGrant",
+                                           "title":  "Quatre Stances du Virtuose"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/defensive/shield-barrier-deflect-gold.webp",
+                                           "_id":  "advVirGrnt000006",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flVirFeat0000006"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  6,
+                                           "type":  "ItemGrant",
+                                           "title":  "Libération Royale"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/skills/melee/blade-tips-double-blue.webp",
+                                           "_id":  "advVirGrnt000010",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flVirFeat0000010"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  10,
+                                           "type":  "ItemGrant",
+                                           "title":  "Arsenal Infini"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/defensive/shield-barrier-blades-teal.webp",
+                                           "_id":  "advVirGrnt000014",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flVirFeat0000014"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  14,
+                                           "type":  "ItemGrant",
+                                           "title":  "Maîtrise Quadruple"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "icon":  "icons/magic/fire/beam-jet-stream-yellow.webp",
+                                           "_id":  "advVirGrnt000017",
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flVirFeat0000017"
+                                                                               }
+                                                                           ]
+                                                             },
+                                           "level":  17,
+                                           "type":  "ItemGrant",
+                                           "title":  "Finisher SSS : Jugement du Virtuose"
+                                       }
+                                   ],
+                   "identifier":  "voie-du-virtuose"
+               },
+    "type":  "subclass",
+    "img":  "icons/weapons/swords/sword-guard-flanged-purple.webp"
+}

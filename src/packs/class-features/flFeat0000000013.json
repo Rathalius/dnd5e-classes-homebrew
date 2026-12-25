@@ -1,0 +1,25 @@
+{
+    "name":  "Légende Vivante (SSS)",
+    "effects":  [
+
+                ],
+    "_id":  "flFeat0000000013",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eVotre DEX (ou FOR) et votre CHA augmentent de \u003cstrong\u003e+2\u003c/strong\u003e (max 22). Vous démarrez chaque combat directement au rang \u003cstrong\u003eC\u003c/strong\u003e, et lorsque vous atteignez le rang \u003cstrong\u003eSSS\u003c/strong\u003e, votre premier Finisher de sous-classe du combat ne coûte aucune rune de DT.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Fiel-Lame 20",
+                   "identifier":  "legende-vivante-fl"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/control/buff-luck-fortune-rainbow.webp",
+    "folder":  "fldFlBase0000001"
+}

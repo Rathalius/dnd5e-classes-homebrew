@@ -1,0 +1,25 @@
+{
+    "name":  "Doppelgänger d\u0027Ombre",
+    "effects":  [
+
+                ],
+    "_id":  "flNeaFeat0000014",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eSous \u003cstrong\u003eDevil Trigger\u003c/strong\u003e (ou 2 DT), manifestez un clone spectral qui répète votre première attaque d\u0027arme du tour (dégâts de Force, compte comme arme différente pour l\u0027anti-spam !).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Néant 14",
+                   "identifier":  "neant-doppelganger"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/defensive/barrier-shield-dome-blue-purple.webp",
+    "folder":  "fldFlNean0000001"
+}

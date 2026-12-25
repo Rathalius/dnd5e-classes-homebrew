@@ -1,0 +1,48 @@
+{
+    "name":  "Devil Trigger (DT)",
+    "effects":  [
+
+                ],
+    "_id":  "flFeat0000000005",
+    "system":  {
+                   "activities":  {
+                                      "actFlDevTrig0001":  {
+                                                               "roll":  {
+                                                                            "formula":  "",
+                                                                            "name":  "",
+                                                                            "prompt":  false,
+                                                                            "visible":  false
+                                                                        },
+                                                               "name":  "Activer / Couper Devil Trigger",
+                                                               "_id":  "actFlDevTrig0001",
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "type":  "utility",
+                                                               "activation":  {
+                                                                                  "condition":  "Min. 3 runes DT",
+                                                                                  "value":  1,
+                                                                                  "type":  "bonus"
+                                                                              }
+                                                           }
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eVous débloquez votre jauge de \u003cstrong\u003eRunes de DT\u003c/strong\u003e (max 4 niv. 2, 6 niv. 5, 8 niv. 11, 10 niv. 17), générée via vos attaques stylées (+1 en D–B, +2 en A–S, +3 en SS–SSS) et +1 en subissant des dégâts. Par une \u003cstrong\u003eAction bonus\u003c/strong\u003e (min. 3 runes), activez le DT (draine 2 runes au début de chaque tour ; désactivation gratuite) : \u003cstrong\u003erégénération de PV\u003c/strong\u003e en début de tour (max Mod. CHA/CON), \u003cstrong\u003e+3 m vitesse\u003c/strong\u003e, \u003cstrong\u003e+1d6 dégâts démoniaques\u003c/strong\u003e par attaque d\u0027arme.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Fiel-Lame 2",
+                   "identifier":  "devil-trigger-fl"
+               },
+    "type":  "feat",
+    "img":  "icons/creatures/magical/spirit-fire-orange.webp",
+    "folder":  "fldFlBase0000001"
+}

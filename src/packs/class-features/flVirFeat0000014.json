@@ -1,0 +1,25 @@
+{
+    "name":  "Maîtrise Quadruple",
+    "effects":  [
+
+                ],
+    "_id":  "flVirFeat0000014",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eSous \u003cstrong\u003eDevil Trigger\u003c/strong\u003e, vous bénéficiez simultanément des bonus passifs de \u003cstrong\u003edeux Stances\u003c/strong\u003e de votre choix, et votre \u003cem\u003eGarde Royale\u003c/em\u003e réduit les dégâts de 2d8 + Mod. CHA.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Virtuose 14",
+                   "identifier":  "virtuose-maitrise"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/defensive/shield-barrier-blades-teal.webp",
+    "folder":  "fldFlVirt0000001"
+}

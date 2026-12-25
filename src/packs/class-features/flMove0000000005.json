@@ -1,0 +1,25 @@
+{
+    "name":  "Pas d\u0027Air (Air Hike)",
+    "effects":  [
+
+                ],
+    "_id":  "flMove0000000005",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 1×/tour (gratuit dès le niv. 7 ou 1 DT avant). Plateforme arcanique sous vos pieds en plein saut : +4,5 m de bond ou changement de direction aérien, ignorant le terrain difficile.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Moveset — Tactique",
+                   "identifier":  "move-air-hike"
+               },
+    "type":  "feat",
+    "img":  "icons/skills/movement/feet-winged-boots-blue.webp",
+    "folder":  "fldFlMove0000001"
+}

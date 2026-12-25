@@ -1,0 +1,25 @@
+{
+    "name":  "Pas du Néant \u0026 Garde Spectrale",
+    "effects":  [
+
+                ],
+    "_id":  "flNeaFeat0000010",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eEn \u003cstrong\u003eRéaction\u003c/strong\u003e (1 DT), téléportez-vous à 1,5 m d\u0027une cible marquée par une Lame Spectrale ou invoquez un anneau de lames (+3 CA jusqu\u0027au début de votre tour, 1d6 Force aux attaquants en mêlée).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Néant 10",
+                   "identifier":  "neant-pas"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/defensive/illusion-evasion-echo-purple.webp",
+    "folder":  "fldFlNean0000001"
+}

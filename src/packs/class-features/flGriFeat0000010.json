@@ -1,0 +1,25 @@
+{
+    "name":  "Promotion Démoniaque",
+    "effects":  [
+
+                ],
+    "_id":  "flGriFeat0000010",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eSous \u003cstrong\u003eDevil Trigger\u003c/strong\u003e, vos deux Familiers gagnent +1d6 dégâts nécrotiques/foudre et attaquent automatiquement de manière autonome (chacun porte 1 attaque sans consommer votre Action bonus).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Grimoire 10",
+                   "identifier":  "grimoire-promotion"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/defensive/barrier-shield-dome-blue-purple.webp",
+    "folder":  "fldFlGrim0000001"
+}

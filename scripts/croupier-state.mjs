@@ -4,10 +4,9 @@
  */
 
 import {
-  createStandardDeck,
-  fisherYatesShuffle,
   evaluatePokerHand,
-  returnShuffleAndRedraw
+  discardAndDrawFromDeck,
+  resetFullDeck
 } from "./poker-engine.mjs";
 import { evaluateJokers } from "./jokers.mjs";
 import { getProgressionForLevel, resolveDeckEffect, DECKS } from "./decks.mjs";
@@ -71,18 +70,18 @@ export function getActorChaMod(actor) {
 }
 
 /**
- * Construit un état Croupier neuf : 52 cartes mélangées, 5 cartes en main, 47 dans le sabot.
+ * Construit un état Croupier neuf : 52 cartes mélangées, 5 cartes en main, 47 dans le sabot, 0 en défausse.
  * @param {number} [level=1]
  * @param {string} [selectedDeck="none"]
  */
 export function buildInitialState(level = 1, selectedDeck = "none") {
   const prog = getProgressionForLevel(level);
-  const shuffled = fisherYatesShuffle(createStandardDeck());
-  const hand = shuffled.splice(0, HAND_SIZE);
+  const { deck, hand, discardPile } = resetFullDeck(HAND_SIZE);
 
   return {
-    deck: shuffled,
+    deck,
     hand,
+    discardPile,
     discardCharges: { value: prog.discardMax, max: prog.discardMax },
     deckCharges: { value: prog.deckChargesMax, max: prog.deckChargesMax },
     jokerSlots: prog.jokerSlots,
@@ -102,15 +101,17 @@ export async function getOrInitState(actor) {
   const prog = getProgressionForLevel(level);
 
   const detectedDeck = detectDeckFromSubclass(actor);
+  const totalKnown = (state?.hand?.length ?? 0) + (state?.deck?.length ?? 0) + (state?.discardPile?.length ?? 0);
 
-  if (!state || !Array.isArray(state.hand) || !Array.isArray(state.deck) || state.hand.length + state.deck.length !== 52) {
+  if (!state || !Array.isArray(state.hand) || !Array.isArray(state.deck) || totalKnown !== 52) {
     state = buildInitialState(level, detectedDeck ?? state?.selectedDeck ?? "none");
     await actor.setFlag(MODULE_ID, FLAG_KEY, state);
     return state;
   }
 
-  // Synchronise les plafonds et la sous-classe (Deck) si le personnage a pris un niveau
+  // Synchronise les plafonds, la pile de défausse et la sous-classe (Deck) si le personnage a pris un niveau
   const needsSync =
+    !Array.isArray(state.discardPile) ||
     state.multCap !== prog.multCap ||
     state.jokerSlots !== prog.jokerSlots ||
     state.discardCharges.max !== prog.discardMax ||
@@ -119,6 +120,7 @@ export async function getOrInitState(actor) {
 
   if (needsSync) {
     state = foundry.utils.deepClone(state);
+    if (!Array.isArray(state.discardPile)) state.discardPile = [];
     state.multCap = prog.multCap;
     state.jokerSlots = prog.jokerSlots;
     state.discardCharges.max = prog.discardMax;
@@ -208,10 +210,11 @@ export async function playHand(actor, selectedCardIds, targetToken = null, optio
     return null;
   }
 
-  // 4 & 5) Retour au sabot + Fisher-Yates shuffle + repioche à 5 cartes
-  const { drawnCards, nextHand, nextDeck } = returnShuffleAndRedraw(
+  // 4 & 5) Retrait des cartes jouées vers la pile de défausse (jusqu'au Repos long) + pioche dans le sabot restant
+  const { drawnCards, nextHand, nextDeck, nextDiscardPile } = discardAndDrawFromDeck(
     state.deck,
     state.hand,
+    state.discardPile ?? [],
     selectedCardIds,
     HAND_SIZE
   );
@@ -219,7 +222,8 @@ export async function playHand(actor, selectedCardIds, targetToken = null, optio
   const updatedState = {
     ...foundry.utils.deepClone(state),
     hand: nextHand,
-    deck: nextDeck
+    deck: nextDeck,
+    discardPile: nextDiscardPile
   };
   await actor.setFlag(MODULE_ID, FLAG_KEY, updatedState);
 
@@ -276,7 +280,7 @@ export async function playHand(actor, selectedCardIds, targetToken = null, optio
       <ul class="croupier-chat-notes">${notesHtml}</ul>
       ${hpAppliedText}
       <footer>
-        <small>♻️ ${preview.playedCards.length} carte(s) renvoyée(s) dans le sabot (52 cartes), remélangé (Fisher-Yates), ${drawnCards.length} repiochée(s).</small>
+        <small>🗑️ ${preview.playedCards.length} carte(s) retirée(s) jusqu'au Repos long • ${drawnCards.length} piochée(s) • Sabot : ${updatedState.deck.length}/52 (Défausse : ${updatedState.discardPile.length}).</small>
       </footer>
     </div>
   `;
@@ -292,8 +296,8 @@ export async function playHand(actor, selectedCardIds, targetToken = null, optio
 }
 
 /**
- * Défausse 1 à 5 cartes : consomme 1 charge de Défausse, renvoie les cartes au sabot,
- * exécute un Fisher-Yates shuffle et repioche pour compléter la main à 5 cartes.
+ * Défausse 1 à 5 cartes : consomme 1 charge de Défausse, place les cartes en pile de défausse
+ * (récupérées au Repos long) et pioche depuis le sabot restant jusqu'à 5 cartes.
  *
  * @param {Actor} actor
  * @param {string[]} selectedCardIds
@@ -308,10 +312,15 @@ export async function discardAndRedraw(actor, selectedCardIds) {
     ui?.notifications?.warn("Aucune charge de Défausse restante (récupération sur Repos court/long).");
     return null;
   }
+  if (state.deck.length === 0) {
+    ui?.notifications?.warn("Le sabot est vide : prenez un Repos long pour récupérer vos 52 cartes.");
+    return null;
+  }
 
-  const { removedCards, drawnCards, nextHand, nextDeck } = returnShuffleAndRedraw(
+  const { removedCards, drawnCards, nextHand, nextDeck, nextDiscardPile } = discardAndDrawFromDeck(
     state.deck,
     state.hand,
+    state.discardPile ?? [],
     selectedCardIds,
     HAND_SIZE
   );
@@ -320,6 +329,7 @@ export async function discardAndRedraw(actor, selectedCardIds) {
     ...foundry.utils.deepClone(state),
     hand: nextHand,
     deck: nextDeck,
+    discardPile: nextDiscardPile,
     discardCharges: {
       ...state.discardCharges,
       value: Math.max(0, state.discardCharges.value - 1)
@@ -337,7 +347,7 @@ export async function discardAndRedraw(actor, selectedCardIds) {
         <div class="croupier-chat-card croupier-chat-discard">
           <h3>♻️ Défausse tactique (${updatedState.discardCharges.value}/${updatedState.discardCharges.max} restantes)</h3>
           <div class="croupier-chat-cards">${discardedHtml}</div>
-          <p><small>Cartes remises dans le sabot de 52 cartes, remélangé (Fisher-Yates), ${drawnCards.length} nouvelle(s) carte(s) piochée(s).</small></p>
+          <p><small>🗑️ Cartes retirées jusqu'au Repos long • ${drawnCards.length} piochée(s) • Sabot : ${updatedState.deck.length}/52.</small></p>
         </div>
       `
     });
@@ -347,8 +357,9 @@ export async function discardAndRedraw(actor, selectedCardIds) {
 }
 
 /**
- * Restaure les charges tactiques sur Repos court ou Repos long.
- * Ne modifie PAS la règle anti-triche du sabot de 52 cartes (le sabot reste à 52 cartes).
+ * Gère les Repos courts et longs :
+ * - Repos court : restaure les charges tactiques (Défausses + 1 Charge de Deck) sans réinitialiser le sabot.
+ * - Repos long : restaure toutes les charges tactiques ET récupère/remélange les 52 cartes (5 en main, 47 en sabot).
  *
  * @param {Actor} actor
  * @param {boolean} isLongRest
@@ -368,6 +379,10 @@ export async function handleCroupierRest(actor, isLongRest) {
   if (isLongRest) {
     state.discardCharges.value = prog.discardMax;
     state.deckCharges.value = prog.deckChargesMax;
+    const fresh = resetFullDeck(HAND_SIZE);
+    state.deck = fresh.deck;
+    state.hand = fresh.hand;
+    state.discardPile = fresh.discardPile;
   } else {
     // Repos court : récupère la moitié (arrondi sup., min 2) des Défausses et +1 Charge de Deck
     const discardGain = Math.max(2, Math.ceil(prog.discardMax / 2));

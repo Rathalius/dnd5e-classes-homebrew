@@ -1,0 +1,25 @@
+{
+    "name":  "MAX-Act (Rythme Parfait)",
+    "effects":  [
+
+                ],
+    "_id":  "flCatFeat0000006",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eLorsque vous réussissez un coup critique ou battez la CA d\u0027une cible de 5+, vous gagnez gratuitement \u003cstrong\u003e+1 niveau d\u0027Exceed\u003c/strong\u003e (ou +2 sous DT) sans utiliser votre Action bonus.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Catalyseur 6",
+                   "identifier":  "catalyseur-max-act"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/fire/barrier-wall-flame-ring-yellow.webp",
+    "folder":  "fldFlCata0000001"
+}

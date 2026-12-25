@@ -1,0 +1,25 @@
+{
+    "name":  "Danse Macabre (Barrage)",
+    "effects":  [
+
+                ],
+    "_id":  "flMove0000000004",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 2 runes DT (Action Bonus, rang B+). Déchaînez 2 frappes rapides avec une arme légère/différente (dégâts de l\u0027arme sans modificateur, mais compte comme technique distincte pour le Style).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Moveset — 2 DT",
+                   "identifier":  "move-danse-macabre"
+               },
+    "type":  "feat",
+    "img":  "icons/skills/melee/blade-tips-triple-steel.webp",
+    "folder":  "fldFlMove0000001"
+}

@@ -1,0 +1,25 @@
+{
+    "name":  "Attaque supplémentaire",
+    "effects":  [
+
+                ],
+    "_id":  "flFeat0000000007",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eVous pouvez attaquer \u003cstrong\u003edeux fois\u003c/strong\u003e au lieu d\u0027une lorsque vous effectuez l\u0027action Attaquer durant votre tour. Combiné à \u003cem\u003eArsenal Fluide\u003c/em\u003e, vous pouvez changer d\u0027arme entre chaque attaque pour grimper en Style.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Fiel-Lame 5",
+                   "identifier":  "attaque-supp-fl"
+               },
+    "type":  "feat",
+    "img":  "icons/skills/melee/blade-tips-triple-steel.webp",
+    "folder":  "fldFlBase0000001"
+}

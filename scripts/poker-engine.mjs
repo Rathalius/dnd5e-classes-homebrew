@@ -169,15 +169,64 @@ export function evaluatePokerHand(cards) {
 }
 
 /**
- * Remet les cartes utilisées dans le sabot, exécute un Fisher-Yates shuffle,
- * puis repioche pour compléter la main jusqu'à `handSize` (5 par défaut).
- * Garantit l'invariant anti-triche : hand.length + deck.length === 52.
+ * Retire les cartes jouées/défaussées de la main vers `discardPile` (hors sabot jusqu'au Repos long)
+ * et pioche depuis le sabot restant pour compléter la main jusqu'à `handSize` (5 max).
+ * Garantit l'invariant : nextDeck.length + nextHand.length + nextDiscardPile.length === 52.
  *
  * @param {Array} deck
  * @param {Array} hand
+ * @param {Array} discardPile
  * @param {string[]} selectedCardIds
  * @param {number} [handSize=5]
+ */
+export function discardAndDrawFromDeck(deck, hand, discardPile, selectedCardIds, handSize = 5) {
+  const idSet = new Set(selectedCardIds);
+  const removedCards = [];
+  const remainingHand = [];
+
+  for (const card of hand) {
+    if (idSet.has(card.id)) {
+      removedCards.push(card);
+    } else {
+      remainingHand.push(card);
+    }
+  }
+
+  const nextDeck = deck.map(c => ({ ...c }));
+  const nextDiscardPile = [...(discardPile ?? []), ...removedCards];
+
+  const needed = Math.max(0, handSize - remainingHand.length);
+  const drawnCards = nextDeck.splice(0, Math.min(needed, nextDeck.length));
+  const nextHand = [...remainingHand, ...drawnCards];
+
+  return {
+    removedCards,
+    drawnCards,
+    nextHand,
+    nextDeck,
+    nextDiscardPile
+  };
+}
+
+/**
+ * Réinitialise et remélange l'intégralité du sabot de 52 cartes (utilisé au Repos long).
+ * @param {number} [handSize=5]
  * @param {() => number} [rng=Math.random]
+ */
+export function resetFullDeck(handSize = 5, rng = Math.random) {
+  const shuffled = fisherYatesShuffle(createStandardDeck(), rng);
+  const hand = shuffled.splice(0, handSize);
+  return {
+    deck: shuffled,
+    hand,
+    discardPile: []
+  };
+}
+
+/**
+ * Remet les cartes utilisées dans le sabot, exécute un Fisher-Yates shuffle,
+ * puis repioche pour compléter la main jusqu'à `handSize` (5 par défaut).
+ * (Conservé pour compatibilité API.)
  */
 export function returnShuffleAndRedraw(deck, hand, selectedCardIds, handSize = 5, rng = Math.random) {
   const idSet = new Set(selectedCardIds);

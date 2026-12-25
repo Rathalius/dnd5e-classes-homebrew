@@ -5,8 +5,11 @@
       <span class="croupier-stat">Niv. <strong>{{level}}</strong></span>
       <span class="croupier-stat">CHA <strong>+{{chaMod}}</strong></span>
       <span class="croupier-stat">Plafond <strong>×{{state.multCap}}</strong></span>
-      <span class="croupier-stat" title="Cartes dans le sabot + main = 52 (reshuffle automatique)">
-        Sabot <strong>{{deckCount}}/{{totalCards}}</strong>
+      <span class="croupier-stat" title="Cartes restantes dans le sabot (récupération complète au Repos long)">
+        Sabot <strong>{{deckCount}}</strong>
+      </span>
+      <span class="croupier-stat" title="Cartes déjà jouées/défaussées (récupérées au Repos long)">
+        Défausse <strong>{{discardPileCount}}/{{totalCards}}</strong>
       </span>
     </div>
     <button type="button" class="croupier-icon-btn" data-action="configureSetup" title="Configurer Deck & Jokers">
@@ -44,19 +47,25 @@
   </div>
 
   <div class="croupier-hand" role="group" aria-label="Main de 5 cartes">
-    {{#each hand}}
-      <button
-        type="button"
-        class="playing-card {{this.color}} {{#if this.selected}}is-selected{{/if}}"
-        data-action="toggleCard"
-        data-card-id="{{this.id}}"
-        aria-pressed="{{this.selected}}"
-      >
-        <span class="card-corner top">{{this.label}}{{this.symbol}}</span>
-        <span class="card-suit">{{this.symbol}}</span>
-        <span class="card-corner bottom">{{this.label}}{{this.symbol}}</span>
-      </button>
-    {{/each}}
+    {{#if hand.length}}
+      {{#each hand}}
+        <button
+          type="button"
+          class="playing-card {{this.color}} {{#if this.selected}}is-selected{{/if}}"
+          data-action="toggleCard"
+          data-card-id="{{this.id}}"
+          aria-pressed="{{this.selected}}"
+        >
+          <span class="card-corner top">{{this.label}}{{this.symbol}}</span>
+          <span class="card-suit">{{this.symbol}}</span>
+          <span class="card-corner bottom">{{this.label}}{{this.symbol}}</span>
+        </button>
+      {{/each}}
+    {{else}}
+      <div class="preview-hint" style="grid-column: 1 / -1; text-align: center; padding: 1rem;">
+        Toutes les cartes du sabot ont été jouées. Prenez un <strong>Repos long</strong> pour récupérer vos 52 cartes.
+      </div>
+    {{/if}}
   </div>
 
   <div class="croupier-preview">

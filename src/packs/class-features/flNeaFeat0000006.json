@@ -1,0 +1,25 @@
+{
+    "name":  "Entaille Dimensionnelle (Judgement Cut)",
+    "effects":  [
+
+                ],
+    "_id":  "flNeaFeat0000006",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eDépensez \u003cstrong\u003e2 runes DT\u003c/strong\u003e (Action ou remplace 1 attaque) : ouvrez une sphère tranchante de 3 m à 18 m (3d8 + Mod. CHA dégâts de Force, JS DEX pour moitié). Sous \u003cstrong\u003eDT\u003c/strong\u003e ou à Concentration 3, la zone passe à 4,5 m et inflige +1d8.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Néant 6",
+                   "identifier":  "neant-entaille"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/lightning/bolt-beam-strike-blue.webp",
+    "folder":  "fldFlNean0000001"
+}

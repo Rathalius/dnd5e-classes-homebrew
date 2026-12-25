@@ -1,0 +1,25 @@
+{
+    "name":  "Jauge de Concentration \u0026 Lames Spectrales",
+    "effects":  [
+
+                ],
+    "_id":  "flNeaFeat0000003",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eVotre \u003cstrong\u003eConcentration (0–3)\u003c/strong\u003e monte de +1 à chaque tour où vous touchez sans rater ni subir de dégâts (et baisse de -1 si vous ratez ou subissez des dégâts). À Concentration 2+, votre portée de mêlée augmente de +1,5 m. \u003cstrong\u003eLames Spectrales (Action Bonus, 1 DT) :\u003c/strong\u003e lancez 2 lames d\u0027énergie à 18 m (1d6 Force chacune, marque la cible pour téléportation).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Néant 3",
+                   "identifier":  "neant-concentration"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/fire/dagger-rune-enchant-blue-gray.webp",
+    "folder":  "fldFlNean0000001"
+}

@@ -1,0 +1,25 @@
+{
+    "name":  "Finisher SSS : Jugement du Virtuose",
+    "effects":  [
+
+                ],
+    "_id":  "flVirFeat0000017",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003ePrérequis :\u003c/strong\u003e Rang \u003cstrong\u003eSSS\u003c/strong\u003e (Action, 4 DT). Vous traversez le champ de bataille (12 m) en activant vos 4 Stances : toutes les créatures hostiles dans un rayon de 4,5 m subissent \u003cstrong\u003e10d10 dégâts de Force/Feu\u003c/strong\u003e (JS DEX pour moitié) et vous regagnez 2 charges de Garde Royale.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Virtuose 17",
+                   "identifier":  "virtuose-finisher"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/fire/beam-jet-stream-yellow.webp",
+    "folder":  "fldFlVirt0000001"
+}

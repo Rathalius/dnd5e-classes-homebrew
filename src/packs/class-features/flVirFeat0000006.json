@@ -1,0 +1,25 @@
+{
+    "name":  "Libération Royale",
+    "effects":  [
+
+                ],
+    "_id":  "flVirFeat0000006",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eEn \u003cstrong\u003eGarde Royale\u003c/strong\u003e, dépensez vos charges stockées sur une frappe de mêlée pour infliger \u003cstrong\u003e+2d8 dégâts de Force par charge\u003c/strong\u003e (jusqu\u0027à 6d8) et gagner +1 rang de Style. Sous \u003cstrong\u003eDT\u003c/strong\u003e, vous pouvez changer de Stance 2×/tour.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Virtuose 6",
+                   "identifier":  "virtuose-liberation"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/defensive/shield-barrier-deflect-gold.webp",
+    "folder":  "fldFlVirt0000001"
+}

@@ -1,0 +1,25 @@
+{
+    "name":  "Roulade Fantôme (Table Hopper)",
+    "effects":  [
+
+                ],
+    "_id":  "flMove0000000007",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 1 rune DT (Réaction sur attaque ratée ou JS DEX). Glissez immédiatement de 3 m sans attaque d\u0027opportunité et gagnez +1 rang de Style (1×/round).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Moveset — 1 DT",
+                   "identifier":  "move-table-hopper"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/defensive/illusion-evasion-echo-purple.webp",
+    "folder":  "fldFlMove0000001"
+}

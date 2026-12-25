@@ -1,0 +1,25 @@
+{
+    "name":  "Étincelle Démoniaque",
+    "effects":  [
+
+                ],
+    "_id":  "flFeat0000000006",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003eChaque \u003cstrong\u003eRepos court ou long\u003c/strong\u003e charge une réserve latente : vous commencez automatiquement votre prochain combat avec \u003cstrong\u003e2 runes de DT\u003c/strong\u003e (non cumulable au-delà de 2 au démarrage).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Fiel-Lame 2",
+                   "identifier":  "etincelle-demoniaque"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/lightning/bolt-blue.webp",
+    "folder":  "fldFlBase0000001"
+}

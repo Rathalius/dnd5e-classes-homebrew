@@ -1,0 +1,25 @@
+{
+    "name":  "Pluie de Balles (Rainstorm)",
+    "effects":  [
+
+                ],
+    "_id":  "flMove0000000008",
+    "system":  {
+                   "activities":  {
+
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût :\u003c/strong\u003e 2 runes DT (Action, en l\u0027air, niv. 5+). Enchaînez des tirs en spirale dans un cylindre de 3 m sous vous : 3d6 + Mod. DEX dégâts perforants/force (JS DEX pour moitié).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Moveset — 2 DT",
+                   "identifier":  "move-rainstorm"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/lightning/bolt-forked-blue-yellow.webp",
+    "folder":  "fldFlMove0000001"
+}

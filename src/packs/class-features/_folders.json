@@ -38,5 +38,53 @@
         "type":  "Item",
         "sorting":  "m",
         "folder":  null
+    },
+    {
+        "name":  "Fiel-Lame (Classe de base)",
+        "color":  "#991b1b",
+        "_id":  "fldFlBase0000001",
+        "type":  "Item",
+        "sorting":  "m",
+        "folder":  null
+    },
+    {
+        "name":  "Fiel-Lame — Techniques Démoniaques",
+        "color":  "#c2410c",
+        "_id":  "fldFlMove0000001",
+        "type":  "Item",
+        "sorting":  "m",
+        "folder":  null
+    },
+    {
+        "name":  "Voie du Virtuose (Dante)",
+        "color":  "#b91c1c",
+        "_id":  "fldFlVirt0000001",
+        "type":  "Item",
+        "sorting":  "m",
+        "folder":  null
+    },
+    {
+        "name":  "Voie du Néant (Vergil)",
+        "color":  "#1d4ed8",
+        "_id":  "fldFlNean0000001",
+        "type":  "Item",
+        "sorting":  "m",
+        "folder":  null
+    },
+    {
+        "name":  "Voie du Catalyseur (Nero)",
+        "color":  "#0f766e",
+        "_id":  "fldFlCata0000001",
+        "type":  "Item",
+        "sorting":  "m",
+        "folder":  null
+    },
+    {
+        "name":  "Voie du Grimoire (V)",
+        "color":  "#6b21a8",
+        "_id":  "fldFlGrim0000001",
+        "type":  "Item",
+        "sorting":  "m",
+        "folder":  null
     }
 ]
