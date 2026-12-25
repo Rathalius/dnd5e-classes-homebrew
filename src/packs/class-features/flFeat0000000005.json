@@ -44,11 +44,7 @@
                    "uses":  {
                                 "spent":  0,
                                 "recovery":  [
-                                                 {
-                                                     "formula":  "2",
-                                                     "period":  "lr",
-                                                     "type":  "formula"
-                                                 }
+
                                              ],
                                 "max":  "@scale.fiel-lame.dt-max"
                             }

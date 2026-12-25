@@ -28,12 +28,16 @@
                                                                                {
                                                                                    "optional":  false,
                                                                                    "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flNeaFeat0000003"
+                                                                               },
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flNeaFeat000003b"
                                                                                }
                                                                            ]
                                                              },
                                            "level":  3,
                                            "type":  "ItemGrant",
-                                           "title":  "Concentration \u0026 Lames Spectrales"
+                                           "title":  "Jauge de Concentration \u0026 Lames Spectrales"
                                        },
                                        {
                                            "value":  {

@@ -5,37 +5,67 @@
                 ],
     "_id":  "flVirFeat0000006",
     "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eDépensez \u003cstrong\u003e1 à 3 charges de Garde Royale\u003c/strong\u003e (accumulées automatiquement via \u003cem\u003eParade Royale\u003c/em\u003e) pour infliger \u003cstrong\u003e2d8 dégâts de Force par charge\u003c/strong\u003e (2d8 / 4d8 / 6d8) et gagner +1 rang de Style.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "uses":  {
+                                "spent":  3,
+                                "recovery":  [
+
+                                             ],
+                                "max":  "3"
+                            },
+                   "requirements":  "Voie du Virtuose 6",
                    "activities":  {
                                       "actFlVirLib00001":  {
                                                                "damage":  {
                                                                               "parts":  [
                                                                                             {
+                                                                                                "bonus":  "",
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "number":  2,
                                                                                                 "custom":  {
                                                                                                                "formula":  "",
                                                                                                                "enabled":  false
                                                                                                            },
-                                                                                                "number":  2,
-                                                                                                "types":  [
-                                                                                                              "force"
-                                                                                                          ],
-                                                                                                "bonus":  "",
+                                                                                                "scaling":  {
+                                                                                                                "number":  2,
+                                                                                                                "mode":  "whole",
+                                                                                                                "formula":  ""
+                                                                                                            },
                                                                                                 "denomination":  8
                                                                                             }
                                                                                         ]
                                                                           },
-                                                               "name":  "Libération Royale (par charge)",
+                                                               "name":  "Libération Royale (2d8 Force / charge)",
                                                                "activation":  {
-                                                                                  "condition":  "",
+                                                                                  "condition":  "1 à 3 charges Garde Royale",
                                                                                   "value":  1,
                                                                                   "type":  "action"
                                                                               },
                                                                "type":  "damage",
                                                                "consumption":  {
                                                                                    "targets":  [
-
+                                                                                                   {
+                                                                                                       "scaling":  {
+                                                                                                                       "formula":  "",
+                                                                                                                       "mode":  "amount"
+                                                                                                                   },
+                                                                                                       "value":  "1",
+                                                                                                       "target":  "",
+                                                                                                       "type":  "itemUses"
+                                                                                                   }
                                                                                                ],
                                                                                    "scaling":  {
-                                                                                                   "allowed":  false
+                                                                                                   "allowed":  true,
+                                                                                                   "max":  "3"
                                                                                                }
                                                                                },
                                                                "target":  {
@@ -51,15 +81,6 @@
                                                                "_id":  "actFlVirLib00001"
                                                            }
                                   },
-                   "description":  {
-                                       "value":  "\u003cp\u003eEn \u003cstrong\u003eGarde Royale\u003c/strong\u003e, dépensez vos charges stockées sur une frappe de mêlée pour infliger \u003cstrong\u003e+2d8 dégâts de Force par charge\u003c/strong\u003e (jusqu\u0027à 6d8) et gagner +1 rang de Style. Sous \u003cstrong\u003eDT\u003c/strong\u003e, vous pouvez changer de Stance 2×/tour.\u003c/p\u003e",
-                                       "chat":  ""
-                                   },
-                   "type":  {
-                                "value":  "class",
-                                "subtype":  ""
-                            },
-                   "requirements":  "Voie du Virtuose 6",
                    "identifier":  "virtuose-liberation"
                },
     "type":  "feat",

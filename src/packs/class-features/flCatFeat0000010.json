@@ -6,68 +6,10 @@
     "_id":  "flCatFeat0000010",
     "system":  {
                    "activities":  {
-                                      "actFlCatCol00001":  {
-                                                               "target":  {
-                                                                              "template":  {
-                                                                                               "units":  "ft",
-                                                                                               "size":  "",
-                                                                                               "width":  "",
-                                                                                               "type":  ""
-                                                                                           },
-                                                                              "affects":  {
-                                                                                              "type":  "creatures"
-                                                                                          }
-                                                                          },
-                                                               "range":  {
-                                                                             "units":  "ft",
-                                                                             "value":  "20"
-                                                                         },
-                                                               "type":  "save",
-                                                               "save":  {
-                                                                            "dc":  {
-                                                                                       "formula":  "",
-                                                                                       "calculation":  "cha"
-                                                                                   },
-                                                                            "ability":  [
-                                                                                            "str"
-                                                                                        ]
-                                                                        },
-                                                               "activation":  {
-                                                                                  "condition":  "",
-                                                                                  "value":  1,
-                                                                                  "type":  "action"
-                                                                              },
-                                                               "name":  "Briseur de Colosse — Buster",
-                                                               "damage":  {
-                                                                              "onSave":  "none",
-                                                                              "parts":  [
-                                                                                            {
-                                                                                                "custom":  {
-                                                                                                               "formula":  "",
-                                                                                                               "enabled":  false
-                                                                                                           },
-                                                                                                "number":  4,
-                                                                                                "types":  [
-                                                                                                              "bludgeoning"
-                                                                                                          ],
-                                                                                                "bonus":  "@abilities.cha.mod",
-                                                                                                "denomination":  8
-                                                                                            }
-                                                                                        ]
-                                                                          },
-                                                               "_id":  "actFlCatCol00001",
-                                                               "consumption":  {
-                                                                                   "targets":  [
 
-                                                                                               ],
-                                                                                   "scaling":  {
-                                                                                                   "allowed":  false
-                                                                                               }
-                                                                               }
-                                                           }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eVotre \u003cem\u003eBuster\u003c/em\u003e fonctionne désormais jusqu\u0027aux créatures de taille \u003cstrong\u003eTrès Grande (TG)\u003c/strong\u003e, inflige \u003cstrong\u003e4d8\u003c/strong\u003e dégâts contondants et ignore les résistances aux dégâts physiques. Sous \u003cstrong\u003eDT\u003c/strong\u003e, le Buster ne coûte plus que 0 DT (1×/tour).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eVotre \u003cem\u003eBras Démoniaque (Buster)\u003c/em\u003e passe automatiquement à \u003cstrong\u003e4d8\u003c/strong\u003e (via \u003ccode\u003e@scale.voie-du-catalyseur.buster\u003c/code\u003e, puis 5d8 au niv. 14), fonctionne jusqu\u0027aux créatures de taille \u003cstrong\u003eTrès Grande (TG)\u003c/strong\u003e et ignore les résistances aux dégâts physiques. Sous \u003cstrong\u003eDT\u003c/strong\u003e, le Buster ne coûte 0 DT (1×/tour).\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

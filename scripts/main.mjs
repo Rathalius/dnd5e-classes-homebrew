@@ -40,6 +40,19 @@ import {
 } from "./fiel-lame/fl-state.mjs";
 import { STYLE_RANKS, FIEL_LAME_PATHS, getFielLameProgression } from "./fiel-lame/fl-engine.mjs";
 import { FielLameHUD, FielLameDTHUD } from "./fiel-lame/fl-hud.mjs";
+import { renderStyleOverlay, hideStyleOverlay, getOverlayActorId } from "./fiel-lame/fl-overlay.mjs";
+import {
+  summonFielLameCreature,
+  teleportAdjacentToTarget,
+  addExceedCharges,
+  checkCatalyseurMaxAct,
+  markTargetSpectralBlade,
+  activateSpectralBladeRing,
+  activateVirtuoseStance,
+  addRoyalGuardCharge,
+  triggerReadGrimoire,
+  consumeSssFinisher
+} from "./fiel-lame/fl-subclasses.mjs";
 import {
   registerFielLameAudioSettings,
   registerFielLameAudioSocket,
@@ -123,6 +136,8 @@ Hooks.once("ready", () => {
       fielLame: {
         openHUD: openFielLameHUD,
         openDTHUD: openFielLameDTHUD,
+        showOverlay: renderStyleOverlay,
+        hideOverlay: hideStyleOverlay,
         getOrInitState: getOrInitFielLameState,
         syncDevilTriggerItemUses,
         registerStyledAttack,
@@ -142,6 +157,22 @@ Hooks.once("ready", () => {
     };
   }
   console.log(`${MODULE_ID} | API prête (game.modules.get("${MODULE_ID}").api)`);
+
+  // Affiche automatiquement l'overlay flottant DMC si le personnage assigné est un Fiel-Lame
+  if (game.user?.character && hasFielLameClass(game.user.character)) {
+    renderStyleOverlay(game.user.character);
+  }
+});
+
+/**
+ * Met à jour l'overlay flottant DMC lorsqu'on sélectionne un token Fiel-Lame sur le canvas.
+ */
+Hooks.on("controlToken", (token, controlled) => {
+  if (!controlled) return;
+  const actor = token?.actor;
+  if (actor && hasFielLameClass(actor)) {
+    renderStyleOverlay(actor);
+  }
 });
 
 /**
@@ -229,35 +260,106 @@ Hooks.on("dnd5e.rollAttack", async (arg1, arg2) => {
   }
 
   const actor = item?.actor;
-  if (!actor || !actor.isOwner || !hasFielLameClass(actor)) return;
+  if (!actor || !actor.isOwner) return;
 
   const isCrit = Boolean(roll?.isCritical);
+  const targetToken = game.user.targets.first() ?? null;
+
+  // Si l'attaquant est une invocation (Familier Ombre/Foudre ou Doppelgänger), fait monter le Style du maître !
+  const summonOwnerId = actor.getFlag(MODULE_ID, "summonOwnerId");
+  if (summonOwnerId) {
+    const owner = game.actors?.get(summonOwnerId);
+    if (owner && owner.isOwner && hasFielLameClass(owner)) {
+      const summonKind = actor.getFlag(MODULE_ID, "summonKind") || actor.id;
+      await registerStyledAttack(owner, summonKind, "summon", isCrit, actor.name);
+    }
+    return;
+  }
+
+  if (!hasFielLameClass(actor)) return;
+
   await registerStyledAttack(actor, item.id, item.type ?? "weapon", isCrit, item.name ?? "Attaque");
+  await checkCatalyseurMaxAct(actor, roll, targetToken);
 });
 
 /**
- * Ouverture automatique des HUD lorsqu'on utilise les capacités signatures sur la fiche.
+ * Ouverture automatique des HUD & automatisations des 4 Voies lorsqu'on utilise une Activity.
  */
-Hooks.on("dnd5e.postUseActivity", (activity) => {
+Hooks.on("dnd5e.postUseActivity", async (activity) => {
   const item = activity?.item;
   const actor = item?.actor;
   if (!item || !actor) return;
 
   const id = item.system?.identifier ?? "";
   const name = item.name ?? "";
+  const actId = activity._id;
+  const targetToken = game.user.targets.first() ?? null;
 
+  // Croupier
   if (id === "sabot-du-croupier" || /sabot du croupier/i.test(name)) {
     openCroupierHUD(actor);
-  } else if (activity._id === "actCrpEsqv000001") {
+    return;
+  }
+  if (actId === "actCrpEsqv000001") {
     burnOneCardForEvasion(actor);
-  } else if (activity._id === "actFlStyleHud001") {
-    openFielLameHUD(actor);
-  } else if (id === "provocation-fl" || activity._id === "actFlTaunt000001") {
-    if (hasFielLameClass(actor)) triggerTaunt(actor, 1);
-  } else if (id === "devil-trigger-fl" || activity._id === "actFlDevTrig0001") {
-    if (hasFielLameClass(actor)) openFielLameDTHUD(actor);
-  } else if (activity._id === "actFlSinDevT0001") {
-    if (hasFielLameClass(actor)) activateSinDevilTrigger(actor);
+    return;
+  }
+
+  // Fiel-Lame Base
+  if (actId === "actFlStyleHud001") return openFielLameHUD(actor);
+  if (id === "provocation-fl" || actId === "actFlTaunt000001") return hasFielLameClass(actor) && triggerTaunt(actor, 1);
+  if (id === "devil-trigger-fl" || actId === "actFlDevTrig0001") return hasFielLameClass(actor) && openFielLameDTHUD(actor);
+  if (actId === "actFlSinDevT0001") return hasFielLameClass(actor) && activateSinDevilTrigger(actor);
+
+  if (!actor.isOwner || !hasFielLameClass(actor)) return;
+
+  // Voie du Catalyseur
+  if (actId === "actFlCatExcChg01") return addExceedCharges(actor, 1);
+  if (actId === "actFlCatFin00001") return consumeSssFinisher(actor, "Buster Apocalyptique");
+
+  // Voie du Grimoire
+  if (actId === "actFlGriSumOmb01") return summonFielLameCreature(actor, "npcFlOmbre000001");
+  if (actId === "actFlGriSumFou01") return summonFielLameCreature(actor, "npcFlFoudre00001");
+  if (actId === "actFlGriSumCau01") return summonFielLameCreature(actor, "npcFlCauchm00001");
+  if (actId === "actFlGriChkAtk01") return teleportAdjacentToTarget(actor, targetToken, 20);
+  if (actId === "actFlGriLect0001") return triggerReadGrimoire(actor);
+  if (actId === "actFlGriFin00001") return consumeSssFinisher(actor, "Échec et Mat Royal");
+
+  // Voie du Néant
+  if (actId === "actFlNeaLam00001") return markTargetSpectralBlade(actor, targetToken);
+  if (actId === "actFlNeaEnt00001") {
+    const fl = await getOrInitFielLameState(actor);
+    if (fl.dtActive || (fl.concentration ?? 0) >= 3) {
+      const bonusRoll = await new Roll("1d8").evaluate();
+      await bonusRoll.toMessage({
+        speaker: ChatMessage.getSpeaker({ actor }),
+        flavor: "⚡ Entaille Dimensionnelle amplifiée (DT / Concentration 3) : +1d8 Force & sphère étendue à 15 ft !"
+      });
+    }
+    return;
+  }
+  if (actId === "actFlNeaTp000001") return teleportAdjacentToTarget(actor, targetToken, 60, { requireSpectralMark: true });
+  if (actId === "actFlNeaGrd00001") return activateSpectralBladeRing(actor);
+  if (actId === "actFlNeaSumDop01") return summonFielLameCreature(actor, "npcFlDoppel00001");
+  if (actId === "actFlNeaFin00001") return consumeSssFinisher(actor, "Jugement Final (JCE)");
+
+  // Voie du Virtuose
+  if (actId === "actFlVirStTrk001") return activateVirtuoseStance(actor, "trickster");
+  if (actId === "actFlVirStRyg001") return activateVirtuoseStance(actor, "royalguard");
+  if (actId === "actFlVirStSwd001") return activateVirtuoseStance(actor, "swordmaster");
+  if (actId === "actFlVirStGun001") return activateVirtuoseStance(actor, "gunslinger");
+  if (actId === "actFlStcRygPr001") return addRoyalGuardCharge(actor, 1);
+  if (actId === "actFlVirArsFir01" || actId === "actFlVirArsLgt01" || actId === "actFlVirArsFrc01") {
+    const fl = foundry.utils.deepClone(await getOrInitFielLameState(actor));
+    if (fl.dtMax > 0) {
+      fl.dtCurrent = Math.min(fl.dtMax, (fl.dtCurrent ?? 0) + 1);
+      await actor.setFlag(MODULE_ID, FL_FLAG_KEY, fl);
+      await syncDevilTriggerItemUses(actor, fl);
+    }
+    return;
+  }
+  if (actId === "actFlVirFin00001") {
+    return consumeSssFinisher(actor, "Jugement du Virtuose", () => addRoyalGuardCharge(actor, 2));
   }
 });
 
@@ -353,7 +455,7 @@ Hooks.on("dnd5e.restCompleted", async (actor, result) => {
     if (fl) {
       const flMsg = isLongRest
         ? `🔥 ${actor.name} (Repos long) : ${fl.dtCurrent}/${fl.dtMax} runes DT récupérées (2 charges sur ${fl.dtMax}).`
-        : `⚔️ ${actor.name} (Repos court) : Étincelle Démoniaque prête (prochain combat à 2 runes DT).`;
+        : `🔥 ${actor.name} (Repos court) : +2 runes DT récupérées (${fl.dtCurrent}/${fl.dtMax}).`;
       ui.notifications.info(flMsg);
     }
   }
@@ -374,6 +476,9 @@ Hooks.on("updateActor", async (actor, changes, options, userId) => {
     if (sHud?.rendered) sHud.render({ force: false });
     const dHud = activeFielLameDtHuds.get(actor.id);
     if (dHud?.rendered) dHud.render({ force: false });
+    if (getOverlayActorId() === actor.id || game.user?.character?.id === actor.id || actor.isOwner) {
+      renderStyleOverlay(actor);
+    }
   }
 
   if (options?._fielLameDamageTaken > 0 && game.user.id === userId) {

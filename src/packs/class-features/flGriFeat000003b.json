@@ -1,0 +1,78 @@
+{
+    "name":  "Échec et Mat (Checkmate)",
+    "effects":  [
+
+                ],
+    "_id":  "flGriFeat000003b",
+    "system":  {
+                   "activities":  {
+                                      "actFlGriChkAtk01":  {
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "ft",
+                                                                             "value":  "20"
+                                                                         },
+                                                               "type":  "attack",
+                                                               "activation":  {
+                                                                                  "condition":  "Cible à 20 ft",
+                                                                                  "value":  1,
+                                                                                  "type":  "action"
+                                                                              },
+                                                               "attack":  {
+                                                                              "type":  {
+                                                                                           "classification":  "spell",
+                                                                                           "value":  "melee"
+                                                                                       },
+                                                                              "ability":  "cha",
+                                                                              "bonus":  "",
+                                                                              "flat":  false
+                                                                          },
+                                                               "name":  "Échec et Mat (Téléportation + Coup de grâce)",
+                                                               "damage":  {
+                                                                              "includeBase":  false,
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "number":  1,
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "bonus":  "@abilities.cha.mod",
+                                                                                                "denomination":  8
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "_id":  "actFlGriChkAtk01",
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               }
+                                                           }
+                                  },
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAutomatisé :\u003c/strong\u003e ciblez un ennemi affaibli (≤ \u003ccode\u003eMod. CHA × 2\u003c/code\u003e PV) à 20 ft et utilisez \u003cem\u003eÉchec et Mat\u003c/em\u003e : votre token se \u003cstrong\u003etéléporte automatiquement au corps-à-corps (5 ft)\u003c/strong\u003e de la cible pour porter le coup de grâce (\u003ccode\u003e1d8 + Mod. CHA\u003c/code\u003e Force) et gagner \u003cstrong\u003e+2 runes DT\u003c/strong\u003e si la cible tombe à 0 PV.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Grimoire 3",
+                   "identifier":  "grimoire-checkmate"
+               },
+    "type":  "feat",
+    "img":  "icons/sundries/gaming/chess-king-gray.webp",
+    "folder":  "fldFlGrim0000001"
+}

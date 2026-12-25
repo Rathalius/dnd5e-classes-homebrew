@@ -196,4 +196,109 @@
     color: #fff;
     font-weight: 700;
   }
+
+  /* Overlay flottant hors-menu (style DMC) */
+  .fl-style-overlay {
+    position: fixed;
+    top: 88px;
+    right: 330px;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 112px;
+    padding: 0.45rem 0.75rem 0.4rem;
+    border-radius: 12px;
+    border: 2px solid var(--fl-rank-color, #64748b);
+    background: radial-gradient(circle at top, rgba(15, 23, 42, 0.88), rgba(2, 6, 23, 0.78));
+    box-shadow: 0 0 18px color-mix(in srgb, var(--fl-rank-color, #64748b) 55%, transparent), 0 6px 16px rgba(0, 0, 0, 0.6);
+    color: #f8fafc;
+    cursor: grab;
+    user-select: none;
+    pointer-events: auto;
+    transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .fl-style-overlay:active {
+    cursor: grabbing;
+  }
+
+  .fl-style-overlay .fl-ov-close {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 0.9rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .fl-style-overlay:hover .fl-ov-close {
+    opacity: 1;
+  }
+
+  .fl-style-overlay .fl-ov-letter {
+    font-family: var(--font-h1, serif);
+    font-size: 3.1rem;
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    color: var(--fl-rank-color, #94a3b8);
+    text-shadow: 0 0 14px color-mix(in srgb, var(--fl-rank-color, #94a3b8) 80%, transparent), 0 2px 4px #000;
+  }
+
+  .fl-style-overlay .fl-ov-name {
+    margin-top: 2px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #f1f5f9;
+    text-shadow: 0 1px 3px #000;
+  }
+
+  .fl-style-overlay .fl-ov-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+    font-size: 0.7rem;
+    opacity: 0.9;
+  }
+
+  .fl-style-overlay .fl-ov-dt {
+    padding: 0.05rem 0.35rem;
+    border-radius: 4px;
+    background: rgba(185, 28, 28, 0.45);
+    font-weight: 700;
+  }
+
+  .fl-style-overlay .fl-ov-dt.is-active {
+    background: #dc2626;
+    box-shadow: 0 0 8px #ef4444;
+  }
+
+  .fl-style-overlay .fl-ov-crit {
+    margin-top: 0.2rem;
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: #fbbf24;
+  }
+
+  @keyframes flOvPop {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.22); }
+    100% { transform: scale(1); }
+  }
+
+  .fl-style-overlay.fl-ov-pop {
+    animation: flOvPop 0.32s ease-out;
+  }
 }

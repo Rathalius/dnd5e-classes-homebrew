@@ -11,7 +11,6 @@
                                                                               "template":  {
                                                                                                "units":  "ft",
                                                                                                "size":  "15",
-                                                                                               "width":  "",
                                                                                                "type":  "radius"
                                                                                            },
                                                                               "affects":  {
@@ -33,11 +32,11 @@
                                                                                         ]
                                                                         },
                                                                "activation":  {
-                                                                                  "condition":  "",
-                                                                                  "value":  1,
-                                                                                  "type":  "action"
+                                                                                  "condition":  "À l\u0027arrivée de Cauchemar",
+                                                                                  "value":  null,
+                                                                                  "type":  "special"
                                                                               },
-                                                               "name":  "Cauchemar — Chute du Colosse (3 DT)",
+                                                               "name":  "Chute du Colosse (15 ft)",
                                                                "damage":  {
                                                                               "onSave":  "half",
                                                                               "parts":  [
@@ -65,63 +64,33 @@
                                                                                                }
                                                                                }
                                                            },
-                                      "actFlGriCol00001":  {
-                                                               "target":  {
-                                                                              "affects":  {
-                                                                                              "count":  "1",
-                                                                                              "type":  "creatures"
-                                                                                          }
-                                                                          },
-                                                               "range":  {
-                                                                             "units":  "ft",
-                                                                             "value":  "5"
-                                                                         },
-                                                               "type":  "attack",
+                                      "actFlGriSumCau01":  {
+                                                               "roll":  {
+                                                                            "formula":  "",
+                                                                            "name":  "",
+                                                                            "prompt":  false,
+                                                                            "visible":  false
+                                                                        },
+                                                               "name":  "Invoquer Cauchemar (3 DT)",
+                                                               "_id":  "actFlGriSumCau01",
+                                                               "consumption":  {
+                                                                                   "targets":  {
+
+                                                                                               },
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "type":  "utility",
                                                                "activation":  {
                                                                                   "condition":  "",
                                                                                   "value":  1,
                                                                                   "type":  "action"
-                                                                              },
-                                                               "attack":  {
-                                                                              "type":  {
-                                                                                           "classification":  "spell",
-                                                                                           "value":  "melee"
-                                                                                       },
-                                                                              "ability":  "cha",
-                                                                              "bonus":  "",
-                                                                              "flat":  false
-                                                                          },
-                                                               "name":  "Cauchemar — Frappe du Colosse",
-                                                               "damage":  {
-                                                                              "includeBase":  false,
-                                                                              "parts":  [
-                                                                                            {
-                                                                                                "custom":  {
-                                                                                                               "formula":  "",
-                                                                                                               "enabled":  false
-                                                                                                           },
-                                                                                                "number":  2,
-                                                                                                "types":  [
-                                                                                                              "force"
-                                                                                                          ],
-                                                                                                "bonus":  "@abilities.cha.mod",
-                                                                                                "denomination":  10
-                                                                                            }
-                                                                                        ]
-                                                                          },
-                                                               "_id":  "actFlGriCol00001",
-                                                               "consumption":  {
-                                                                                   "targets":  [
-
-                                                                                               ],
-                                                                                   "scaling":  {
-                                                                                                   "allowed":  false
-                                                                                               }
-                                                                               }
+                                                                              }
                                                            }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eLorsque vous activez votre \u003cstrong\u003eDevil Trigger\u003c/strong\u003e (ou dépensez 3 DT), vous invoquez un \u003cstrong\u003eColosse d\u0027Ombre\u003c/strong\u003e (Taille G) qui tombe du ciel : rayon 15 ft, 5d8 dégâts de Force (JS DEX pour moitié) et attaque en mêlée (2d10 + Mod. CHA Force).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eDépensez \u003cstrong\u003e3 runes DT\u003c/strong\u003e (ou activez votre DT) pour invoquer la fiche de monstre \u003cstrong\u003eCauchemar (Colosse d\u0027Ombre)\u003c/strong\u003e scalée sur votre niveau Fiel-Lame : sa chute inflige \u003ccode\u003e5d8\u003c/code\u003e dégâts de Force dans un rayon de 15 ft (JS DEX pour moitié).\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

@@ -6,63 +6,10 @@
     "_id":  "flCatFeat0000014",
     "system":  {
                    "activities":  {
-                                      "actFlCatAil00001":  {
-                                                               "target":  {
-                                                                              "affects":  {
-                                                                                              "count":  "1",
-                                                                                              "type":  "creatures"
-                                                                                          }
-                                                                          },
-                                                               "range":  {
-                                                                             "units":  "ft",
-                                                                             "value":  "5"
-                                                                         },
-                                                               "type":  "attack",
-                                                               "activation":  {
-                                                                                  "condition":  "",
-                                                                                  "value":  1,
-                                                                                  "type":  "special"
-                                                                              },
-                                                               "attack":  {
-                                                                              "type":  {
-                                                                                           "classification":  "spell",
-                                                                                           "value":  "melee"
-                                                                                       },
-                                                                              "ability":  "cha",
-                                                                              "bonus":  "",
-                                                                              "flat":  false
-                                                                          },
-                                                               "name":  "Griffe Spectrale (DT)",
-                                                               "damage":  {
-                                                                              "includeBase":  false,
-                                                                              "parts":  [
-                                                                                            {
-                                                                                                "custom":  {
-                                                                                                               "formula":  "",
-                                                                                                               "enabled":  false
-                                                                                                           },
-                                                                                                "number":  1,
-                                                                                                "types":  [
-                                                                                                              "force"
-                                                                                                          ],
-                                                                                                "bonus":  "@abilities.cha.mod",
-                                                                                                "denomination":  10
-                                                                                            }
-                                                                                        ]
-                                                                          },
-                                                               "_id":  "actFlCatAil00001",
-                                                               "consumption":  {
-                                                                                   "targets":  [
 
-                                                                                               ],
-                                                                                   "scaling":  {
-                                                                                                   "allowed":  false
-                                                                                               }
-                                                                               }
-                                                           }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eSous \u003cstrong\u003eDevil Trigger\u003c/strong\u003e, deux bras spectraux jaillissent de votre dos : +1 attaque de griffe spectrale gratuite par tour (1d10 + Mod. CHA Force, compte comme arme différente) et vitesse de vol de 30 ft.\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eLorsque votre \u003cstrong\u003eDevil Trigger\u003c/strong\u003e est actif, deux bras spectraux jaillissent automatiquement de votre dos : vous gagnez l\u0027arme naturelle \u003cstrong\u003eBras Spectraux\u003c/strong\u003e (\u003ccode\u003e1d10 + Mod. CHA\u003c/code\u003e Force, compte comme arme différente pour le Style) directement sur votre fiche, ainsi qu\u0027une vitesse de \u003cstrong\u003eVol 30 ft\u003c/strong\u003e.\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

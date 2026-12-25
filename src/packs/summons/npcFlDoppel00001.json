@@ -1,0 +1,140 @@
+{
+    "effects":  [
+
+                ],
+    "name":  "Doppelgänger d\u0027Ombre",
+    "type":  "npc",
+    "items":  [
+                  {
+                      "name":  "Lame Spectrale du Clone",
+                      "effects":  [
+
+                                  ],
+                      "_id":  "itmFlDopAtk00001",
+                      "system":  {
+                                     "activities":  {
+                                                        "actSumAtk0000001":  {
+                                                                                 "damage":  {
+                                                                                                "includeBase":  false,
+                                                                                                "parts":  [
+                                                                                                              {
+                                                                                                                  "custom":  {
+                                                                                                                                 "formula":  "",
+                                                                                                                                 "enabled":  false
+                                                                                                                             },
+                                                                                                                  "number":  1,
+                                                                                                                  "types":  [
+                                                                                                                                "force"
+                                                                                                                            ],
+                                                                                                                  "bonus":  "@abilities.cha.mod",
+                                                                                                                  "denomination":  10
+                                                                                                              }
+                                                                                                          ]
+                                                                                            },
+                                                                                 "name":  "Lame Spectrale du Clone",
+                                                                                 "activation":  {
+                                                                                                    "condition":  "",
+                                                                                                    "value":  1,
+                                                                                                    "type":  "action"
+                                                                                                },
+                                                                                 "type":  "attack",
+                                                                                 "target":  {
+                                                                                                "affects":  {
+                                                                                                                "count":  "1",
+                                                                                                                "type":  "creatures"
+                                                                                                            }
+                                                                                            },
+                                                                                 "attack":  {
+                                                                                                "type":  {
+                                                                                                             "classification":  "spell",
+                                                                                                             "value":  "melee"
+                                                                                                         },
+                                                                                                "ability":  "cha",
+                                                                                                "bonus":  "",
+                                                                                                "flat":  false
+                                                                                            },
+                                                                                 "range":  {
+                                                                                               "units":  "ft",
+                                                                                               "value":  "5"
+                                                                                           },
+                                                                                 "_id":  "actSumAtk0000001"
+                                                                             }
+                                                    },
+                                     "equipped":  true,
+                                     "description":  {
+                                                         "value":  "\u003cp\u003eAttaque d\u0027invocation scalée automatiquement sur le niveau et le Charisme du Fiel-Lame.\u003c/p\u003e"
+                                                     },
+                                     "proficient":  1,
+                                     "type":  {
+                                                  "baseItem":  "",
+                                                  "value":  "natural"
+                                              }
+                                 },
+                      "type":  "weapon",
+                      "img":  "icons/magic/defensive/illusion-evasion-echo-purple.webp"
+                  }
+              ],
+    "prototypeToken":  {
+                           "name":  "Doppelgänger d\u0027Ombre",
+                           "width":  1,
+                           "disposition":  1,
+                           "actorLink":  false,
+                           "texture":  {
+                                           "src":  "icons/magic/defensive/illusion-evasion-echo-purple.webp"
+                                       },
+                           "height":  1
+                       },
+    "img":  "icons/magic/defensive/illusion-evasion-echo-purple.webp",
+    "system":  {
+                   "attributes":  {
+                                      "ac":  {
+                                                 "flat":  15,
+                                                 "calc":  "flat"
+                                             },
+                                      "movement":  {
+                                                       "units":  "ft",
+                                                       "fly":  0,
+                                                       "walk":  35
+                                                   },
+                                      "hp":  {
+                                                 "formula":  "",
+                                                 "value":  76,
+                                                 "max":  76
+                                             }
+                                  },
+                   "details":  {
+                                   "type":  {
+                                                "value":  "fiend",
+                                                "subtype":  "Invocation Fiel-Lame"
+                                            },
+                                   "cr":  0,
+                                   "biography":  {
+                                                     "value":  "\u003cp\u003eClone spectral invoqué par la \u003cstrong\u003eVoie du Néant (niv. 14)\u003c/strong\u003e. PV max = \u003ccode\u003e20 + 4 × Niveau Fiel-Lame\u003c/code\u003e, CA = \u003ccode\u003e13 + BM\u003c/code\u003e. Compte comme une arme différente pour la Jauge de Style !\u003c/p\u003e"
+                                                 }
+                               },
+                   "traits":  {
+                                  "size":  "med"
+                              },
+                   "abilities":  {
+                                     "dex":  {
+                                                 "value":  18
+                                             },
+                                     "wis":  {
+                                                 "value":  12
+                                             },
+                                     "cha":  {
+                                                 "value":  18
+                                             },
+                                     "con":  {
+                                                 "value":  14
+                                             },
+                                     "str":  {
+                                                 "value":  14
+                                             },
+                                     "int":  {
+                                                 "value":  10
+                                             }
+                                 }
+               },
+    "_id":  "npcFlDoppel00001"
+}

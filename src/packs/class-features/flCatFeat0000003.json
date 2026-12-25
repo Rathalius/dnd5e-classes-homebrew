@@ -1,5 +1,5 @@
 {
-    "name":  "Bras Démoniaque (Buster) \u0026 Surcharge (Exceed)",
+    "name":  "Bras Démoniaque (Buster)",
     "effects":  [
 
                 ],
@@ -8,13 +8,8 @@
                    "activities":  {
                                       "actFlCatBus00001":  {
                                                                "target":  {
-                                                                              "template":  {
-                                                                                               "units":  "ft",
-                                                                                               "size":  "",
-                                                                                               "width":  "",
-                                                                                               "type":  ""
-                                                                                           },
                                                                               "affects":  {
+                                                                                              "count":  "1",
                                                                                               "type":  "creatures"
                                                                                           }
                                                                           },
@@ -43,15 +38,15 @@
                                                                               "parts":  [
                                                                                             {
                                                                                                 "custom":  {
-                                                                                                               "formula":  "",
-                                                                                                               "enabled":  false
+                                                                                                               "formula":  "@scale.voie-du-catalyseur.buster + @abilities.cha.mod",
+                                                                                                               "enabled":  true
                                                                                                            },
-                                                                                                "number":  2,
+                                                                                                "number":  null,
                                                                                                 "types":  [
                                                                                                               "bludgeoning"
                                                                                                           ],
-                                                                                                "bonus":  "@abilities.cha.mod",
-                                                                                                "denomination":  8
+                                                                                                "bonus":  "",
+                                                                                                "denomination":  null
                                                                                             }
                                                                                         ]
                                                                           },
@@ -64,54 +59,10 @@
                                                                                                    "allowed":  false
                                                                                                }
                                                                                }
-                                                           },
-                                      "actFlCatExc00001":  {
-                                                               "damage":  {
-                                                                              "parts":  [
-                                                                                            {
-                                                                                                "custom":  {
-                                                                                                               "formula":  "",
-                                                                                                               "enabled":  false
-                                                                                                           },
-                                                                                                "number":  1,
-                                                                                                "types":  [
-                                                                                                              "fire"
-                                                                                                          ],
-                                                                                                "bonus":  "",
-                                                                                                "denomination":  6
-                                                                                            }
-                                                                                        ]
-                                                                          },
-                                                               "name":  "Surcharge Exceed (+1d6 Feu/niv.)",
-                                                               "activation":  {
-                                                                                  "condition":  "",
-                                                                                  "value":  1,
-                                                                                  "type":  "bonus"
-                                                                              },
-                                                               "type":  "damage",
-                                                               "consumption":  {
-                                                                                   "targets":  [
-
-                                                                                               ],
-                                                                                   "scaling":  {
-                                                                                                   "allowed":  false
-                                                                                               }
-                                                                               },
-                                                               "target":  {
-                                                                              "affects":  {
-                                                                                              "count":  "1",
-                                                                                              "type":  "creatures"
-                                                                                          }
-                                                                          },
-                                                               "range":  {
-                                                                             "units":  "ft",
-                                                                             "value":  "5"
-                                                                         },
-                                                               "_id":  "actFlCatExc00001"
                                                            }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003e\u003cstrong\u003eGrappin / Buster (1 DT) :\u003c/strong\u003e attirez une cible (Taille M max) de 20 ft vers vous, ou attirez-vous vers une cible Taille G+, puis projetez-la (2d8 + Mod. FOR/CHA contondant + \u003cem\u003eÀ terre\u003c/em\u003e sur JS FOR raté). \u003cstrong\u003eSurcharge (Exceed, Action Bonus) :\u003c/strong\u003e chargez 1 niveau d\u0027Exceed (max 3) ; votre prochaine attaque d\u0027arme dépense les niveaux pour +1d6 Feu par niveau (max +3d6).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eGrappin / Buster (1 DT) :\u003c/strong\u003e attirez une cible (Taille M max ; Taille TG au niv. 10) de 20 ft vers vous, ou attirez-vous vers une cible plus grande, puis projetez-la : \u003ccode\u003e@scale.voie-du-catalyseur.buster + Mod. CHA\u003c/code\u003e dégâts contondants + \u003cem\u003eÀ terre\u003c/em\u003e sur JS FOR raté.\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

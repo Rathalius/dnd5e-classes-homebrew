@@ -6,6 +6,30 @@
     "_id":  "flNeaFeat0000010",
     "system":  {
                    "activities":  {
+                                      "actFlNeaTp000001":  {
+                                                               "roll":  {
+                                                                            "formula":  "",
+                                                                            "name":  "",
+                                                                            "prompt":  false,
+                                                                            "visible":  false
+                                                                        },
+                                                               "name":  "Pas du Néant — TP vers cible marquée (max 60 ft, 1 DT)",
+                                                               "_id":  "actFlNeaTp000001",
+                                                               "consumption":  {
+                                                                                   "targets":  {
+
+                                                                                               },
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "type":  "utility",
+                                                               "activation":  {
+                                                                                  "condition":  "Cible marquée à ≤ 60 ft",
+                                                                                  "value":  1,
+                                                                                  "type":  "reaction"
+                                                                              }
+                                                           },
                                       "actFlNeaGrd00001":  {
                                                                "damage":  {
                                                                               "parts":  [
@@ -23,7 +47,7 @@
                                                                                             }
                                                                                         ]
                                                                           },
-                                                               "name":  "Garde Spectrale — Riposte (1 DT)",
+                                                               "name":  "Anneau de Lames Spectrales (+3 CA \u0026 1d6 Force, 1 DT)",
                                                                "activation":  {
                                                                                   "condition":  "",
                                                                                   "value":  1,
@@ -52,7 +76,7 @@
                                                            }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eEn \u003cstrong\u003eRéaction\u003c/strong\u003e (1 DT), téléportez-vous à 5 ft d\u0027une cible marquée par une Lame Spectrale ou invoquez un anneau de lames (+3 CA jusqu\u0027au début de votre tour, 1d6 Force aux attaquants en mêlée).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eDeux \u003cstrong\u003eRéactions\u003c/strong\u003e distinctes (1 DT) :\u003cbr/\u003e1. \u003cstrong\u003ePas du Néant (portée max 60 ft) :\u003c/strong\u003e téléporte automatiquement votre token à 5 ft d\u0027une cible \u003cem\u003eMarquée par une Lame Spectrale\u003c/em\u003e.\u003cbr/\u003e2. \u003cstrong\u003eAnneau de Lames Spectrales :\u003c/strong\u003e crée un anneau défensif (\u003cstrong\u003e+3 CA\u003c/strong\u003e jusqu\u0027au début de votre tour) et inflige \u003ccode\u003e1d6\u003c/code\u003e Force aux attaquants en mêlée.\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

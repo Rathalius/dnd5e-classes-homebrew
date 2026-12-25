@@ -6,10 +6,33 @@
     "_id":  "flNeaFeat0000014",
     "system":  {
                    "activities":  {
+                                      "actFlNeaSumDop01":  {
+                                                               "roll":  {
+                                                                            "formula":  "",
+                                                                            "name":  "",
+                                                                            "prompt":  false,
+                                                                            "visible":  false
+                                                                        },
+                                                               "name":  "Invoquer Doppelgänger d\u0027Ombre (2 DT / Gratuit sous DT)",
+                                                               "_id":  "actFlNeaSumDop01",
+                                                               "consumption":  {
+                                                                                   "targets":  {
 
+                                                                                               },
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "type":  "utility",
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "bonus"
+                                                                              }
+                                                           }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eSous \u003cstrong\u003eDevil Trigger\u003c/strong\u003e (ou 2 DT), manifestez un clone spectral qui répète votre première attaque d\u0027arme du tour (dégâts de Force, compte comme arme différente pour l\u0027anti-spam !).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eInvoquez votre \u003cstrong\u003eDoppelgänger d\u0027Ombre\u003c/strong\u003e (2 DT, ou \u003cstrong\u003egratuit\u003c/strong\u003e sous \u003cem\u003eDevil Trigger\u003c/em\u003e) : spawne sa fiche de monstre scalée sur votre niveau Fiel-Lame ; ses attaques en Force comptent comme une arme différente pour votre Jauge de Style !\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

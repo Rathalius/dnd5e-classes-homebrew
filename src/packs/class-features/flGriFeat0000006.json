@@ -6,10 +6,33 @@
     "_id":  "flGriFeat0000006",
     "system":  {
                    "activities":  {
+                                      "actFlGriLect0001":  {
+                                                               "roll":  {
+                                                                            "formula":  "",
+                                                                            "name":  "",
+                                                                            "prompt":  false,
+                                                                            "visible":  false
+                                                                        },
+                                                               "name":  "Lire le Grimoire (+2/+3 DT)",
+                                                               "_id":  "actFlGriLect0001",
+                                                               "consumption":  {
+                                                                                   "targets":  {
 
+                                                                                               },
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "type":  "utility",
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "action"
+                                                                              }
+                                                           }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003ePar une \u003cstrong\u003eAction\u003c/strong\u003e (ou Action bonus si vous n\u0027avez pas bougé), lisez votre Grimoire : gagnez immédiatement \u003cstrong\u003e+2 runes de DT\u003c/strong\u003e (ou +3 si un Familier a touché ce tour) et maintenez votre Style actif.\u003c/p\u003e",
+                                       "value":  "\u003cp\u003ePar une \u003cstrong\u003eAction\u003c/strong\u003e (ou Action bonus si vous n\u0027avez pas bougé), lisez votre Grimoire : ajoute automatiquement \u003cstrong\u003e+2 runes de DT\u003c/strong\u003e (+3 si un Familier a agi ce tour) et maintient votre Style actif.\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

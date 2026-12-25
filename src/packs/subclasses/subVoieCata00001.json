@@ -28,12 +28,16 @@
                                                                                {
                                                                                    "optional":  false,
                                                                                    "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flCatFeat0000003"
+                                                                               },
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flCatFeat000003b"
                                                                                }
                                                                            ]
                                                              },
                                            "level":  3,
                                            "type":  "ItemGrant",
-                                           "title":  "Bras Démoniaque \u0026 Surcharge (Exceed)"
+                                           "title":  "Bras Démoniaque (Buster) \u0026 Surcharge (Exceed)"
                                        },
                                        {
                                            "value":  {
@@ -114,6 +118,40 @@
                                            "level":  17,
                                            "type":  "ItemGrant",
                                            "title":  "Finisher SSS : Buster Apocalyptique"
+                                       },
+                                       {
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "scale":  {
+                                                                               "14":  {
+                                                                                          "number":  5,
+                                                                                          "faces":  8
+                                                                                      },
+                                                                               "6":  {
+                                                                                         "number":  3,
+                                                                                         "faces":  8
+                                                                                     },
+                                                                               "3":  {
+                                                                                         "number":  2,
+                                                                                         "faces":  8
+                                                                                     },
+                                                                               "10":  {
+                                                                                          "number":  4,
+                                                                                          "faces":  8
+                                                                                      }
+                                                                           },
+                                                                 "type":  "dice",
+                                                                 "identifier":  "buster",
+                                                                 "distance":  {
+                                                                                  "units":  ""
+                                                                              }
+                                                             },
+                                           "_id":  "advCatScBust0001",
+                                           "icon":  "icons/skills/melee/blood-slash-foam-red.webp",
+                                           "type":  "ScaleValue",
+                                           "title":  "Dégâts Bras Démoniaque (Buster)"
                                        }
                                    ],
                    "identifier":  "voie-du-catalyseur"

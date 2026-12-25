@@ -1,0 +1,562 @@
+/**
+ * Automatisation complète des 4 Voies du Fiel-Lame & de la Transformation Devil Trigger :
+ * - Transformation DT (token aura/scale + effets spécifiques de sous-classe)
+ * - Invocations scalées sur le niveau Fiel-Lame (Ombre, Foudre, Cauchemar, Doppelgänger)
+ * - Téléportation automatique (Échec et Mat & Pas du Néant)
+ * - Catalyseur (MAX-Act, Exceed, Ailes du Catalyseur arme naturelle)
+ * - Néant (Concentration visible, Marquage Lames Spectrales, Boost Entaille sous DT, Anneau +3 CA)
+ * - Virtuose (4 Stances + feats dynamiques liés, Parade Royale -> charges Libération Royale, Maîtrise Quadruple 2 Stances sous DT)
+ * - Grimoire (Lecture du Grimoire, Promotion Démoniaque auto sur familiers sous DT, Checkmate TP)
+ */
+
+import {
+  MODULE_ID,
+  FL_FLAG_KEY,
+  getActorFielLameLevel,
+  getOrInitFielLameState,
+  syncDevilTriggerItemUses
+} from "./fl-state.mjs";
+
+const STANCE_DEFS = {
+  trickster: {
+    id: "trickster",
+    name: "Stance : Faucon",
+    img: "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
+    featName: "Téléportation du Faucon (Stance)",
+    featDesc: "<p><strong>Action Bonus :</strong> Téléportez-vous jusqu'à <strong>15 ft</strong> vers un espace inoccupé visible sans provoquer d'attaque d'opportunité.</p>",
+    changes: [{ key: "system.attributes.movement.walk", type: "add", value: "5" }],
+    activities: {
+      actFlStcTrkTp001: {
+        _id: "actFlStcTrkTp001", type: "utility", name: "Téléportation du Faucon (15 ft)",
+        activation: { type: "bonus", value: 1, condition: "" },
+        consumption: { targets: [], scaling: { allowed: false } },
+        roll: { prompt: false, visible: false, formula: "", name: "" }
+      }
+    }
+  },
+  royalguard: {
+    id: "royalguard",
+    name: "Stance : Garde Royale",
+    img: "icons/magic/defensive/shield-barrier-deflect-gold.webp",
+    featName: "Parade Royale (Stance)",
+    featDesc: "<p><strong>Réaction :</strong> Réduisez les dégâts d'une attaque reçue de <code>1d8 + Mod. CHA</code> (<code>2d8 + Mod. CHA</code> au niv. 14+) et stockez automatiquement <strong>+1 charge</strong> sur <em>Libération Royale</em> (max 3).</p>",
+    changes: [],
+    activities: {
+      actFlStcRygPr001: {
+        _id: "actFlStcRygPr001", type: "utility", name: "Parade Royale (+1 charge Libération)",
+        activation: { type: "reaction", value: 1, condition: "Lorsque vous subissez des dégâts" },
+        consumption: { targets: [], scaling: { allowed: false } },
+        roll: { prompt: false, visible: false, formula: "1d8 + @abilities.cha.mod", name: "Réduction Parade Royale" }
+      }
+    }
+  },
+  swordmaster: {
+    id: "swordmaster",
+    name: "Stance : Maître d'Armes",
+    img: "icons/skills/melee/blade-tips-double-blue.webp",
+    featName: "Enchaînement du Maître (Stance)",
+    featDesc: "<p><strong>Action Bonus :</strong> Portez une frappe d'arme supplémentaire infligeant <code>1d6</code> dégâts tranchants.</p>",
+    changes: [],
+    activities: {
+      actFlStcSwdEn001: {
+        _id: "actFlStcSwdEn001", type: "damage", name: "Enchaînement du Maître (+1d6)",
+        activation: { type: "bonus", value: 1, condition: "" },
+        consumption: { targets: [], scaling: { allowed: false } },
+        damage: { parts: [{ number: 1, denomination: 6, bonus: "", types: ["slashing"], custom: { enabled: false, formula: "" } }] },
+        range: { value: "5", units: "ft" },
+        target: { affects: { count: "1", type: "creatures" } }
+      }
+    }
+  },
+  gunslinger: {
+    id: "gunslinger",
+    name: "Stance : Flingueur",
+    img: "icons/magic/lightning/bolt-forked-blue-yellow.webp",
+    featName: "Tir Ricochet (Stance)",
+    featDesc: "<p>Vos attaques à distance n'ont pas de Désavantage à 5 ft. <strong>Action Bonus :</strong> Faites ricocher un tir sur une 2e cible à 15 ft (<code>1d6 + Mod. DEX</code> perforant).</p>",
+    changes: [],
+    activities: {
+      actFlStcGunRc001: {
+        _id: "actFlStcGunRc001", type: "attack", name: "Tir Ricochet (2e cible 15 ft)",
+        activation: { type: "bonus", value: 1, condition: "" },
+        consumption: { targets: [], scaling: { allowed: false } },
+        attack: { ability: "dex", bonus: "", flat: false, type: { value: "ranged", classification: "weapon" } },
+        damage: { includeBase: false, parts: [{ number: 1, denomination: 6, bonus: "@abilities.dex.mod", types: ["piercing"], custom: { enabled: false, formula: "" } }] },
+        range: { value: "30", units: "ft" },
+        target: { affects: { count: "1", type: "creatures" } }
+      }
+    }
+  }
+};
+
+function getPrimaryToken(actor) {
+  return actor?.getActiveTokens?.()?.[0] ?? canvas.tokens?.controlled?.find(t => t.actor?.id === actor?.id) ?? null;
+}
+
+/**
+ * Synchronise les charges visibles d'un item de classe (Exceed, Concentration, Libération Royale).
+ */
+export async function syncFeatureUses(actor, identifier, currentValue) {
+  if (!actor?.isOwner) return;
+  const item = actor.items?.find(i => i.type === "feat" && i.system?.identifier === identifier);
+  if (!item) return;
+  const max = Number(item.system?.uses?.max) || 3;
+  const spent = Math.max(0, max - Math.min(max, Math.max(0, currentValue)));
+  if ((item.system?.uses?.spent ?? 0) !== spent) {
+    await item.update({ "system.uses.spent": spent });
+  }
+}
+
+/**
+ * Transformation Devil Trigger (Token + Effets de sous-classe : Ailes, Promotion Démoniaque, Maîtrise Quadruple).
+ */
+export async function onDevilTriggerTransform(actor, isActive) {
+  if (!actor?.isOwner) return;
+  const state = foundry.utils.deepClone(await getOrInitFielLameState(actor));
+  const level = getActorFielLameLevel(actor);
+  const token = getPrimaryToken(actor);
+
+  // 1) Transformation visuelle du Token (aura démoniaque cramoisie + scale 1.12x)
+  if (token?.document) {
+    if (isActive) {
+      if (!state.preTransformToken) {
+        state.preTransformToken = {
+          scaleX: token.document.texture.scaleX ?? 1,
+          scaleY: token.document.texture.scaleY ?? 1,
+          bright: token.document.light.bright ?? 0,
+          dim: token.document.light.dim ?? 0,
+          color: token.document.light.color ?? null
+        };
+        await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+      }
+      await token.document.update({
+        "texture.scaleX": (state.preTransformToken.scaleX || 1) * 1.12,
+        "texture.scaleY": (state.preTransformToken.scaleY || 1) * 1.12,
+        "light.bright": Math.max(10, state.preTransformToken.bright || 0),
+        "light.dim": Math.max(25, state.preTransformToken.dim || 0),
+        "light.color": "#dc2626"
+      });
+    } else if (state.preTransformToken) {
+      const prev = state.preTransformToken;
+      state.preTransformToken = null;
+      await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+      await token.document.update({
+        "texture.scaleX": prev.scaleX,
+        "texture.scaleY": prev.scaleY,
+        "light.bright": prev.bright,
+        "light.dim": prev.dim,
+        "light.color": prev.color
+      });
+    }
+  }
+
+  // 2) Catalyseur Niv. 14+ : Arme naturelle "Bras Spectraux (Ailes du Catalyseur)" + Vol 30 ft
+  if (state.selectedPath === "catalyseur" && level >= 14) {
+    const existingWeapon = actor.items.find(i => i.getFlag(MODULE_ID, "flNaturalWeapon") === "catalyseur-ailes");
+    if (isActive && !existingWeapon) {
+      await actor.createEmbeddedDocuments("Item", [{
+        name: "Bras Spectraux (Ailes du Catalyseur)",
+        type: "weapon",
+        img: "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
+        flags: { [MODULE_ID]: { flNaturalWeapon: "catalyseur-ailes" } },
+        system: {
+          description: { value: "<p>Arme naturelle accordée pendant le <strong>Devil Trigger</strong> (Ailes du Catalyseur). Compte comme une arme différente pour la Jauge de Style !</p>" },
+          type: { value: "natural", baseItem: "" },
+          equipped: true,
+          proficient: 1,
+          activities: {
+            actFlCatNatWpn01: {
+              _id: "actFlCatNatWpn01",
+              type: "attack",
+              name: "Griffe Spectrale",
+              activation: { type: "action", value: 1, condition: "" },
+              attack: { ability: "cha", bonus: "", flat: false, type: { value: "melee", classification: "weapon" } },
+              damage: { includeBase: false, parts: [{ number: 1, denomination: 10, bonus: "@abilities.cha.mod", types: ["force"], custom: { enabled: false, formula: "" } }] },
+              range: { value: "10", units: "ft" },
+              target: { affects: { count: "1", type: "creatures" } }
+            }
+          }
+        }
+      }]);
+      await actor.createEmbeddedDocuments("ActiveEffect", [{
+        _id: foundry.utils.randomID(),
+        name: "Ailes du Catalyseur (Vol 30 ft)",
+        img: "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
+        type: "base",
+        statuses: [],
+        system: { changes: [{ key: "system.attributes.movement.fly", type: "upgrade", value: "30" }] },
+        flags: { [MODULE_ID]: { flEffectTag: "catalyseur-ailes-fly" } }
+      }]);
+    } else if (!isActive) {
+      if (existingWeapon) await actor.deleteEmbeddedDocuments("Item", [existingWeapon.id]);
+      const flyIds = actor.effects.filter(e => e.getFlag(MODULE_ID, "flEffectTag") === "catalyseur-ailes-fly").map(e => e.id);
+      if (flyIds.length) await actor.deleteEmbeddedDocuments("ActiveEffect", flyIds);
+    }
+  }
+
+  // 3) Grimoire Niv. 10+ : Promotion Démoniaque automatique sur les familiers Ombre / Foudre présents sur la scène
+  if (state.selectedPath === "grimoire" && level >= 10) {
+    await syncGrimoirePromotionOnSummons(actor, isActive);
+  }
+
+  // 4) Virtuose Niv. 14+ : à la fin du DT, ramène à 1 seule Stance active
+  if (state.selectedPath === "virtuose" && !isActive && Array.isArray(state.activeStances) && state.activeStances.length > 1) {
+    await activateVirtuoseStance(actor, state.activeStances[state.activeStances.length - 1], true);
+  }
+}
+
+/**
+ * Applique ou retire l'Active Effect "Promotion Démoniaque" sur les familiers du Fiel-Lame sur la scène.
+ */
+export async function syncGrimoirePromotionOnSummons(ownerActor, dtActive) {
+  if (!canvas.scene) return;
+  const tokens = canvas.tokens?.placeables ?? [];
+  for (const tok of tokens) {
+    const a = tok.actor;
+    if (!a || !a.isOwner) continue;
+    const summonOwner = a.getFlag(MODULE_ID, "summonOwnerId");
+    const summonKind = a.getFlag(MODULE_ID, "summonKind");
+    if (summonOwner !== ownerActor.id) continue;
+    if (summonKind !== "npcFlOmbre000001" && summonKind !== "npcFlFoudre00001") continue;
+
+    const existingIds = a.effects.filter(e => e.getFlag(MODULE_ID, "flEffectTag") === "promotion-demoniaque").map(e => e.id);
+    if (dtActive && existingIds.length === 0) {
+      await a.createEmbeddedDocuments("ActiveEffect", [{
+        _id: foundry.utils.randomID(),
+        name: "Promotion Démoniaque (+1d6 & Autonome)",
+        img: "icons/magic/defensive/barrier-shield-dome-blue-purple.webp",
+        type: "base",
+        statuses: [],
+        system: {
+          changes: [
+            { key: "system.rolls.damage.msak.bonus", type: "add", value: "+1d6" },
+            { key: "system.rolls.damage.rsak.bonus", type: "add", value: "+1d6" }
+          ]
+        },
+        flags: { [MODULE_ID]: { flEffectTag: "promotion-demoniaque" } }
+      }]);
+    } else if (!dtActive && existingIds.length > 0) {
+      await a.deleteEmbeddedDocuments("ActiveEffect", existingIds);
+    }
+  }
+}
+
+/**
+ * Invoque un monstre du compendium `summons`, scale ses PV/CA/CHA sur le niveau Fiel-Lame,
+ * et spawne son token amical (disposition: 1) à côté du lanceur.
+ */
+export async function summonFielLameCreature(actor, npcId) {
+  if (!canvas.scene) return ui.notifications.warn("Aucune scène active pour invoquer.");
+  const pack = game.packs.get(`${MODULE_ID}.summons`);
+  if (!pack) return ui.notifications.error("Compendium d'invocations introuvable.");
+
+  const baseDoc = await pack.getDocument(npcId);
+  if (!baseDoc) return ui.notifications.error(`Invocation introuvable : ${npcId}`);
+
+  const level = getActorFielLameLevel(actor);
+  const pb = actor.system?.attributes?.prof ?? Math.ceil(level / 4) + 1;
+  const chaVal = actor.system?.abilities?.cha?.value ?? 16;
+
+  // Scaling par niveau de Fiel-Lame
+  const hpTable = {
+    npcFlOmbre000001: 10 + 5 * level,
+    npcFlFoudre00001: 8 + 4 * level,
+    npcFlCauchm00001: 30 + 5 * level,
+    npcFlDoppel00001: 20 + 4 * level
+  };
+  const acTable = {
+    npcFlOmbre000001: 12 + pb,
+    npcFlFoudre00001: 12 + pb,
+    npcFlCauchm00001: 14 + pb,
+    npcFlDoppel00001: 13 + pb
+  };
+
+  const hpMax = hpTable[npcId] ?? 20 + 4 * level;
+  const acFlat = acTable[npcId] ?? 12 + pb;
+
+  const actorData = baseDoc.toObject();
+  delete actorData._id;
+  actorData.name = `${baseDoc.name} (${actor.name})`;
+  actorData.system.attributes.hp.value = hpMax;
+  actorData.system.attributes.hp.max = hpMax;
+  actorData.system.attributes.ac.flat = acFlat;
+  actorData.system.abilities.cha.value = chaVal;
+  actorData.flags = foundry.utils.mergeObject(actorData.flags ?? {}, {
+    [MODULE_ID]: { summonOwnerId: actor.id, summonKind: npcId }
+  });
+
+  const spawnedActor = await Actor.create(actorData);
+  const casterToken = getPrimaryToken(actor);
+  const grid = canvas.grid?.size ?? 100;
+  const x = (casterToken?.x ?? 400) + grid;
+  const y = casterToken?.y ?? 400;
+
+  const tokenData = await spawnedActor.getTokenDocument({
+    x,
+    y,
+    disposition: CONST.TOKEN_DISPOSITIONS.FRIENDLY,
+    actorLink: true
+  });
+  await canvas.scene.createEmbeddedDocuments("Token", [tokenData.toObject()]);
+
+  // Si Grimoire niv. 10+ et DT déjà actif -> applique Promotion Démoniaque immédiatement !
+  const state = await getOrInitFielLameState(actor);
+  if (state.dtActive && state.selectedPath === "grimoire" && level >= 10) {
+    setTimeout(() => syncGrimoirePromotionOnSummons(actor, true), 250);
+  }
+
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `<p>✨ <strong>${actor.name}</strong> invoque <strong>${spawnedActor.name}</strong> (PV <strong>${hpMax}</strong>, CA <strong>${acFlat}</strong>, scalé Niv. ${level}).</p>`
+  });
+}
+
+/**
+ * Téléporte automatiquement le token du Fiel-Lame à 5 ft (case adjacente) de la cible.
+ */
+export async function teleportAdjacentToTarget(actor, targetToken, maxFeet = 60, { requireSpectralMark = false } = {}) {
+  const casterToken = getPrimaryToken(actor);
+  if (!casterToken || !targetToken) {
+    ui.notifications.warn("Sélectionnez votre token et ciblez un ennemi pour la téléportation.");
+    return false;
+  }
+
+  if (requireSpectralMark) {
+    const marked = targetToken.actor?.effects?.some(e => e.getFlag(MODULE_ID, "flEffectTag") === "spectral-mark");
+    if (!marked) {
+      ui.notifications.warn(`${targetToken.name} n'est pas marqué par une Lame Spectrale !`);
+      return false;
+    }
+  }
+
+  const gridSize = canvas.grid?.size ?? 100;
+  const gridDist = canvas.dimensions?.distance ?? 5;
+  const pxDist = Math.hypot(targetToken.center.x - casterToken.center.x, targetToken.center.y - casterToken.center.y);
+  const feetDist = Math.round((pxDist / gridSize) * gridDist);
+
+  if (feetDist > maxFeet) {
+    ui.notifications.warn(`Cible trop éloignée (${feetDist} ft > portée max ${maxFeet} ft).`);
+    return false;
+  }
+
+  // Place sur la case adjacente la plus proche en direction du lanceur
+  const dx = casterToken.x - targetToken.x;
+  const dy = casterToken.y - targetToken.y;
+  const stepX = dx === 0 ? 0 : (dx > 0 ? gridSize : -gridSize);
+  const stepY = dy === 0 ? 0 : (dy > 0 ? gridSize : -gridSize);
+
+  const destX = targetToken.x + (stepX || gridSize);
+  const destY = targetToken.y + stepY;
+
+  await casterToken.document.update({ x: destX, y: destY }, { animate: true });
+  return true;
+}
+
+/**
+ * Catalyseur : Charge Exceed (+1 à +3) + sync des charges sur l'item.
+ */
+export async function addExceedCharges(actor, amount = 1, sourceLabel = "Surcharge (Action Bonus)") {
+  const state = foundry.utils.deepClone(await getOrInitFielLameState(actor));
+  const before = state.exceedLevel ?? 0;
+  state.exceedLevel = Math.min(3, before + amount);
+  await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+  await syncFeatureUses(actor, "catalyseur-exceed", state.exceedLevel);
+  if (state.exceedLevel > before) {
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      content: `<p>🔥 <strong>${sourceLabel} :</strong> ${actor.name} gagne <strong>+${state.exceedLevel - before} Exceed</strong> (${state.exceedLevel}/3).</p>`
+    });
+  }
+}
+
+/**
+ * Catalyseur Niv. 6 : Vérifie MAX-Act sur chaque jet d'attaque (Critique OU touche CA +5).
+ */
+export async function checkCatalyseurMaxAct(actor, roll, targetToken) {
+  const state = await getOrInitFielLameState(actor);
+  const level = getActorFielLameLevel(actor);
+  if (state.selectedPath !== "catalyseur" || level < 6 || !roll) return;
+
+  const targetAc = targetToken?.actor?.system?.attributes?.ac?.value ?? null;
+  const isBeatBy5 = targetAc !== null && roll.total >= targetAc + 5;
+  if (roll.isCritical || isBeatBy5) {
+    const gain = state.dtActive ? 2 : 1;
+    await addExceedCharges(actor, gain, "MAX-Act (Rythme Parfait)");
+  }
+}
+
+/**
+ * Néant : Marque la cible avec "Marqué (Lame Spectrale)" (Active Effect sur la cible si MJ/owner).
+ */
+export async function markTargetSpectralBlade(actor, targetToken) {
+  const targetActor = targetToken?.actor;
+  if (!targetActor) return;
+  if (targetActor.isOwner) {
+    const existing = targetActor.effects.filter(e => e.getFlag(MODULE_ID, "flEffectTag") === "spectral-mark").map(e => e.id);
+    if (existing.length) await targetActor.deleteEmbeddedDocuments("ActiveEffect", existing);
+    await targetActor.createEmbeddedDocuments("ActiveEffect", [{
+      _id: foundry.utils.randomID(),
+      name: "Marqué (Lame Spectrale)",
+      img: "icons/magic/fire/dagger-rune-enchant-blue-gray.webp",
+      type: "base",
+      statuses: [],
+      system: { changes: [] },
+      duration: { value: 10, units: "rounds", expiry: "turnStart" },
+      flags: { [MODULE_ID]: { flEffectTag: "spectral-mark", markedBy: actor.id } }
+    }]);
+  }
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `<p>🗡️ <strong>${targetToken.name}</strong> est désormais <strong>Marqué (Lame Spectrale)</strong> pour <em>Pas du Néant</em> (60 ft max).</p>`
+  });
+}
+
+/**
+ * Néant Niv. 10 : Anneau de Lames Spectrales (+3 CA pour 1 round).
+ */
+export async function activateSpectralBladeRing(actor) {
+  const existing = actor.effects.filter(e => e.getFlag(MODULE_ID, "flEffectTag") === "spectral-ring").map(e => e.id);
+  if (existing.length) await actor.deleteEmbeddedDocuments("ActiveEffect", existing);
+  await actor.createEmbeddedDocuments("ActiveEffect", [{
+    _id: foundry.utils.randomID(),
+    name: "Anneau de Lames Spectrales (+3 CA)",
+    img: "icons/magic/defensive/illusion-evasion-echo-purple.webp",
+    type: "base",
+    statuses: [],
+    system: { changes: [{ key: "system.attributes.ac.bonus", type: "add", value: "3" }] },
+    duration: { value: 1, units: "rounds", expiry: "turnStart" },
+    flags: { [MODULE_ID]: { flEffectTag: "spectral-ring" } }
+  }]);
+}
+
+/**
+ * Virtuose : Active une Stance (Action Bonus), retire la précédente (ou garde 2 Stances sous DT au niv. 14+)
+ * et ajoute/retire dynamiquement les feats liés sur la fiche.
+ */
+export async function activateVirtuoseStance(actor, stanceId, forceSingle = false) {
+  const def = STANCE_DEFS[stanceId];
+  if (!def || !actor?.isOwner) return;
+
+  const state = foundry.utils.deepClone(await getOrInitFielLameState(actor));
+  const level = getActorFielLameLevel(actor);
+  const maxStances = (!forceSingle && state.dtActive && level >= 14) ? 2 : 1;
+
+  let stances = Array.isArray(state.activeStances) ? [...state.activeStances] : (state.activeStance ? [state.activeStance] : []);
+  stances = stances.filter(s => s !== stanceId);
+  stances.push(stanceId);
+  if (stances.length > maxStances) stances = stances.slice(stances.length - maxStances);
+
+  state.activeStances = stances;
+  state.activeStance = stances[stances.length - 1];
+  await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+
+  // Nettoie les effets & feats des stances non actives
+  const keepSet = new Set(stances);
+  const effToRemove = actor.effects
+    .filter(e => {
+      const tag = e.getFlag(MODULE_ID, "flStanceId");
+      return tag && !keepSet.has(tag);
+    })
+    .map(e => e.id);
+  if (effToRemove.length) await actor.deleteEmbeddedDocuments("ActiveEffect", effToRemove);
+
+  const itemsToRemove = actor.items
+    .filter(i => {
+      const tag = i.getFlag(MODULE_ID, "flStanceId");
+      return tag && !keepSet.has(tag);
+    })
+    .map(i => i.id);
+  if (itemsToRemove.length) await actor.deleteEmbeddedDocuments("Item", itemsToRemove);
+
+  // Ajoute l'effet & le feat lié à la nouvelle stance s'ils ne sont pas déjà présents
+  const hasEff = actor.effects.some(e => e.getFlag(MODULE_ID, "flStanceId") === stanceId);
+  if (!hasEff) {
+    await actor.createEmbeddedDocuments("ActiveEffect", [{
+      _id: foundry.utils.randomID(),
+      name: def.name,
+      img: def.img,
+      type: "base",
+      statuses: [],
+      system: { changes: def.changes },
+      flags: { [MODULE_ID]: { flStanceId: stanceId } }
+    }]);
+  }
+
+  const hasFeat = actor.items.some(i => i.getFlag(MODULE_ID, "flStanceId") === stanceId);
+  if (!hasFeat) {
+    const acts = foundry.utils.deepClone(def.activities);
+    if (stanceId === "royalguard" && level >= 14 && acts.actFlStcRygPr001) {
+      acts.actFlStcRygPr001.roll.formula = "2d8 + @abilities.cha.mod";
+    }
+    await actor.createEmbeddedDocuments("Item", [{
+      name: def.featName,
+      type: "feat",
+      img: def.img,
+      flags: { [MODULE_ID]: { flStanceId: stanceId } },
+      system: {
+        description: { value: def.featDesc, chat: "" },
+        requirements: `Voie du Virtuose (${def.name})`,
+        type: { value: "class", subtype: "" },
+        activities: acts
+      }
+    }]);
+  }
+
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `<p>🎭 <strong>${actor.name}</strong> active <strong>${def.name}</strong>${maxStances === 2 ? ` <em>(Maîtrise Quadruple : ${stances.map(s => STANCE_DEFS[s]?.name).join(" + ")})</em>` : ""}.</p>`
+  });
+}
+
+/**
+ * Virtuose : Parade Royale ajoute automatiquement +1 charge à Libération Royale (max 3).
+ */
+export async function addRoyalGuardCharge(actor, amount = 1) {
+  const state = foundry.utils.deepClone(await getOrInitFielLameState(actor));
+  state.royalGuardCharges = Math.min(3, (state.royalGuardCharges ?? 0) + amount);
+  await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+  await syncFeatureUses(actor, "virtuose-liberation", state.royalGuardCharges);
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `<p>🛡️ <strong>Parade Royale :</strong> ${actor.name} stocke <strong>+${amount} charge</strong> pour <em>Libération Royale</em> (${state.royalGuardCharges}/3).</p>`
+  });
+}
+
+/**
+ * Grimoire : Lecture du Grimoire (+2 DT, +3 si un Familier est actif sur la scène).
+ */
+export async function triggerReadGrimoire(actor) {
+  const state = foundry.utils.deepClone(await getOrInitFielLameState(actor));
+  if (state.dtMax <= 0) return;
+  const hasSummonOnScene = (canvas.tokens?.placeables ?? []).some(
+    t => t.actor?.getFlag(MODULE_ID, "summonOwnerId") === actor.id
+  );
+  const gain = hasSummonOnScene ? 3 : 2;
+  state.dtCurrent = Math.min(state.dtMax, (state.dtCurrent ?? 0) + gain);
+  state.actedThisTurn = true;
+  await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+  await syncDevilTriggerItemUses(actor, state);
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `<p>📖 <strong>Lecture du Grimoire :</strong> ${actor.name} génère <strong>+${gain} runes DT</strong> (${state.dtCurrent}/${state.dtMax}).</p>`
+  });
+}
+
+/**
+ * Validation & consommation de 4 runes DT pour les 4 Finishers SSS.
+ */
+export async function consumeSssFinisher(actor, finisherName, extraCallback = null) {
+  const state = foundry.utils.deepClone(await getOrInitFielLameState(actor));
+  if (state.styleRank < 6) {
+    ui.notifications.warn(`${finisherName} requiert le rang SSS !`);
+  }
+  const cost = Math.min(4, state.dtCurrent ?? 0);
+  state.dtCurrent = Math.max(0, (state.dtCurrent ?? 0) - 4);
+  await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+  await syncDevilTriggerItemUses(actor, state);
+  if (typeof extraCallback === "function") await extraCallback(actor, state);
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `<p>👑 <strong>FINISHER SSS — ${finisherName}</strong> (-${cost} runes DT, reste ${state.dtCurrent}/${state.dtMax}) !</p>`
+  });
+}

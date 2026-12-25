@@ -6,7 +6,7 @@
     "_id":  "flVirFeat0000010",
     "system":  {
                    "activities":  {
-                                      "actFlVirArs00001":  {
+                                      "actFlVirArsLgt01":  {
                                                                "damage":  {
                                                                               "parts":  [
                                                                                             {
@@ -16,17 +16,17 @@
                                                                                                            },
                                                                                                 "number":  1,
                                                                                                 "types":  [
-                                                                                                              "fire"
+                                                                                                              "lightning"
                                                                                                           ],
                                                                                                 "bonus":  "",
                                                                                                 "denomination":  8
                                                                                             }
                                                                                         ]
                                                                           },
-                                                               "name":  "Arsenal Infini (+1d8 élémentaire)",
+                                                               "name":  "Arsenal Infini — Foudre (+1d8)",
                                                                "activation":  {
-                                                                                  "condition":  "",
-                                                                                  "value":  1,
+                                                                                  "condition":  "1×/tour",
+                                                                                  "value":  null,
                                                                                   "type":  "special"
                                                                               },
                                                                "type":  "damage",
@@ -46,13 +46,101 @@
                                                                           },
                                                                "range":  {
                                                                              "units":  "ft",
-                                                                             "value":  "5"
+                                                                             "value":  "60"
                                                                          },
-                                                               "_id":  "actFlVirArs00001"
+                                                               "_id":  "actFlVirArsLgt01"
+                                                           },
+                                      "actFlVirArsFrc01":  {
+                                                               "damage":  {
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "number":  1,
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "bonus":  "",
+                                                                                                "denomination":  8
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "name":  "Arsenal Infini — Force (+1d8)",
+                                                               "activation":  {
+                                                                                  "condition":  "1×/tour",
+                                                                                  "value":  null,
+                                                                                  "type":  "special"
+                                                                              },
+                                                               "type":  "damage",
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "ft",
+                                                                             "value":  "60"
+                                                                         },
+                                                               "_id":  "actFlVirArsFrc01"
+                                                           },
+                                      "actFlVirArsFir01":  {
+                                                               "damage":  {
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "number":  1,
+                                                                                                "types":  [
+                                                                                                              "fire"
+                                                                                                          ],
+                                                                                                "bonus":  "",
+                                                                                                "denomination":  8
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "name":  "Arsenal Infini — Feu (+1d8)",
+                                                               "activation":  {
+                                                                                  "condition":  "1×/tour",
+                                                                                  "value":  null,
+                                                                                  "type":  "special"
+                                                                              },
+                                                               "type":  "damage",
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "ft",
+                                                                             "value":  "60"
+                                                                         },
+                                                               "_id":  "actFlVirArsFir01"
                                                            }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eLorsque vous changez de Stance et d\u0027arme dans le même tour, votre première attaque gagne \u003cstrong\u003e+1d8 dégâts élémentaires\u003c/strong\u003e (Feu, Foudre ou Force) et génère +1 rune DT supplémentaire (1×/tour).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eLorsque vous changez de Stance et d\u0027arme dans le même tour, infligez \u003cstrong\u003e+1d8 dégâts élémentaires\u003c/strong\u003e au choix (\u003cstrong\u003eFeu\u003c/strong\u003e, \u003cstrong\u003eFoudre\u003c/strong\u003e ou \u003cstrong\u003eForce\u003c/strong\u003e) et gagnez automatiquement +1 rune DT (1×/tour).\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

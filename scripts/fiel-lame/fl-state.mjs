@@ -15,6 +15,7 @@ import {
   computeTurnEnd
 } from "./fl-engine.mjs";
 import { playStyleRankSound } from "./fl-audio.mjs";
+import { onDevilTriggerTransform, syncFeatureUses } from "./fl-subclasses.mjs";
 
 export const MODULE_ID = "dnd5e-classes-homebrew";
 export const FL_FLAG_KEY = "fielLameState";
@@ -138,6 +139,53 @@ async function removeTaggedEffect(actor, flagTag) {
 }
 
 /**
+ * Applique ou met à jour l'Active Effect v2 correspondant au rang de Style actuel (D → SSS) :
+ * - Bonus de vitesse (B: +5 ft, A/S: +10 ft, SS: +15 ft, SSS: +20 ft)
+ * - Seuil critique 19–20 dès le rang S (flags.dnd5e.weaponCriticalThreshold)
+ * @param {Actor} actor
+ * @param {number} styleRank
+ */
+export async function syncStyleRankEffect(actor, styleRank) {
+  if (!actor?.isOwner) return;
+  const rank = STYLE_RANKS[styleRank] ?? STYLE_RANKS[0];
+
+  if (rank.index === 0) {
+    await removeTaggedEffect(actor, "style-rank");
+    return;
+  }
+
+  const changes = [];
+  if (rank.speedBonus > 0) {
+    changes.push({ key: "system.attributes.movement.walk", type: "add", value: String(rank.speedBonus) });
+  }
+  if (rank.critRange < 20) {
+    changes.push({ key: "flags.dnd5e.weaponCriticalThreshold", type: "downgrade", value: String(rank.critRange) });
+  }
+
+  const iconByRank = {
+    C: "icons/magic/lightning/bolt-blue.webp",
+    B: "icons/skills/melee/blade-tip-energy-green.webp",
+    A: "icons/magic/fire/barrier-wall-flame-ring-yellow.webp",
+    S: "icons/creatures/magical/spirit-fire-orange.webp",
+    SS: "icons/magic/fire/blast-jet-stream-embers-orange.webp",
+    SSS: "icons/magic/control/buff-luck-fortune-rainbow.webp"
+  };
+
+  const parts = [];
+  if (rank.die) parts.push(`+${rank.die} Style`);
+  if (rank.speedBonus > 0) parts.push(`+${rank.speedBonus} ft`);
+  if (rank.critRange < 20) parts.push("Crit 19–20");
+
+  await applyTimedEffect(actor, {
+    flagTag: "style-rank",
+    name: `Style ${rank.letter} — ${rank.name} (${parts.join(", ")})`,
+    img: iconByRank[rank.letter] ?? "icons/magic/fire/barrier-wall-flame-ring-yellow.webp",
+    changes,
+    rounds: 100
+  });
+}
+
+/**
  * Synchronise automatiquement les charges affichées sur l'objet "Devil Trigger (DT)" de la fiche
  * avec `state.dtCurrent / state.dtMax` (respecte la règle dnd5e 6.x : muter `system.uses.spent`).
  * @param {Actor} actor
@@ -164,6 +212,12 @@ export async function registerStyledAttack(actor, weaponId, actionType = "weapon
   const res = computeStyledAttack(state, { weaponId, weaponName, actionType, isCrit });
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, res.nextState);
   await syncDevilTriggerItemUses(actor, res.nextState);
+  if (res.nextState.selectedPath === "neant") {
+    await syncFeatureUses(actor, "neant-concentration", res.nextState.concentration ?? 0);
+  }
+  if (res.styleDelta !== 0) {
+    await syncStyleRankEffect(actor, res.nextState.styleRank);
+  }
 
   // Annonceur sonore multijoueur lors d'une montée de rang
   if (res.styleDelta > 0) {
@@ -206,6 +260,9 @@ export async function triggerTaunt(actor, enemyCount = 1) {
   const res = computeTaunt(state, enemyCount);
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, res.nextState);
   await syncDevilTriggerItemUses(actor, res.nextState);
+  if (res.styleGain > 0) {
+    await syncStyleRankEffect(actor, res.nextState.styleRank);
+  }
 
   if (res.styleGain > 0) {
     playStyleRankSound(res.nextState.styleRank);
@@ -251,6 +308,7 @@ export async function toggleDevilTrigger(actor) {
     next.dtActive = false;
     await actor.setFlag(MODULE_ID, FL_FLAG_KEY, next);
     await removeTaggedEffect(actor, "devil-trigger");
+    await onDevilTriggerTransform(actor, false);
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor }),
       content: `<p>🔥 <strong>${actor.name}</strong> coupe son <strong>Devil Trigger</strong> (${next.dtCurrent}/${next.dtMax} runes conservées).</p>`
@@ -268,7 +326,7 @@ export async function toggleDevilTrigger(actor) {
 
   await applyTimedEffect(actor, {
     flagTag: "devil-trigger",
-    name: "Devil Trigger",
+    name: "Devil Trigger (Transformation)",
     img: "icons/creatures/magical/spirit-fire-orange.webp",
     changes: [
       { key: "system.attributes.movement.walk", type: "add", value: "10" },
@@ -277,6 +335,7 @@ export async function toggleDevilTrigger(actor) {
     ],
     rounds: 10
   });
+  await onDevilTriggerTransform(actor, true);
 
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
@@ -359,6 +418,7 @@ export async function handleFielLameCombatStart(actor) {
 
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
   await syncDevilTriggerItemUses(actor, state);
+  await syncStyleRankEffect(actor, state.styleRank);
 }
 
 export async function handleFielLameTurnStart(actor) {
@@ -368,6 +428,9 @@ export async function handleFielLameTurnStart(actor) {
   const { nextState, healed, dtEnded, sdtEndedWithBacklash } = computeTurnStart(state, regen);
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, nextState);
   await syncDevilTriggerItemUses(actor, nextState);
+  if (sdtEndedWithBacklash) {
+    await syncStyleRankEffect(actor, nextState.styleRank);
+  }
 
   if (healed > 0 && actor.isOwner) {
     const hp = actor.system?.attributes?.hp;
@@ -377,10 +440,12 @@ export async function handleFielLameTurnStart(actor) {
   }
   if (dtEnded) {
     await removeTaggedEffect(actor, "devil-trigger");
+    await onDevilTriggerTransform(actor, false);
     ui?.notifications?.info(`🔥 ${actor.name} : Devil Trigger désactivé (runes insuffisantes).`);
   }
   if (sdtEndedWithBacklash) {
     await removeTaggedEffect(actor, "sin-devil-trigger");
+    await onDevilTriggerTransform(actor, false);
     ui?.notifications?.warn(`💀 ${actor.name} : Contrecoup Sin Devil Trigger (Style D, DT 0).`);
   }
 }
@@ -391,6 +456,7 @@ export async function handleFielLameTurnEnd(actor) {
   const { nextState, decayed, rankInfo } = computeTurnEnd(state);
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, nextState);
   if (decayed) {
+    await syncStyleRankEffect(actor, nextState.styleRank);
     if (nextState.styleRank === 0) playStyleRankSound("D");
     ui?.notifications?.info(`📉 ${actor.name} n'a ni attaqué ni provoqué : Style descend à ${rankInfo.letter}.`);
   }
@@ -416,6 +482,12 @@ export async function handleFielLameDamageTaken(actor, damageAmount) {
   const res = computeDamageTaken(state, damageAmount, conSaveSucceeded);
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, res.nextState);
   await syncDevilTriggerItemUses(actor, res.nextState);
+  if (res.nextState.selectedPath === "neant") {
+    await syncFeatureUses(actor, "neant-concentration", res.nextState.concentration ?? 0);
+  }
+  if (res.styleDrop > 0) {
+    await syncStyleRankEffect(actor, res.nextState.styleRank);
+  }
   if (res.styleDrop > 0 && res.nextState.styleRank === 0) {
     playStyleRankSound("D");
   }
@@ -445,10 +517,14 @@ export async function handleFielLameRest(actor, isLongRest) {
     state.dtActive = false;
     state.sdtTurnsRemaining = 0;
     state.concentration = 0;
-    // Repos long : regagne automatiquement 2 charges de DT (ex. 2/10)
+    // Repos long : 2 charges de DT (ex. 2/10)
     state.dtCurrent = state.dtMax > 0 ? Math.min(state.dtMax, 2) : 0;
     await removeTaggedEffect(actor, "devil-trigger");
     await removeTaggedEffect(actor, "sin-devil-trigger");
+    await removeTaggedEffect(actor, "style-rank");
+  } else {
+    // Repos court : récupère +2 charges de DT (plafonné à dtMax)
+    state.dtCurrent = state.dtMax > 0 ? Math.min(state.dtMax, (state.dtCurrent ?? 0) + 2) : 0;
   }
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
   await syncDevilTriggerItemUses(actor, state);

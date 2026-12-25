@@ -47,10 +47,11 @@ jobs:
 
       - name: Compile Foundry VTT LevelDB Compendium Packs
         run: |
-          node tools/compile-pack.mjs src/packs/classes packs/classes
-          node tools/compile-pack.mjs src/packs/subclasses packs/subclasses
-          node tools/compile-pack.mjs src/packs/class-features packs/class-features
-          node tools/compile-pack.mjs src/packs/jokers packs/jokers
+          node tools/compile-pack.mjs src/packs/classes packs/classes Item
+          node tools/compile-pack.mjs src/packs/subclasses packs/subclasses Item
+          node tools/compile-pack.mjs src/packs/class-features packs/class-features Item
+          node tools/compile-pack.mjs src/packs/jokers packs/jokers Item
+          node tools/compile-pack.mjs src/packs/summons packs/summons Actor
 
       - name: Prepare module.json for release
         run: |

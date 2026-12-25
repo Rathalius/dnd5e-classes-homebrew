@@ -1,0 +1,113 @@
+{
+    "name":  "Surcharge (Exceed)",
+    "effects":  [
+
+                ],
+    "_id":  "flCatFeat000003b",
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003ePar une \u003cstrong\u003eAction bonus\u003c/strong\u003e, chargez \u003cstrong\u003e+1 niveau d\u0027Exceed\u003c/strong\u003e (max 3 charges visibles). Lorsque vous touchez avec une arme, déchargez 1 à 3 niveaux d\u0027Exceed pour infliger \u003cstrong\u003e+1d6 dégâts de Feu par charge\u003c/strong\u003e (max +3d6).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "uses":  {
+                                "spent":  3,
+                                "recovery":  [
+
+                                             ],
+                                "max":  "3"
+                            },
+                   "requirements":  "Voie du Catalyseur 3",
+                   "activities":  {
+                                      "actFlCatExc00001":  {
+                                                               "damage":  {
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "bonus":  "",
+                                                                                                "types":  [
+                                                                                                              "fire"
+                                                                                                          ],
+                                                                                                "number":  1,
+                                                                                                "custom":  {
+                                                                                                               "formula":  "",
+                                                                                                               "enabled":  false
+                                                                                                           },
+                                                                                                "scaling":  {
+                                                                                                                "number":  1,
+                                                                                                                "mode":  "whole",
+                                                                                                                "formula":  ""
+                                                                                                            },
+                                                                                                "denomination":  6
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "name":  "Décharger Exceed (+1d6 Feu / charge)",
+                                                               "activation":  {
+                                                                                  "condition":  "Sur touche d\u0027arme",
+                                                                                  "value":  null,
+                                                                                  "type":  "special"
+                                                                              },
+                                                               "type":  "damage",
+                                                               "consumption":  {
+                                                                                   "targets":  [
+                                                                                                   {
+                                                                                                       "scaling":  {
+                                                                                                                       "formula":  "",
+                                                                                                                       "mode":  "amount"
+                                                                                                                   },
+                                                                                                       "value":  "1",
+                                                                                                       "target":  "",
+                                                                                                       "type":  "itemUses"
+                                                                                                   }
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  true,
+                                                                                                   "max":  "3"
+                                                                                               }
+                                                                               },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          },
+                                                               "range":  {
+                                                                             "units":  "ft",
+                                                                             "value":  "5"
+                                                                         },
+                                                               "_id":  "actFlCatExc00001"
+                                                           },
+                                      "actFlCatExcChg01":  {
+                                                               "roll":  {
+                                                                            "formula":  "",
+                                                                            "name":  "",
+                                                                            "prompt":  false,
+                                                                            "visible":  false
+                                                                        },
+                                                               "name":  "Charger Exceed (+1 charge)",
+                                                               "_id":  "actFlCatExcChg01",
+                                                               "consumption":  {
+                                                                                   "targets":  {
+
+                                                                                               },
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "type":  "utility",
+                                                               "activation":  {
+                                                                                  "condition":  "",
+                                                                                  "value":  1,
+                                                                                  "type":  "bonus"
+                                                                              }
+                                                           }
+                                  },
+                   "identifier":  "catalyseur-exceed"
+               },
+    "type":  "feat",
+    "img":  "icons/magic/fire/barrier-wall-flame-ring-yellow.webp",
+    "folder":  "fldFlCata0000001"
+}

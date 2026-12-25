@@ -20,6 +20,7 @@ import {
 } from "./fl-state.mjs";
 import { getFielLameProgression } from "./fl-engine.mjs";
 import { playStyleRankSound } from "./fl-audio.mjs";
+import { activateVirtuoseStance, triggerReadGrimoire } from "./fl-subclasses.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
@@ -257,9 +258,7 @@ export class FielLameDTHUD extends HandlebarsApplicationMixin(ApplicationV2) {
   static async #onSetStance(_event, target) {
     const stance = target.dataset.stance;
     if (!stance) return;
-    const state = foundry.utils.deepClone(await getOrInitFielLameState(this.actor));
-    state.activeStance = stance;
-    await this.actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+    await activateVirtuoseStance(this.actor, stance);
     this.render({ force: false });
   }
 
@@ -274,16 +273,7 @@ export class FielLameDTHUD extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #onReadGrimoire() {
-    const state = foundry.utils.deepClone(await getOrInitFielLameState(this.actor));
-    if (state.dtMax <= 0) return;
-    state.dtCurrent = Math.min(state.dtMax, state.dtCurrent + 2);
-    state.actedThisTurn = true;
-    await this.actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
-    await syncDevilTriggerItemUses(this.actor, state);
-    await ChatMessage.create({
-      speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-      content: `<p>📖 <strong>${this.actor.name}</strong> lit le Grimoire : <strong>+2 Runes de DT</strong> (${state.dtCurrent}/${state.dtMax}).</p>`
-    });
+    await triggerReadGrimoire(this.actor);
     this.render({ force: false });
   }
 

@@ -1,78 +1,32 @@
 {
-    "name":  "Jauge de Concentration \u0026 Lames Spectrales",
+    "name":  "Jauge de Concentration",
     "effects":  [
 
                 ],
     "_id":  "flNeaFeat0000003",
     "system":  {
-                   "activities":  {
-                                      "actFlNeaLam00001":  {
-                                                               "target":  {
-                                                                              "affects":  {
-                                                                                              "count":  "1",
-                                                                                              "type":  "creatures"
-                                                                                          }
-                                                                          },
-                                                               "range":  {
-                                                                             "units":  "ft",
-                                                                             "value":  "60"
-                                                                         },
-                                                               "type":  "attack",
-                                                               "activation":  {
-                                                                                  "condition":  "",
-                                                                                  "value":  1,
-                                                                                  "type":  "bonus"
-                                                                              },
-                                                               "attack":  {
-                                                                              "type":  {
-                                                                                           "classification":  "spell",
-                                                                                           "value":  "ranged"
-                                                                                       },
-                                                                              "ability":  "cha",
-                                                                              "bonus":  "",
-                                                                              "flat":  false
-                                                                          },
-                                                               "name":  "Lames Spectrales (1 DT)",
-                                                               "damage":  {
-                                                                              "includeBase":  false,
-                                                                              "parts":  [
-                                                                                            {
-                                                                                                "custom":  {
-                                                                                                               "formula":  "",
-                                                                                                               "enabled":  false
-                                                                                                           },
-                                                                                                "number":  1,
-                                                                                                "types":  [
-                                                                                                              "force"
-                                                                                                          ],
-                                                                                                "bonus":  "",
-                                                                                                "denomination":  6
-                                                                                            }
-                                                                                        ]
-                                                                          },
-                                                               "_id":  "actFlNeaLam00001",
-                                                               "consumption":  {
-                                                                                   "targets":  [
-
-                                                                                               ],
-                                                                                   "scaling":  {
-                                                                                                   "allowed":  false
-                                                                                               }
-                                                                               }
-                                                           }
-                                  },
                    "description":  {
-                                       "value":  "\u003cp\u003eVotre \u003cstrong\u003eConcentration (0–3)\u003c/strong\u003e monte de +1 à chaque tour où vous touchez sans rater ni subir de dégâts (et baisse de -1 si vous ratez ou subissez des dégâts). À Concentration 2+, votre portée de mêlée augmente de +5 ft. \u003cstrong\u003eLames Spectrales (Action Bonus, 1 DT) :\u003c/strong\u003e lancez 2 lames d\u0027énergie à 60 ft (1d6 Force chacune, marque la cible pour téléportation).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eVotre \u003cstrong\u003eConcentration (0–3 charges visibles)\u003c/strong\u003e augmente automatiquement de \u003cstrong\u003e+1\u003c/strong\u003e lorsque vous touchez avec une attaque et diminue de \u003cstrong\u003e-1\u003c/strong\u003e lorsque vous subissez des dégâts. À Concentration 2+, votre portée de mêlée augmente de +5 ft ; à Concentration 3, \u003cem\u003eEntaille Dimensionnelle\u003c/em\u003e est amplifiée et \u003cem\u003eJugement Final\u003c/em\u003e est débloqué.\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {
                                 "value":  "class",
                                 "subtype":  ""
                             },
+                   "uses":  {
+                                "spent":  3,
+                                "recovery":  [
+
+                                             ],
+                                "max":  "3"
+                            },
                    "requirements":  "Voie du Néant 3",
+                   "activities":  {
+
+                                  },
                    "identifier":  "neant-concentration"
                },
     "type":  "feat",
-    "img":  "icons/magic/fire/dagger-rune-enchant-blue-gray.webp",
+    "img":  "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
     "folder":  "fldFlNean0000001"
 }

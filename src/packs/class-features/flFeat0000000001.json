@@ -1,7 +1,137 @@
 {
     "name":  "Jauge de Style (D → SSS)",
     "effects":  [
+                    {
+                        "statuses":  [
 
+                                     ],
+                        "transfer":  true,
+                        "name":  "Style C — Crazy (+1d4 Style)",
+                        "type":  "base",
+                        "disabled":  true,
+                        "img":  "icons/magic/lightning/bolt-blue.webp",
+                        "system":  {
+                                       "changes":  [
+
+                                                   ]
+                                   },
+                        "_id":  "effFlStyleRank0C"
+                    },
+                    {
+                        "statuses":  [
+
+                                     ],
+                        "transfer":  true,
+                        "name":  "Style B — Badass (+5 ft, +1d6 Style)",
+                        "type":  "base",
+                        "disabled":  true,
+                        "img":  "icons/skills/melee/blade-tip-energy-green.webp",
+                        "system":  {
+                                       "changes":  [
+                                                       {
+                                                           "key":  "system.attributes.movement.walk",
+                                                           "value":  "5",
+                                                           "type":  "add"
+                                                       }
+                                                   ]
+                                   },
+                        "_id":  "effFlStyleRank0B"
+                    },
+                    {
+                        "statuses":  [
+
+                                     ],
+                        "transfer":  true,
+                        "name":  "Style A — Apocalyptic (+10 ft, +1d8 Style)",
+                        "type":  "base",
+                        "disabled":  true,
+                        "img":  "icons/magic/fire/barrier-wall-flame-ring-yellow.webp",
+                        "system":  {
+                                       "changes":  [
+                                                       {
+                                                           "key":  "system.attributes.movement.walk",
+                                                           "value":  "10",
+                                                           "type":  "add"
+                                                       }
+                                                   ]
+                                   },
+                        "_id":  "effFlStyleRank0A"
+                    },
+                    {
+                        "statuses":  [
+
+                                     ],
+                        "transfer":  true,
+                        "name":  "Style S — Savage (+10 ft, Crit 19–20, +1d10)",
+                        "type":  "base",
+                        "disabled":  true,
+                        "img":  "icons/creatures/magical/spirit-fire-orange.webp",
+                        "system":  {
+                                       "changes":  [
+                                                       {
+                                                           "key":  "system.attributes.movement.walk",
+                                                           "value":  "10",
+                                                           "type":  "add"
+                                                       },
+                                                       {
+                                                           "key":  "flags.dnd5e.weaponCriticalThreshold",
+                                                           "value":  "19",
+                                                           "type":  "downgrade"
+                                                       }
+                                                   ]
+                                   },
+                        "_id":  "effFlStyleRank0S"
+                    },
+                    {
+                        "statuses":  [
+
+                                     ],
+                        "transfer":  true,
+                        "name":  "Style SS — Sick Skills (+15 ft, Crit 19–20, +1d12)",
+                        "type":  "base",
+                        "disabled":  true,
+                        "img":  "icons/magic/fire/blast-jet-stream-embers-orange.webp",
+                        "system":  {
+                                       "changes":  [
+                                                       {
+                                                           "key":  "system.attributes.movement.walk",
+                                                           "value":  "15",
+                                                           "type":  "add"
+                                                       },
+                                                       {
+                                                           "key":  "flags.dnd5e.weaponCriticalThreshold",
+                                                           "value":  "19",
+                                                           "type":  "downgrade"
+                                                       }
+                                                   ]
+                                   },
+                        "_id":  "effFlStyleRankSS"
+                    },
+                    {
+                        "statuses":  [
+
+                                     ],
+                        "transfer":  true,
+                        "name":  "Style SSS — Smokin\u0027 Sexy Style (+20 ft, Crit 19–20, +2d6)",
+                        "type":  "base",
+                        "disabled":  true,
+                        "img":  "icons/magic/control/buff-luck-fortune-rainbow.webp",
+                        "system":  {
+                                       "changes":  [
+                                                       {
+                                                           "key":  "system.attributes.movement.walk",
+                                                           "value":  "20",
+                                                           "type":  "add"
+                                                       },
+                                                       {
+                                                           "key":  "flags.dnd5e.weaponCriticalThreshold",
+                                                           "value":  "19",
+                                                           "type":  "downgrade"
+                                                       }
+                                                   ]
+                                   },
+                        "_id":  "effFlStyleRnkSSS"
+                    }
                 ],
     "_id":  "flFeat0000000001",
     "system":  {
@@ -76,7 +206,7 @@
                                                            }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eVous démarrez chaque combat au rang \u003cstrong\u003eD\u003c/strong\u003e. Réussir une attaque avec une \u003cstrong\u003earme ou technique différente\u003c/strong\u003e de la précédente augmente votre Style de \u003cstrong\u003e+1 rang\u003c/strong\u003e (anti-spam : répéter la même arme accorde +0). Subir des dégâts fait chuter de \u003cstrong\u003e-2 rangs\u003c/strong\u003e (\u003cstrong\u003e-1\u003c/strong\u003e sur JS CON DD 10 ou moitié des dégâts). Finir votre tour sans attaquer ni provoquer fait chuter de \u003cstrong\u003e-1 rang\u003c/strong\u003e. Cliquez sur \u003cem\u003eUtiliser\u003c/em\u003e pour ouvrir le HUD Fiel-Lame.\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eVous démarrez chaque combat au rang \u003cstrong\u003eD\u003c/strong\u003e. Réussir une attaque avec une \u003cstrong\u003earme ou technique différente\u003c/strong\u003e de la précédente augmente votre Style de \u003cstrong\u003e+1 rang\u003c/strong\u003e (anti-spam : répéter la même arme accorde +0). Subir des dégâts fait chuter de \u003cstrong\u003e-2 rangs\u003c/strong\u003e (\u003cstrong\u003e-1\u003c/strong\u003e sur JS CON DD 10 ou moitié des dégâts). Finir votre tour sans attaquer ni provoquer fait chuter de \u003cstrong\u003e-1 rang\u003c/strong\u003e. Cliquez sur \u003cem\u003eUtiliser\u003c/em\u003e pour ouvrir le HUD Fiel-Lame.\u003c/p\u003e\n\u003ch3\u003eTable des Rangs de Style\u003c/h3\u003e\n\u003ctable\u003e\n  \u003cthead\u003e\n    \u003ctr\u003e\n      \u003cth\u003eRang\u003c/th\u003e\n      \u003cth\u003eNom\u003c/th\u003e\n      \u003cth\u003eDé de Style (1×/tour)\u003c/th\u003e\n      \u003cth\u003eVitesse\u003c/th\u003e\n      \u003cth\u003eSeuil Crit\u003c/th\u003e\n      \u003cth\u003eGain DT\u003c/th\u003e\n      \u003cth\u003ePalier\u003c/th\u003e\n    \u003c/tr\u003e\n  \u003c/thead\u003e\n  \u003ctbody\u003e\n    \u003ctr\u003e\u003ctd\u003e\u003cstrong\u003eD\u003c/strong\u003e\u003c/td\u003e\u003ctd\u003eDismal\u003c/td\u003e\u003ctd\u003e—\u003c/td\u003e\u003ctd\u003e+0 ft\u003c/td\u003e\u003ctd\u003e20\u003c/td\u003e\u003ctd\u003e+1\u003c/td\u003e\u003ctd\u003eDépart\u003c/td\u003e\u003c/tr\u003e\n    \u003ctr\u003e\u003ctd\u003e\u003cstrong\u003eC\u003c/strong\u003e\u003c/td\u003e\u003ctd\u003eCrazy\u003c/td\u003e\u003ctd\u003e+1d4\u003c/td\u003e\u003ctd\u003e+0 ft\u003c/td\u003e\u003ctd\u003e20\u003c/td\u003e\u003ctd\u003e+1\u003c/td\u003e\u003ctd\u003eNiv. 1+\u003c/td\u003e\u003c/tr\u003e\n    \u003ctr\u003e\u003ctd\u003e\u003cstrong\u003eB\u003c/strong\u003e\u003c/td\u003e\u003ctd\u003eBadass\u003c/td\u003e\u003ctd\u003e+1d6\u003c/td\u003e\u003ctd\u003e+5 ft\u003c/td\u003e\u003ctd\u003e20\u003c/td\u003e\u003ctd\u003e+1\u003c/td\u003e\u003ctd\u003ePlafond Niv. 1–4\u003c/td\u003e\u003c/tr\u003e\n    \u003ctr\u003e\u003ctd\u003e\u003cstrong\u003eA\u003c/strong\u003e\u003c/td\u003e\u003ctd\u003eApocalyptic\u003c/td\u003e\u003ctd\u003e+1d8\u003c/td\u003e\u003ctd\u003e+10 ft\u003c/td\u003e\u003ctd\u003e20\u003c/td\u003e\u003ctd\u003e+2\u003c/td\u003e\u003ctd\u003eNiv. 5+\u003c/td\u003e\u003c/tr\u003e\n    \u003ctr\u003e\u003ctd\u003e\u003cstrong\u003eS\u003c/strong\u003e\u003c/td\u003e\u003ctd\u003eSavage\u003c/td\u003e\u003ctd\u003e+1d10\u003c/td\u003e\u003ctd\u003e+10 ft\u003c/td\u003e\u003ctd\u003e19–20\u003c/td\u003e\u003ctd\u003e+2\u003c/td\u003e\u003ctd\u003ePlafond Niv. 5–10\u003c/td\u003e\u003c/tr\u003e\n    \u003ctr\u003e\u003ctd\u003e\u003cstrong\u003eSS\u003c/strong\u003e\u003c/td\u003e\u003ctd\u003eSick Skills\u003c/td\u003e\u003ctd\u003e+1d12\u003c/td\u003e\u003ctd\u003e+15 ft\u003c/td\u003e\u003ctd\u003e19–20\u003c/td\u003e\u003ctd\u003e+3\u003c/td\u003e\u003ctd\u003ePlafond Niv. 11–16\u003c/td\u003e\u003c/tr\u003e\n    \u003ctr\u003e\u003ctd\u003e\u003cstrong\u003eSSS\u003c/strong\u003e\u003c/td\u003e\u003ctd\u003eSmokin\u0027 Sexy Style\u003c/td\u003e\u003ctd\u003e+2d6\u003c/td\u003e\u003ctd\u003e+20 ft\u003c/td\u003e\u003ctd\u003e19–20\u003c/td\u003e\u003ctd\u003e+3\u003c/td\u003e\u003ctd\u003ePlafond Niv. 17–20 + Finishers\u003c/td\u003e\u003c/tr\u003e\n  \u003c/tbody\u003e\n\u003c/table\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

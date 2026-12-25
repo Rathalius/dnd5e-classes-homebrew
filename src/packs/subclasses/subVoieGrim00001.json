@@ -28,12 +28,16 @@
                                                                                {
                                                                                    "optional":  false,
                                                                                    "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flGriFeat0000003"
+                                                                               },
+                                                                               {
+                                                                                   "optional":  false,
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.flGriFeat000003b"
                                                                                }
                                                                            ]
                                                              },
                                            "level":  3,
                                            "type":  "ItemGrant",
-                                           "title":  "Familiers d\u0027Ombre \u0026 Checkmate"
+                                           "title":  "Familiers d\u0027Ombre \u0026 Échec et Mat (Checkmate)"
                                        },
                                        {
                                            "value":  {
