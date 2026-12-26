@@ -93,6 +93,28 @@
                                  },
                       "type":  "weapon",
                       "img":  "icons/magic/lightning/bolt-forked-blue-yellow.webp"
+                  },
+                  {
+                      "_id":  "itmFlGriLien0001",
+                      "name":  "Lien du Grimoire",
+                      "type":  "feat",
+                      "img":  "icons/sundries/gaming/card-astronomy-pink.webp",
+                      "effects":  [
+
+                                  ],
+                      "system":  {
+                                     "description":  {
+                                                         "value":  "\u003cp\u003e\u003cstrong\u003eSans ordre :\u003c/strong\u003e le familier peut se déplacer et prend uniquement l\u0027action \u003cem\u003eEsquiver (Dodge)\u003c/em\u003e.\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eSur Action Bonus du maître :\u003c/strong\u003e peut \u003cem\u003eAttaquer\u003c/em\u003e, \u003cem\u003eAider (Help)\u003c/em\u003e, \u003cem\u003eFoncer (Dash)\u003c/em\u003e ou \u003cem\u003eDésengager (Disengage)\u003c/em\u003e.\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eMaître Incapacité :\u003c/strong\u003e agit de façon autonome pour protéger son maître (sans faire monter la Jauge de Style).\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eContrecoup (0 PV) :\u003c/strong\u003e si ce familier tombe à 0 PV, la Jauge de Style du maître retombe immédiatement en \u003cstrong\u003eD (Dismal)\u003c/strong\u003e.\u003c/p\u003e",
+                                                         "chat":  ""
+                                                     },
+                                     "type":  {
+                                                  "value":  "monster",
+                                                  "subtype":  ""
+                                              },
+                                     "activities":  {
+
+                                                    }
+                                 }
                   }
               ],
     "prototypeToken":  {
@@ -121,7 +143,11 @@
                                                  "formula":  "",
                                                  "value":  10,
                                                  "max":  10
-                                             }
+                                             },
+                                      "senses":  {
+                                                     "darkvision":  60,
+                                                     "units":  "ft"
+                                                 }
                                   },
                    "details":  {
                                    "type":  {
@@ -134,7 +160,34 @@
                                                  }
                                },
                    "traits":  {
-                                  "size":  "sm"
+                                  "size":  "sm",
+                                  "dr":  {
+                                             "value":  [
+                                                           "lightning"
+                                                       ],
+                                             "bypasses":  [
+
+                                                          ],
+                                             "custom":  ""
+                                         },
+                                  "di":  {
+                                             "value":  [
+                                                           "poison"
+                                                       ],
+                                             "bypasses":  [
+
+                                                          ],
+                                             "custom":  ""
+                                         },
+                                  "ci":  {
+                                             "value":  [
+                                                           "charmed",
+                                                           "exhaustion",
+                                                           "frightened",
+                                                           "poisoned"
+                                                       ],
+                                             "custom":  ""
+                                         }
                               },
                    "abilities":  {
                                      "dex":  {

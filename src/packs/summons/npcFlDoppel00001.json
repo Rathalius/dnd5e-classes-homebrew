@@ -121,7 +121,11 @@
                                                  "formula":  "",
                                                  "value":  76,
                                                  "max":  76
-                                             }
+                                             },
+                                      "senses":  {
+                                                     "darkvision":  60,
+                                                     "units":  "ft"
+                                                 }
                                   },
                    "details":  {
                                    "type":  {
@@ -134,7 +138,35 @@
                                                  }
                                },
                    "traits":  {
-                                  "size":  "med"
+                                  "size":  "med",
+                                  "dr":  {
+                                             "value":  [
+                                                           "force",
+                                                           "necrotic"
+                                                       ],
+                                             "bypasses":  [
+
+                                                          ],
+                                             "custom":  ""
+                                         },
+                                  "di":  {
+                                             "value":  [
+                                                           "poison"
+                                                       ],
+                                             "bypasses":  [
+
+                                                          ],
+                                             "custom":  ""
+                                         },
+                                  "ci":  {
+                                             "value":  [
+                                                           "charmed",
+                                                           "exhaustion",
+                                                           "frightened",
+                                                           "poisoned"
+                                                       ],
+                                             "custom":  ""
+                                         }
                               },
                    "abilities":  {
                                      "dex":  {

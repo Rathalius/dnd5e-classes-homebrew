@@ -444,6 +444,8 @@ export async function summonFielLameCreature(actor, npcId) {
 
   const hpMax = hpTable[npcId] ?? 20 + 4 * level;
   const acFlat = acTable[npcId] ?? 12 + pb;
+  const crByPb = { 2: 0, 3: 5, 4: 9, 5: 13, 6: 17 };
+  const targetCr = crByPb[pb] ?? 0;
   const isGrimoireFamiliar = npcId === "npcFlOmbre000001" || npcId === "npcFlFoudre00001";
   const famDie = getFamiliarDieFaces(level);
 
@@ -454,6 +456,7 @@ export async function summonFielLameCreature(actor, npcId) {
   actorData.system.attributes.hp.max = hpMax;
   actorData.system.attributes.ac.flat = acFlat;
   actorData.system.abilities.cha.value = chaVal;
+  actorData.system.details.cr = targetCr;
   if (isGrimoireFamiliar && Array.isArray(actorData.items)) {
     for (const itm of actorData.items) {
       if (itm.type !== "weapon") continue;
@@ -486,10 +489,72 @@ export async function summonFielLameCreature(actor, npcId) {
     setTimeout(() => syncGrimoirePromotionOnSummons(actor, true), 250);
   }
 
+  const dieInfo = isGrimoireFamiliar ? `, Dégâts <strong>1d${famDie} + CHA</strong>` : "";
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
-    content: `<p>✨ <strong>${actor.name}</strong> invoque <strong>${spawnedActor.name}</strong> (PV <strong>${hpMax}</strong>, CA <strong>${acFlat}</strong>, scalé Niv. ${level}).</p>`
+    content: `<p>✨ <strong>${actor.name}</strong> invoque <strong>${spawnedActor.name}</strong> (PV <strong>${hpMax}</strong>, CA <strong>${acFlat}</strong>, BM <strong>+${pb}</strong>${dieInfo} — scalé Niv. ${level}).</p>`
   });
+}
+
+/**
+ * Re-scale automatiquement toutes les invocations existantes d'un Fiel-Lame lorsqu'il monte de niveau
+ * ou change de Charisme (PV max, CA, CHA, BM via CR, et dé de dégâts 1d6/1d8/1d10/1d12).
+ */
+export async function syncOwnedSummonsScaling(ownerActor) {
+  if (!ownerActor?.isOwner) return;
+  const level = getActorFielLameLevel(ownerActor);
+  const pb = ownerActor.system?.attributes?.prof ?? Math.ceil(level / 4) + 1;
+  const chaVal = ownerActor.system?.abilities?.cha?.value ?? 16;
+  const crByPb = { 2: 0, 3: 5, 4: 9, 5: 13, 6: 17 };
+  const targetCr = crByPb[pb] ?? 0;
+  const famDie = getFamiliarDieFaces(level);
+
+  const hpTable = {
+    npcFlOmbre000001: 5 + 3 * level,
+    npcFlFoudre00001: 4 + 2 * level,
+    npcFlCauchm00001: 30 + 5 * level,
+    npcFlDoppel00001: 20 + 4 * level
+  };
+  const acTable = {
+    npcFlOmbre000001: 12 + pb,
+    npcFlFoudre00001: 12 + pb,
+    npcFlCauchm00001: 14 + pb,
+    npcFlDoppel00001: 13 + pb
+  };
+
+  for (const a of game.actors ?? []) {
+    if (!a.isOwner || a.getFlag(MODULE_ID, "summonOwnerId") !== ownerActor.id) continue;
+    const kind = a.getFlag(MODULE_ID, "summonKind");
+    if (!hpTable[kind]) continue;
+
+    const hpMax = hpTable[kind];
+    const acFlat = acTable[kind];
+    await a.update({
+      "system.attributes.hp.max": hpMax,
+      "system.attributes.hp.value": Math.min(a.system?.attributes?.hp?.value ?? hpMax, hpMax),
+      "system.attributes.ac.flat": acFlat,
+      "system.abilities.cha.value": chaVal,
+      "system.details.cr": targetCr
+    });
+
+    if (kind === "npcFlOmbre000001" || kind === "npcFlFoudre00001") {
+      for (const itm of a.items.filter(i => i.type === "weapon")) {
+        const curDenom = itm.system?.damage?.base?.denomination;
+        if (curDenom !== famDie) {
+          await itm.update({
+            "system.damage.base.denomination": famDie,
+            "system.activities.actSumAtk0000001.damage.parts": [{
+              number: 1,
+              denomination: famDie,
+              bonus: "@abilities.cha.mod",
+              types: [kind === "npcFlOmbre000001" ? "slashing" : "lightning"],
+              custom: { enabled: false, formula: "" }
+            }]
+          });
+        }
+      }
+    }
+  }
 }
 
 /**

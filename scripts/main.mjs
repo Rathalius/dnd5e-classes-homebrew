@@ -56,7 +56,8 @@ import {
   consumeSssFinisher,
   consumeDtRunes,
   syncFeatureUses,
-  handleFamiliarDestroyed
+  handleFamiliarDestroyed,
+  syncOwnedSummonsScaling
 } from "./fiel-lame/fl-subclasses.mjs";
 import {
   registerFielLameAudioSettings,
@@ -802,17 +803,28 @@ Hooks.on("updateActor", async (actor, changes, options, userId) => {
   if (foundry.utils.hasProperty(changes, "system.attributes.hp.value")) {
     refreshGrimoireCheckmateIndicators();
   }
+
+  if (game.user.id === userId && hasFielLameClass(actor) && foundry.utils.hasProperty(changes, "system.abilities.cha.value")) {
+    await syncOwnedSummonsScaling(actor);
+  }
 });
 
 /**
  * Synchronisation bidirectionnelle : si le joueur/MJ modifie manuellement les charges sur la fiche
  * (Concentration, Exceed, Libération Royale, Devil Trigger), met à jour le HUD & l'overlay immédiatement.
+ * Re-scale aussi automatiquement les invocations si le niveau de classe Fiel-Lame change.
  */
 Hooks.on("updateItem", async (item, changes, _options, userId) => {
   if (game.user.id !== userId) return;
-  if (!foundry.utils.hasProperty(changes, "system.uses.spent")) return;
   const actor = item?.parent;
   if (!actor || actor.documentName !== "Actor" || !actor.isOwner || !hasFielLameClass(actor)) return;
+
+  if (item.type === "class" && foundry.utils.hasProperty(changes, "system.levels")) {
+    await syncOwnedSummonsScaling(actor);
+    return;
+  }
+
+  if (!foundry.utils.hasProperty(changes, "system.uses.spent")) return;
 
   const id = item.system?.identifier ?? "";
   const name = item.name ?? "";
