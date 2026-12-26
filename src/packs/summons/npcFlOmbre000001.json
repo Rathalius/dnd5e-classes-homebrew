@@ -55,6 +55,7 @@
                                                                                             },
                                                                                  "range":  {
                                                                                                "units":  "ft",
+                                                                                               "override":  true,
                                                                                                "value":  "5"
                                                                                            },
                                                                                  "_id":  "actSumAtk0000001"
@@ -62,13 +63,33 @@
                                                     },
                                      "equipped":  true,
                                      "description":  {
-                                                         "value":  "\u003cp\u003eAttaque d\u0027invocation scalée automatiquement sur le niveau et le Charisme du Fiel-Lame.\u003c/p\u003e"
+                                                         "value":  "\u003cp\u003e\u003cstrong\u003eAttaque de corps à corps (allonge 5 ft) :\u003c/strong\u003e utilise le bonus d\u0027attaque de Charisme du Fiel-Lame. Inflige \u003ccode\u003e1d8 + Mod. CHA\u003c/code\u003e dégâts \u003cstrong\u003eTranchants\u003c/strong\u003e (\u003ccode\u003e+1d6\u003c/code\u003e nécrotiques sous \u003cem\u003ePromotion Démoniaque\u003c/em\u003e). Fait monter la Jauge de Style mais ne réduit jamais une cible en dessous de \u003cstrong\u003e1 PV\u003c/strong\u003e.\u003c/p\u003e"
                                                      },
                                      "proficient":  1,
                                      "type":  {
                                                   "baseItem":  "",
                                                   "value":  "natural"
-                                              }
+                                              },
+                                     "range":  {
+                                                   "units":  "ft",
+                                                   "reach":  5,
+                                                   "long":  null,
+                                                   "value":  null
+                                               },
+                                     "damage":  {
+                                                    "base":  {
+                                                                 "custom":  {
+                                                                                "formula":  "",
+                                                                                "enabled":  false
+                                                                            },
+                                                                 "number":  1,
+                                                                 "types":  [
+                                                                               "slashing"
+                                                                           ],
+                                                                 "bonus":  "@abilities.cha.mod",
+                                                                 "denomination":  8
+                                                             }
+                                                }
                                  },
                       "type":  "weapon",
                       "img":  "icons/skills/melee/blood-slash-foam-red.webp"

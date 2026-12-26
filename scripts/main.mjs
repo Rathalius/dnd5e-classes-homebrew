@@ -447,6 +447,40 @@ Hooks.on("deleteCombat", async (combat) => {
   }
 });
 
+/**
+ * Partage automatique de l'Initiative entre un Fiel-Lame et ses invocations (Familiers, Cauchemar, Doppelgänger).
+ */
+async function syncSummonInitiatives(combat, ownerActorId, ownerInit) {
+  if (!game.user.isGM || !combat || ownerInit === null || ownerInit === undefined) return;
+  const updates = [];
+  for (const c of combat.combatants) {
+    if (c.actor?.getFlag(MODULE_ID, "summonOwnerId") === ownerActorId) {
+      const targetInit = Number((ownerInit - 0.01).toFixed(2));
+      if (c.initiative !== targetInit) {
+        updates.push({ _id: c.id, initiative: targetInit });
+      }
+    }
+  }
+  if (updates.length) await combat.updateEmbeddedDocuments("Combatant", updates);
+}
+
+Hooks.on("createCombatant", async (combatant) => {
+  if (!game.user.isGM) return;
+  const ownerId = combatant.actor?.getFlag(MODULE_ID, "summonOwnerId");
+  if (!ownerId || !combatant.combat) return;
+  const ownerComb = combatant.combat.combatants.find(c => c.actor?.id === ownerId);
+  if (ownerComb && ownerComb.initiative !== null && ownerComb.initiative !== undefined) {
+    await combatant.update({ initiative: Number((ownerComb.initiative - 0.01).toFixed(2)) });
+  }
+});
+
+Hooks.on("updateCombatant", async (combatant, changed) => {
+  if (!game.user.isGM || !("initiative" in changed) || !combatant.combat) return;
+  if (combatant.actor && hasFielLameClass(combatant.actor)) {
+    await syncSummonInitiatives(combatant.combat, combatant.actor.id, changed.initiative);
+  }
+});
+
 Hooks.on("updateCombat", async (combat, changed) => {
   if (!game.user.isGM) return;
   if (!("turn" in changed) && !("round" in changed)) return;
