@@ -306,13 +306,9 @@ Hooks.on("dnd5e.rollAttack", async (arg1, arg2) => {
   if (!hasFielLameClass(actor)) return;
 
   if (!isHit) {
-    // Attaque ratée : +0 Style, +0 DT (et -1 Concentration pour la Voie du Néant)
+    // Attaque ratée : +0 Style, +0 DT (la Concentration du Néant ne baisse que sur dégâts subis)
     const state = foundry.utils.deepClone(await getOrInitFielLameState(actor));
     state.actedThisTurn = true;
-    if (state.selectedPath === "neant" && (state.concentration ?? 0) > 0) {
-      state.concentration = Math.max(0, state.concentration - 1);
-      await syncFeatureUses(actor, "neant-concentration", state.concentration);
-    }
     await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
     ui.notifications.info(`❌ Attaque ratée (${roll?.total ?? "?"}${targetAc !== null ? ` vs CA ${targetAc}` : ""}) : +0 Style.`);
     return;
