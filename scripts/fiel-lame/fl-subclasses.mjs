@@ -15,8 +15,57 @@ import {
   getActorFielLameLevel,
   getOrInitFielLameState,
   syncDevilTriggerItemUses,
+  syncStyleRankEffect,
   registerStyledAttack
 } from "./fl-state.mjs";
+import { playStyleRankSound } from "./fl-audio.mjs";
+
+/**
+ * Dé de dégâts des Familiers de la Voie du Grimoire selon le niveau de Fiel-Lame (Option A) :
+ * Niv. 3–4 : 1d6 | Niv. 5–10 : 1d8 | Niv. 11–16 : 1d10 | Niv. 17–20 : 1d12.
+ */
+export function getFamiliarDieFaces(level) {
+  const lvl = Number(level) || 1;
+  if (lvl >= 17) return 12;
+  if (lvl >= 11) return 10;
+  if (lvl >= 5) return 8;
+  return 6;
+}
+
+/**
+ * Voie du Grimoire (Levier 3) : si un Familier d'Ombre ou de Foudre tombe à 0 PV,
+ * le Fiel-Lame perd immédiatement son élan et sa Jauge de Style retombe à D (Dismal).
+ */
+export async function handleFamiliarDestroyed(familiarActor) {
+  const ownerId = familiarActor?.getFlag(MODULE_ID, "summonOwnerId");
+  const kind = familiarActor?.getFlag(MODULE_ID, "summonKind");
+  if (!ownerId || (kind !== "npcFlOmbre000001" && kind !== "npcFlFoudre00001")) return;
+
+  const owner = game.actors?.get(ownerId);
+  if (!owner || !owner.isOwner) return;
+
+  const state = foundry.utils.deepClone(await getOrInitFielLameState(owner));
+  const prevRank = state.styleRank ?? 0;
+  state.styleRank = 0;
+  await owner.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+  await syncStyleRankEffect(owner, 0);
+  if (prevRank > 0) {
+    playStyleRankSound("D");
+  }
+
+  if (typeof ChatMessage !== "undefined") {
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor: owner }),
+      content: `
+        <div class="fl-chat-card" style="border-left: 4px solid #64748b; padding-left: 8px;">
+          <h4>💀 Familier détruit — ${foundry.utils.escapeHTML(familiarActor.name)} (0 PV)</h4>
+          <p><strong>${owner.name}</strong> perd son élan : la Jauge de Style retombe immédiatement au rang <strong>D (Dismal)</strong> !</p>
+          <p><small>Dépensez 1 Action + 1 rune DT pour le réinvoquer.</small></p>
+        </div>
+      `
+    });
+  }
+}
 
 const STANCE_DEFS = {
   trickster: {
@@ -322,7 +371,8 @@ export async function triggerGrimoireAutoAttacks(ownerActor) {
 
     let dmgText = "<em>Raté</em>";
     if (isHit) {
-      const formula = isCrit ? "2d8 + 2d6 + @cha" : "1d8 + 1d6 + @cha";
+      const faces = getFamiliarDieFaces(level);
+      const formula = isCrit ? `2d${faces} + 2d6 + @cha` : `1d${faces} + 1d6 + @cha`;
       const dmgRoll = await new Roll(formula, { cha: chaMod }).evaluate();
       const dmg = Math.max(1, dmgRoll.total);
       const dmgType = isShadow ? "tranchants/nécrotiques" : "foudre";
@@ -369,10 +419,10 @@ export async function summonFielLameCreature(actor, npcId) {
   const pb = actor.system?.attributes?.prof ?? Math.ceil(level / 4) + 1;
   const chaVal = actor.system?.abilities?.cha?.value ?? 16;
 
-  // Scaling par niveau de Fiel-Lame
+  // Scaling par niveau de Fiel-Lame (Option A : familiers plus fragiles & dégâts scalés)
   const hpTable = {
-    npcFlOmbre000001: 10 + 5 * level,
-    npcFlFoudre00001: 8 + 4 * level,
+    npcFlOmbre000001: 5 + 3 * level,
+    npcFlFoudre00001: 4 + 2 * level,
     npcFlCauchm00001: 30 + 5 * level,
     npcFlDoppel00001: 20 + 4 * level
   };
@@ -385,6 +435,8 @@ export async function summonFielLameCreature(actor, npcId) {
 
   const hpMax = hpTable[npcId] ?? 20 + 4 * level;
   const acFlat = acTable[npcId] ?? 12 + pb;
+  const isGrimoireFamiliar = npcId === "npcFlOmbre000001" || npcId === "npcFlFoudre00001";
+  const famDie = getFamiliarDieFaces(level);
 
   const actorData = baseDoc.toObject();
   delete actorData._id;
@@ -393,6 +445,14 @@ export async function summonFielLameCreature(actor, npcId) {
   actorData.system.attributes.hp.max = hpMax;
   actorData.system.attributes.ac.flat = acFlat;
   actorData.system.abilities.cha.value = chaVal;
+  if (isGrimoireFamiliar && Array.isArray(actorData.items)) {
+    for (const itm of actorData.items) {
+      if (itm.type !== "weapon") continue;
+      if (itm.system?.damage?.base) itm.system.damage.base.denomination = famDie;
+      const act = itm.system?.activities?.actSumAtk0000001;
+      if (act?.damage?.parts?.[0]) act.damage.parts[0].denomination = famDie;
+    }
+  }
   actorData.flags = foundry.utils.mergeObject(actorData.flags ?? {}, {
     [MODULE_ID]: { summonOwnerId: actor.id, summonKind: npcId }
   });

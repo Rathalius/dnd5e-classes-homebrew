@@ -55,7 +55,8 @@ import {
   triggerReadGrimoire,
   consumeSssFinisher,
   consumeDtRunes,
-  syncFeatureUses
+  syncFeatureUses,
+  handleFamiliarDestroyed
 } from "./fiel-lame/fl-subclasses.mjs";
 import {
   registerFielLameAudioSettings,
@@ -718,11 +719,17 @@ Hooks.on("updateCombat", async (combat, changed) => {
  * Détection automatique des pertes de PV du Fiel-Lame (+1 rune DT + JS CON pour limiter la chute de Style).
  */
 Hooks.on("preUpdateActor", (actor, changes, options) => {
-  if (!hasFielLameClass(actor)) return;
   const newHp = foundry.utils.getProperty(changes, "system.attributes.hp.value");
   const oldHp = actor.system?.attributes?.hp?.value;
-  if (typeof newHp === "number" && typeof oldHp === "number" && newHp < oldHp) {
+  if (typeof newHp !== "number" || typeof oldHp !== "number") return;
+
+  if (hasFielLameClass(actor) && newHp < oldHp) {
     options._fielLameDamageTaken = oldHp - newHp;
+  }
+
+  const summonKind = actor.getFlag(MODULE_ID, "summonKind");
+  if ((summonKind === "npcFlOmbre000001" || summonKind === "npcFlFoudre00001") && oldHp > 0 && newHp <= 0) {
+    options._flFamiliarDied = true;
   }
 });
 
@@ -776,6 +783,10 @@ Hooks.on("updateActor", async (actor, changes, options, userId) => {
 
   if (options?._fielLameDamageTaken > 0 && game.user.id === userId) {
     await handleFielLameDamageTaken(actor, options._fielLameDamageTaken);
+  }
+
+  if (options?._flFamiliarDied && game.user.id === userId) {
+    await handleFamiliarDestroyed(actor);
   }
 
   if (foundry.utils.hasProperty(changes, "system.attributes.hp.value")) {

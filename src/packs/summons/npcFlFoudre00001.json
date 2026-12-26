@@ -27,7 +27,7 @@
                                                                                                                                 "lightning"
                                                                                                                             ],
                                                                                                                   "bonus":  "@abilities.cha.mod",
-                                                                                                                  "denomination":  8
+                                                                                                                  "denomination":  6
                                                                                                               }
                                                                                                           ]
                                                                                             },
@@ -63,7 +63,7 @@
                                                     },
                                      "equipped":  true,
                                      "description":  {
-                                                         "value":  "\u003cp\u003e\u003cstrong\u003eAttaque de sort à distance (60 ft) :\u003c/strong\u003e utilise le bonus d\u0027attaque de Charisme du Fiel-Lame. Inflige \u003ccode\u003e1d8 + Mod. CHA\u003c/code\u003e dégâts de \u003cstrong\u003eFoudre\u003c/strong\u003e (\u003ccode\u003e+1d6\u003c/code\u003e sous \u003cem\u003ePromotion Démoniaque\u003c/em\u003e). Fait monter la Jauge de Style mais ne réduit jamais une cible en dessous de \u003cstrong\u003e1 PV\u003c/strong\u003e.\u003c/p\u003e"
+                                                         "value":  "\u003cp\u003e\u003cstrong\u003eAttaque de sort à distance (60 ft) :\u003c/strong\u003e utilise le bonus d\u0027attaque de Charisme du Fiel-Lame. Dégâts de \u003cstrong\u003eFoudre\u003c/strong\u003e scalés par niveau (\u003ccode\u003e1d6\u003c/code\u003e niv. 3, \u003ccode\u003e1d8\u003c/code\u003e niv. 5, \u003ccode\u003e1d10\u003c/code\u003e niv. 11, \u003ccode\u003e1d12\u003c/code\u003e niv. 17 + Mod. CHA ; \u003ccode\u003e+1d6\u003c/code\u003e sous \u003cem\u003ePromotion Démoniaque\u003c/em\u003e). Fait monter la Jauge de Style mais ne réduit jamais une cible en dessous de \u003cstrong\u003e1 PV\u003c/strong\u003e.\u003c/p\u003e"
                                                      },
                                      "proficient":  1,
                                      "type":  {
@@ -87,7 +87,7 @@
                                                                                "lightning"
                                                                            ],
                                                                  "bonus":  "@abilities.cha.mod",
-                                                                 "denomination":  8
+                                                                 "denomination":  6
                                                              }
                                                 }
                                  },
@@ -119,8 +119,8 @@
                                                    },
                                       "hp":  {
                                                  "formula":  "",
-                                                 "value":  20,
-                                                 "max":  20
+                                                 "value":  10,
+                                                 "max":  10
                                              }
                                   },
                    "details":  {
@@ -130,7 +130,7 @@
                                             },
                                    "cr":  0,
                                    "biography":  {
-                                                     "value":  "\u003cp\u003eOiseau de foudre invoqué par la \u003cstrong\u003eVoie du Grimoire\u003c/strong\u003e. PV max = \u003ccode\u003e8 + 4 × Niveau Fiel-Lame\u003c/code\u003e, CA = \u003ccode\u003e12 + BM\u003c/code\u003e. Ses attaques font monter le Style mais ne réduisent pas une cible sous 1 PV.\u003c/p\u003e"
+                                                     "value":  "\u003cp\u003eOiseau de foudre invoqué par la \u003cstrong\u003eVoie du Grimoire\u003c/strong\u003e. PV max = \u003ccode\u003e4 + 2 × Niveau Fiel-Lame\u003c/code\u003e, CA = \u003ccode\u003e12 + BM\u003c/code\u003e. Ses attaques font monter le Style mais ne réduisent pas une cible sous 1 PV. \u003cstrong\u003eSi détruit (0 PV) :\u003c/strong\u003e le Style du Fiel-Lame retombe immédiatement en \u003cstrong\u003eD (Dismal)\u003c/strong\u003e.\u003c/p\u003e"
                                                  }
                                },
                    "traits":  {
