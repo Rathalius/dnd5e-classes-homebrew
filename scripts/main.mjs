@@ -793,3 +793,41 @@ Hooks.on("updateActor", async (actor, changes, options, userId) => {
     refreshGrimoireCheckmateIndicators();
   }
 });
+
+/**
+ * Synchronisation bidirectionnelle : si le joueur/MJ modifie manuellement les charges sur la fiche
+ * (Concentration, Exceed, Libération Royale, Devil Trigger), met à jour le HUD & l'overlay immédiatement.
+ */
+Hooks.on("updateItem", async (item, changes, _options, userId) => {
+  if (game.user.id !== userId) return;
+  if (!foundry.utils.hasProperty(changes, "system.uses.spent")) return;
+  const actor = item?.parent;
+  if (!actor || actor.documentName !== "Actor" || !actor.isOwner || !hasFielLameClass(actor)) return;
+
+  const id = item.system?.identifier ?? "";
+  const name = item.name ?? "";
+  const max = Number(item.system?.uses?.max) || 0;
+  const spent = Number(item.system?.uses?.spent) || 0;
+  const remaining = Math.max(0, max - spent);
+
+  const state = foundry.utils.deepClone(await getOrInitFielLameState(actor));
+  let dirty = false;
+
+  if ((id === "neant-concentration" || /concentration/i.test(name)) && state.concentration !== remaining) {
+    state.concentration = Math.min(3, remaining);
+    dirty = true;
+  } else if ((id === "catalyseur-exceed" || /exceed|surcharge/i.test(name)) && state.exceedLevel !== remaining) {
+    state.exceedLevel = Math.min(3, remaining);
+    dirty = true;
+  } else if ((id === "virtuose-liberation" || /lib[eé]ration royale/i.test(name)) && state.royalGuardCharges !== remaining) {
+    state.royalGuardCharges = Math.min(3, remaining);
+    dirty = true;
+  } else if ((id === "devil-trigger-fl" || /^devil trigger/i.test(name)) && state.dtCurrent !== remaining) {
+    state.dtCurrent = Math.min(state.dtMax, remaining);
+    dirty = true;
+  }
+
+  if (dirty) {
+    await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+  }
+});

@@ -655,6 +655,11 @@ export async function handleFielLameRest(actor, isLongRest) {
   }
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
   await syncDevilTriggerItemUses(actor, state);
+  await syncFeatureUses(actor, "virtuose-liberation", state.royalGuardCharges);
+  await syncFeatureUses(actor, "catalyseur-exceed", state.exceedLevel);
+  if (isLongRest) {
+    await syncFeatureUses(actor, "neant-concentration", state.concentration);
+  }
   return state;
 }
 

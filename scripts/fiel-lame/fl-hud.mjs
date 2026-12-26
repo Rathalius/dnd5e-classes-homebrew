@@ -20,7 +20,7 @@ import {
 } from "./fl-state.mjs";
 import { getFielLameProgression } from "./fl-engine.mjs";
 import { playStyleRankSound } from "./fl-audio.mjs";
-import { activateVirtuoseStance, triggerReadGrimoire } from "./fl-subclasses.mjs";
+import { activateVirtuoseStance, triggerReadGrimoire, syncFeatureUses } from "./fl-subclasses.mjs";
 import { getSubclassHudInfo } from "./fl-overlay.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
@@ -261,6 +261,9 @@ export class FielLameDTHUD extends HandlebarsApplicationMixin(ApplicationV2) {
     const state = foundry.utils.deepClone(await getOrInitFielLameState(this.actor));
     state[key] = Math.max(0, Math.min(max, (state[key] ?? 0) + delta));
     await this.actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+    if (key === "concentration") await syncFeatureUses(this.actor, "neant-concentration", state.concentration);
+    if (key === "exceedLevel") await syncFeatureUses(this.actor, "catalyseur-exceed", state.exceedLevel);
+    if (key === "royalGuardCharges") await syncFeatureUses(this.actor, "virtuose-liberation", state.royalGuardCharges);
     this.render({ force: false });
   }
 

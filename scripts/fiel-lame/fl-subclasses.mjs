@@ -167,12 +167,21 @@ function getPrimaryToken(actor) {
   return actor?.getActiveTokens?.()?.[0] ?? canvas.tokens?.controlled?.find(t => t.actor?.id === actor?.id) ?? null;
 }
 
+const FEATURE_NAME_FALLBACKS = Object.freeze({
+  "neant-concentration": /concentration/i,
+  "catalyseur-exceed": /exceed|surcharge/i,
+  "virtuose-liberation": /lib[eé]ration royale/i
+});
+
 /**
  * Synchronise les charges visibles d'un item de classe (Exceed, Concentration, Libération Royale).
  */
 export async function syncFeatureUses(actor, identifier, currentValue) {
   if (!actor?.isOwner) return;
-  const item = actor.items?.find(i => i.type === "feat" && i.system?.identifier === identifier);
+  const fallbackRx = FEATURE_NAME_FALLBACKS[identifier];
+  const item = actor.items?.find(
+    i => i.type === "feat" && (i.system?.identifier === identifier || (fallbackRx && fallbackRx.test(i.name ?? "")))
+  );
   if (!item) return;
   const max = Number(item.system?.uses?.max) || 3;
   const spent = Math.max(0, max - Math.min(max, Math.max(0, currentValue)));
