@@ -306,14 +306,31 @@ Hooks.on("getActorSheetHeaderButtons", (sheet, buttons) => {
 });
 
 /**
- * Synergie Critique : accorde automatiquement l'Avantage sur le prochain jet d'attaque
- * avec une arme ou un familier différent de celui ayant réalisé le coup critique.
+ * 1) Provocation (Ouverture) : accorde automatiquement l'Avantage à la prochaine attaque ennemie
+ *    contre un Fiel-Lame ayant l'effet "taunt-vulnerable".
+ * 2) Synergie Critique : accorde automatiquement l'Avantage sur le prochain jet d'attaque
+ *    avec une arme ou un familier différent de celui ayant réalisé le coup critique.
  */
 Hooks.on("dnd5e.preRollAttack", (rollConfig) => {
   const item = rollConfig?.subject?.item ?? null;
   const actor = rollConfig?.subject?.actor ?? item?.actor ?? null;
   if (!actor || !item) return;
 
+  // 1) Cible provoquée (Ouverture) → Avantage automatique pour l'attaquant !
+  const targetActor = game.user?.targets?.first()?.actor ?? null;
+  if (targetActor && targetActor.id !== actor.id) {
+    const hasTauntOpening = targetActor.effects?.some(
+      e => !e.disabled && e.getFlag(MODULE_ID, "flEffectTag") === "taunt-vulnerable"
+    );
+    if (hasTauntOpening) {
+      rollConfig.advantage = true;
+      if (Array.isArray(rollConfig.rolls) && rollConfig.rolls[0]?.options) {
+        rollConfig.rolls[0].options.advantage = true;
+      }
+    }
+  }
+
+  // 2) Synergie Critique (arme / familier différent du critique précédent)
   let owner = null;
   let weaponKey = null;
 
@@ -363,6 +380,18 @@ Hooks.on("dnd5e.rollAttack", async (arg1, arg2) => {
   const targetAc = targetToken?.actor?.system?.attributes?.ac?.value ?? null;
   const isHit = isCrit || (!isFumble && (targetAc === null || (roll?.total ?? 0) >= targetAc));
 
+  // Consomme l'effet "Provocation (Ouverture)" sur la cible si un ennemi vient de l'attaquer
+  const targetActor = targetToken?.actor ?? null;
+  if (targetActor && targetActor.id !== actor.id) {
+    const tauntEffIds = targetActor.effects
+      ?.filter(e => e.getFlag(MODULE_ID, "flEffectTag") === "taunt-vulnerable")
+      .map(e => e.id) ?? [];
+    if (tauntEffIds.length && targetActor.isOwner) {
+      await targetActor.deleteEmbeddedDocuments("ActiveEffect", tauntEffIds);
+      ui.notifications.info(`😈 Ouverture de Provocation consommée sur ${targetActor.name} !`);
+    }
+  }
+
   // Si l'attaquant est une invocation (Familier Ombre/Foudre/Cauchemar ou Doppelgänger), fait monter le Style du maître uniquement si ça touche !
   const summonOwnerId = actor.getFlag(MODULE_ID, "summonOwnerId");
   if (summonOwnerId) {
@@ -404,6 +433,69 @@ Hooks.on("dnd5e.rollAttack", async (arg1, arg2) => {
 });
 
 /**
+ * Automatisation du Dé de Style (1×/tour) selon le rang ACTUEL (C: 1d4, B: 1d6, A: 1d8, S: 1d10, SS: 1d12, SSS: 2d6).
+ * Injecte automatiquement le bon dé sur le premier jet de dégâts d'arme/familier du tour (ou sur l'activité Dé de Style).
+ */
+const pendingStyleDieOwners = new Set();
+
+Hooks.on("dnd5e.preRollDamage", (rollConfig) => {
+  const activity = rollConfig?.subject ?? null;
+  const item = activity?.item ?? null;
+  const actor = activity?.actor ?? item?.actor ?? null;
+  if (!actor || !item) return;
+
+  const summonOwnerId = actor.getFlag(MODULE_ID, "summonOwnerId");
+  const owner = summonOwnerId ? game.actors?.get(summonOwnerId) : (hasFielLameClass(actor) ? actor : null);
+  if (!owner || !hasFielLameClass(owner)) return;
+
+  const fl = owner.getFlag(MODULE_ID, FL_FLAG_KEY);
+  const rank = STYLE_RANKS[fl?.styleRank ?? 0] ?? STYLE_RANKS[0];
+
+  // Cas 1 : clic manuel sur l'activité "Dé de Style (1×/tour)" → utilise toujours le dé du rang ACTUEL
+  if (activity?._id === "actFlStyleDie001") {
+    if (!rank.die) {
+      ui.notifications.warn("Rang D (Dismal) : aucun Dé de Style disponible (montez au rang C minimum).");
+      return false;
+    }
+    if (Array.isArray(rollConfig.rolls) && rollConfig.rolls[0]) {
+      rollConfig.rolls[0].parts = [rank.die];
+    }
+    pendingStyleDieOwners.add(owner.id);
+    return;
+  }
+
+  // Cas 2 : jet de dégâts d'arme ou d'attaque de familier → ajoute automatiquement +Dé de Style (1×/tour)
+  if (!rank.die || fl?.styleDieUsedThisTurn) return;
+  const isWeaponOrSummon = Boolean(summonOwnerId) || item.type === "weapon" || activity?.type === "attack";
+  if (!isWeaponOrSummon) return;
+
+  if (Array.isArray(rollConfig.rolls) && Array.isArray(rollConfig.rolls[0]?.parts)) {
+    rollConfig.rolls[0].parts.push(rank.die);
+    pendingStyleDieOwners.add(owner.id);
+  }
+});
+
+Hooks.on("dnd5e.rollDamage", async (arg1, arg2) => {
+  const activity = Array.isArray(arg1) ? arg2?.subject : null;
+  const item = activity?.item ?? (!Array.isArray(arg1) ? arg1 : null);
+  const actor = activity?.actor ?? item?.actor ?? null;
+  if (!actor) return;
+
+  const summonOwnerId = actor.getFlag(MODULE_ID, "summonOwnerId");
+  const owner = summonOwnerId ? game.actors?.get(summonOwnerId) : (hasFielLameClass(actor) ? actor : null);
+  if (!owner || !owner.isOwner || !pendingStyleDieOwners.has(owner.id)) return;
+
+  pendingStyleDieOwners.delete(owner.id);
+  const fl = foundry.utils.deepClone(await getOrInitFielLameState(owner));
+  const rank = STYLE_RANKS[fl.styleRank ?? 0] ?? STYLE_RANKS[0];
+  fl.styleDieUsedThisTurn = true;
+  await owner.setFlag(MODULE_ID, FL_FLAG_KEY, fl);
+  if (rank.die) {
+    ui.notifications.info(`🔥 Dé de Style (${rank.letter} : +${rank.die}) appliqué (1×/tour) !`);
+  }
+});
+
+/**
  * Ouverture automatique des HUD & automatisations des 4 Voies lorsqu'on utilise une Activity.
  */
 Hooks.on("dnd5e.postUseActivity", async (activity) => {
@@ -428,7 +520,7 @@ Hooks.on("dnd5e.postUseActivity", async (activity) => {
 
   // Fiel-Lame Base
   if (actId === "actFlStyleHud001") return openFielLameHUD(actor);
-  if (id === "provocation-fl" || actId === "actFlTaunt000001") return hasFielLameClass(actor) && triggerTaunt(actor, 1);
+  if (id === "provocation-fl" || actId === "actFlTaunt000001") return hasFielLameClass(actor) && triggerTaunt(actor);
   if (id === "devil-trigger-fl" || actId === "actFlDevTrig0001") return hasFielLameClass(actor) && openFielLameDTHUD(actor);
   if (actId === "actFlSinDevT0001") return hasFielLameClass(actor) && activateSinDevilTrigger(actor);
 

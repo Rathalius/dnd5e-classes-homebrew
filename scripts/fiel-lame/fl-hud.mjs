@@ -139,17 +139,7 @@ export class FielLameHUD extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #onTaunt() {
-    const choice = await DialogV2.wait({
-      window: { title: "😈 Provocation (Action Bonus)" },
-      content: `<p>Combien d'ennemis sont à portée de mêlée ?</p><p><small>⚠️ Accorde l'Avantage à la prochaine attaque ennemie contre vous.</small></p>`,
-      buttons: [
-        { action: "one", label: "0–1 ennemi (+1 Style)", default: true, callback: () => 1 },
-        { action: "many", label: "2+ ennemis (+2 Style)", callback: () => 2 }
-      ],
-      rejectClose: false
-    });
-    if (!choice) return;
-    await triggerTaunt(this.actor, choice);
+    await triggerTaunt(this.actor);
     this.render({ force: false });
   }
 

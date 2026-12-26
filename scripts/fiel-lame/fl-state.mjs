@@ -64,6 +64,7 @@ export function buildInitialFielLameState(level = 1, selectedPath = "none") {
     lastWeaponName: null,
     lastActionType: null,
     actedThisTurn: false,
+    styleDieUsedThisTurn: false,
     critAdvantageSourceWeaponId: null,
     critAdvantageSourceWeaponName: null,
     dtCurrent: 0,
@@ -158,6 +159,27 @@ async function removeTaggedEffect(actor, flagTag) {
 export async function syncStyleRankEffect(actor, styleRank) {
   if (!actor?.isOwner) return;
   const rank = STYLE_RANKS[styleRank] ?? STYLE_RANKS[0];
+
+  // Synchronise aussi la formule de l'activité "Dé de Style (1×/tour)" sur la fiche avec le rang ACTUEL
+  const styleItem = actor.items?.find(
+    i => i.type === "feat" && (i.system?.identifier === "jauge-de-style" || /jauge de style/i.test(i.name ?? ""))
+  );
+  const styleAct = styleItem?.system?.activities?.get?.("actFlStyleDie001") ?? styleItem?.system?.activities?.actFlStyleDie001;
+  if (styleItem && styleAct) {
+    const desiredFormula = rank.die ?? "0";
+    const currentFormula = styleAct.damage?.parts?.[0]?.custom?.formula;
+    if (currentFormula !== desiredFormula) {
+      await styleItem.update({
+        "system.activities.actFlStyleDie001.damage.parts": [{
+          number: null,
+          denomination: null,
+          bonus: "",
+          types: ["force"],
+          custom: { enabled: true, formula: desiredFormula }
+        }]
+      });
+    }
+  }
 
   if (rank.index === 0) {
     await removeTaggedEffect(actor, "style-rank");
@@ -263,11 +285,56 @@ export async function registerStyledAttack(actor, weaponId, actionType = "weapon
 }
 
 /**
- * Déclenche une Provocation (Taunt — Action Bonus).
+ * Détecte automatiquement les ennemis hostiles vivants à portée de mêlée (5 ft, adjacent orthogonal/diagonal)
+ * autour du token du Fiel-Lame sur la scène active.
+ * @param {Actor} actor
+ * @returns {Array<{id: string, name: string}>}
  */
-export async function triggerTaunt(actor, enemyCount = 1) {
+export function detectMeleeHostiles(actor) {
+  if (!canvas?.scene) return [];
+  const myTok = actor?.getActiveTokens?.()?.[0]
+    ?? canvas.tokens?.controlled?.find(t => t.actor?.id === actor?.id)
+    ?? null;
+  if (!myTok) return [];
+
+  const gridSize = canvas.grid?.size ?? 100;
+  const myX1 = myTok.document?.x ?? myTok.x;
+  const myY1 = myTok.document?.y ?? myTok.y;
+  const myX2 = myX1 + (myTok.w ?? gridSize);
+  const myY2 = myY1 + (myTok.h ?? gridSize);
+  const tolerance = gridSize * 0.25;
+
+  const found = [];
+  for (const tok of canvas.tokens?.placeables ?? []) {
+    if (tok.id === myTok.id) continue;
+    if (tok.document?.hidden) continue;
+    if (tok.document?.disposition !== CONST.TOKEN_DISPOSITIONS.HOSTILE) continue;
+    const hp = tok.actor?.system?.attributes?.hp?.value;
+    if (typeof hp === "number" && hp <= 0) continue;
+
+    const tX1 = tok.document?.x ?? tok.x;
+    const tY1 = tok.document?.y ?? tok.y;
+    const tX2 = tX1 + (tok.w ?? gridSize);
+    const tY2 = tY1 + (tok.h ?? gridSize);
+
+    const gapX = Math.max(0, myX1 - tX2, tX1 - myX2);
+    const gapY = Math.max(0, myY1 - tY2, tY1 - myY2);
+    if (gapX <= tolerance && gapY <= tolerance) {
+      found.push({ id: tok.id, name: tok.name });
+    }
+  }
+  return found;
+}
+
+/**
+ * Déclenche une Provocation (Taunt — Action Bonus) avec détection automatique des ennemis en mêlée.
+ */
+export async function triggerTaunt(actor, enemyCount = null) {
+  const detected = enemyCount === null ? detectMeleeHostiles(actor) : null;
+  const count = detected ? detected.length : Math.max(0, Number(enemyCount) || 0);
+
   const state = await getOrInitFielLameState(actor);
-  const res = computeTaunt(state, enemyCount);
+  const res = computeTaunt(state, count);
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, res.nextState);
   await syncDevilTriggerItemUses(actor, res.nextState);
   if (res.styleGain > 0) {
@@ -278,14 +345,20 @@ export async function triggerTaunt(actor, enemyCount = 1) {
     playStyleRankSound(res.nextState.styleRank);
   }
 
-  // Active Effect rappelant que la prochaine attaque ennemie bénéficie de l'Avantage
+  // Active Effect accordant automatiquement l'Avantage à la prochaine attaque ennemie contre ce Fiel-Lame
   await applyTimedEffect(actor, {
     flagTag: "taunt-vulnerable",
-    name: "Provocation (Ouverture)",
+    name: "Provocation (Ouverture — Avantage ennemi)",
     img: "icons/skills/social/peace-luck-insult.webp",
-    changes: [],
+    changes: [
+      { key: "flags.midi-qol.grants.advantage.attack.all", type: "override", value: "1" }
+    ],
     rounds: 1
   });
+
+  const namesList = detected?.length
+    ? ` (${detected.map(e => foundry.utils.escapeHTML(e.name)).join(", ")})`
+    : "";
 
   if (typeof ChatMessage !== "undefined") {
     await ChatMessage.create({
@@ -293,8 +366,8 @@ export async function triggerTaunt(actor, enemyCount = 1) {
       content: `
         <div class="fl-chat-card" style="border-left: 4px solid ${res.rankInfo.color}; padding-left: 8px;">
           <h3>😈 Provocation — ${actor.name}</h3>
-          <p>Ennemis en mêlée : <strong>${enemyCount}</strong> → Style <strong>${res.rankInfo.letter}</strong> (+${res.styleGain})${res.dtGain ? ` • +${res.dtGain} DT` : ""}.</p>
-          <p><small>⚠️ La prochaine attaque ennemie contre ${actor.name} bénéficie de l'<strong>Avantage</strong>.</small></p>
+          <p>Ennemis détectés en mêlée : <strong>${count}</strong>${namesList} → Style <strong>${res.rankInfo.letter}</strong> (+${res.styleGain})${res.dtGain ? ` • +${res.dtGain} DT` : ""}.</p>
+          <p><small>⚠️ La prochaine attaque ennemie contre ${actor.name} bénéficie automatiquement de l'<strong>Avantage</strong>.</small></p>
         </div>
       `
     });
@@ -421,6 +494,7 @@ export async function handleFielLameCombatStart(actor) {
   const state = foundry.utils.deepClone(await getOrInitFielLameState(actor));
   // Conserve le rang de Style si le joueur vient de réussir une attaque surprise avant le lancement du combat !
   state.actedThisTurn = false;
+  state.styleDieUsedThisTurn = false;
 
   if (state.shortRestDtReady && state.dtMax > 0) {
     state.dtCurrent = Math.max(state.dtCurrent, Math.min(2, state.dtMax));
@@ -491,10 +565,12 @@ export async function handleFielLameCombatEnd(actor) {
   state.lastWeaponId = null;
   state.lastWeaponName = null;
   state.actedThisTurn = false;
+  state.styleDieUsedThisTurn = false;
   state.critAdvantageSourceWeaponId = null;
   state.critAdvantageSourceWeaponName = null;
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
   await syncStyleRankEffect(actor, 0);
+  await removeTaggedEffect(actor, "taunt-vulnerable");
   if (state.selectedPath === "neant") {
     await syncFeatureUses(actor, "neant-concentration", 0);
   }

@@ -195,6 +195,7 @@ export function computeDamageTaken(state, damageAmount, conSaveSucceeded = false
  */
 export function computeTurnStart(state, regenAmount = 0) {
   const next = { ...state };
+  next.styleDieUsedThisTurn = false;
   let healed = 0;
   let dtEnded = false;
   let sdtEndedWithBacklash = false;
