@@ -226,26 +226,40 @@ export async function playHand(actor, selectedCardIds, targetToken = null, optio
   };
   await actor.setFlag(MODULE_ID, FLAG_KEY, updatedState);
 
-  // Application optionnelle directe aux PV de la cible (si le joueur a la permission / est MJ)
+  // Application directe aux PV de la cible (ou via socket GM si le joueur cible un ennemi)
   let hpAppliedText = "";
   const targetActor = targetToken?.actor ?? null;
-  if (options.autoApplyHp && targetActor && targetActor.isOwner) {
+  if (options.autoApplyHp && targetActor) {
     const hp = targetActor.system?.attributes?.hp;
-    if (hp) {
-      if (preview.deckEffect.mode === "damage") {
-        const nextHp = Math.max(0, hp.value - preview.totalBonus);
-        await targetActor.update({ "system.attributes.hp.value": nextHp });
-        hpAppliedText = `<p><strong>Cible (${targetToken.name}) :</strong> -${preview.totalBonus} PV (${hp.value} → ${nextHp}).</p>`;
-      } else if (preview.deckEffect.mode === "heal") {
-        const healed = Math.min(hp.max - hp.value, preview.totalBonus);
-        const overflow = preview.totalBonus - healed;
-        const nextHp = hp.value + healed;
-        const nextTemp = Math.max(hp.temp ?? 0, overflow);
-        await targetActor.update({
-          "system.attributes.hp.value": nextHp,
-          "system.attributes.hp.temp": nextTemp
+    if (hp && (preview.deckEffect.mode === "damage" || preview.deckEffect.mode === "heal")) {
+      if (targetActor.isOwner) {
+        if (preview.deckEffect.mode === "damage") {
+          const nextHp = Math.max(0, hp.value - preview.totalBonus);
+          await targetActor.update({ "system.attributes.hp.value": nextHp });
+          hpAppliedText = `<p><strong>Cible (${targetToken.name}) :</strong> -${preview.totalBonus} PV (${hp.value} → ${nextHp}).</p>`;
+        } else if (preview.deckEffect.mode === "heal") {
+          const healed = Math.min(hp.max - hp.value, preview.totalBonus);
+          const overflow = preview.totalBonus - healed;
+          const nextHp = hp.value + healed;
+          const nextTemp = Math.max(hp.temp ?? 0, overflow);
+          await targetActor.update({
+            "system.attributes.hp.value": nextHp,
+            "system.attributes.hp.temp": nextTemp
+          });
+          hpAppliedText = `<p><strong>Cible (${targetToken.name}) :</strong> +${healed} PV${overflow > 0 ? ` et ${overflow} PV temp.` : ""}.</p>`;
+        }
+      } else if (game.users?.activeGM) {
+        game.socket?.emit(`module.${MODULE_ID}`, {
+          type: "croupierApplyHp",
+          sceneId: targetToken.scene?.id ?? canvas.scene?.id,
+          tokenId: targetToken.id,
+          actorId: targetActor.id,
+          mode: preview.deckEffect.mode,
+          amount: preview.totalBonus
         });
-        hpAppliedText = `<p><strong>Cible (${targetToken.name}) :</strong> +${healed} PV${overflow > 0 ? ` et ${overflow} PV temp.` : ""}.</p>`;
+        hpAppliedText = preview.deckEffect.mode === "damage"
+          ? `<p><strong>Cible (${targetToken.name}) :</strong> -${preview.totalBonus} PV appliqués automatiquement.</p>`
+          : `<p><strong>Cible (${targetToken.name}) :</strong> +${preview.totalBonus} PV appliqués automatiquement.</p>`;
       }
     }
   }

@@ -33,6 +33,7 @@ import {
   toggleDevilTrigger,
   activateSinDevilTrigger,
   handleFielLameCombatStart,
+  handleFielLameCombatEnd,
   handleFielLameTurnStart,
   handleFielLameTurnEnd,
   handleFielLameDamageTaken,
@@ -115,6 +116,28 @@ Hooks.once("init", () => {
 
 Hooks.once("ready", () => {
   registerFielLameAudioSocket();
+
+  // Socket GM-authoritative pour Auto-PV du Croupier sur les cibles ennemies
+  game.socket?.on(`module.${MODULE_ID}`, async (payload) => {
+    if (!game.user.isGM || payload?.type !== "croupierApplyHp") return;
+    const tokenDoc = game.scenes?.get(payload.sceneId)?.tokens?.get(payload.tokenId);
+    const targetActor = tokenDoc?.actor ?? game.actors?.get(payload.actorId);
+    const hp = targetActor?.system?.attributes?.hp;
+    if (!targetActor || !hp) return;
+
+    const amount = Math.max(0, Number(payload.amount) || 0);
+    if (payload.mode === "damage") {
+      await targetActor.update({ "system.attributes.hp.value": Math.max(0, hp.value - amount) });
+    } else if (payload.mode === "heal") {
+      const healed = Math.min(hp.max - hp.value, amount);
+      const overflow = amount - healed;
+      await targetActor.update({
+        "system.attributes.hp.value": hp.value + healed,
+        "system.attributes.hp.temp": Math.max(hp.temp ?? 0, overflow)
+      });
+    }
+  });
+
   const mod = game.modules.get(MODULE_ID);
   if (mod) {
     mod.api = {
@@ -398,6 +421,15 @@ Hooks.on("combatStart", async (combat) => {
   for (const combatant of combat.combatants) {
     if (combatant.actor && hasFielLameClass(combatant.actor)) {
       await handleFielLameCombatStart(combatant.actor);
+    }
+  }
+});
+
+Hooks.on("deleteCombat", async (combat) => {
+  if (!game.user.isGM) return;
+  for (const combatant of combat.combatants) {
+    if (combatant.actor && hasFielLameClass(combatant.actor)) {
+      await handleFielLameCombatEnd(combatant.actor);
     }
   }
 });

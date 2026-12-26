@@ -410,6 +410,12 @@ export async function activateSinDevilTrigger(actor) {
   return next;
 }
 
+export function isActorInActiveCombat(actor) {
+  const combat = game.combat;
+  if (!combat?.started) return false;
+  return combat.combatants.some(c => c.actor?.id === actor?.id);
+}
+
 export async function handleFielLameCombatStart(actor) {
   if (!hasFielLameClass(actor)) return;
   const state = foundry.utils.deepClone(await getOrInitFielLameState(actor));
@@ -472,8 +478,23 @@ export async function handleFielLameTurnEnd(actor) {
   }
 }
 
+export async function handleFielLameCombatEnd(actor) {
+  if (!hasFielLameClass(actor)) return;
+  const state = foundry.utils.deepClone(await getOrInitFielLameState(actor));
+  state.styleRank = 0;
+  state.lastWeaponId = null;
+  state.lastWeaponName = null;
+  state.actedThisTurn = false;
+  state.critAdvantageSourceWeaponId = null;
+  state.critAdvantageSourceWeaponName = null;
+  await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+  await syncStyleRankEffect(actor, 0);
+}
+
 export async function handleFielLameDamageTaken(actor, damageAmount) {
   if (!hasFielLameClass(actor) || damageAmount <= 0) return;
+  // Hors combat : ne génère pas de DT et ne déclenche pas la chute de Style
+  if (!isActorInActiveCombat(actor)) return;
   const state = await getOrInitFielLameState(actor);
   const dc = Math.max(10, Math.floor(damageAmount / 2));
 
