@@ -166,7 +166,13 @@
                                                            "poisoned"
                                                        ],
                                              "custom":  ""
-                                         }
+                                         },
+                                  "languages":  {
+                                                    "value":  [
+
+                                                              ],
+                                                    "custom":  "Comprend les langues de son maître (ne parle pas)"
+                                                }
                               },
                    "abilities":  {
                                      "dex":  {

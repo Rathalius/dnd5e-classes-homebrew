@@ -187,7 +187,13 @@
                                                            "poisoned"
                                                        ],
                                              "custom":  ""
-                                         }
+                                         },
+                                  "languages":  {
+                                                    "value":  [
+                                                                  "common"
+                                                              ],
+                                                    "custom":  "Parle et comprend les langues de son maître ; télépathie 60 ft (maître)"
+                                                }
                               },
                    "abilities":  {
                                      "dex":  {

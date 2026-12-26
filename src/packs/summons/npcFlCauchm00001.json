@@ -166,7 +166,13 @@
                                                            "poisoned"
                                                        ],
                                              "custom":  ""
-                                         }
+                                         },
+                                  "languages":  {
+                                                    "value":  [
+
+                                                              ],
+                                                    "custom":  "Comprend les ordres de son maître (ne parle pas) ; télépathie 60 ft (maître)"
+                                                }
                               },
                    "abilities":  {
                                      "dex":  {
