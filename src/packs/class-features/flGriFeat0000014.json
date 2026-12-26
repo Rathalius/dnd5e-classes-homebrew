@@ -90,7 +90,7 @@
                                                            }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eDépensez \u003cstrong\u003e3 runes DT\u003c/strong\u003e (ou activez votre DT) pour invoquer la fiche de monstre \u003cstrong\u003eCauchemar (Colosse d\u0027Ombre)\u003c/strong\u003e scalée sur votre niveau Fiel-Lame : sa chute inflige \u003ccode\u003e5d8\u003c/code\u003e dégâts de Force dans un rayon de 15 ft (JS DEX pour moitié).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eDépensez \u003cstrong\u003e3 runes DT\u003c/strong\u003e (ou activez votre DT) pour invoquer la fiche de monstre \u003cstrong\u003eCauchemar (Colosse d\u0027Ombre)\u003c/strong\u003e scalée sur votre niveau Fiel-Lame : sa chute inflige \u003ccode\u003e5d8\u003c/code\u003e dégâts de Force dans un rayon de 15 ft (JS DEX pour moitié).\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eDurée :\u003c/strong\u003e Cauchemar est une invocation de combat qui reste active pendant \u003cstrong\u003e1 minute\u003c/strong\u003e (ou jusqu\u0027à la fin de votre \u003cem\u003eDevil Trigger\u003c/em\u003e / 0 PV).\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

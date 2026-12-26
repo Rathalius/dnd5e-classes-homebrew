@@ -419,12 +419,8 @@ export function isActorInActiveCombat(actor) {
 export async function handleFielLameCombatStart(actor) {
   if (!hasFielLameClass(actor)) return;
   const state = foundry.utils.deepClone(await getOrInitFielLameState(actor));
-  state.styleRank = 0;
-  state.lastWeaponId = null;
-  state.lastWeaponName = null;
+  // Conserve le rang de Style si le joueur vient de réussir une attaque surprise avant le lancement du combat !
   state.actedThisTurn = false;
-  state.critAdvantageSourceWeaponId = null;
-  state.critAdvantageSourceWeaponName = null;
 
   if (state.shortRestDtReady && state.dtMax > 0) {
     state.dtCurrent = Math.max(state.dtCurrent, Math.min(2, state.dtMax));
