@@ -168,8 +168,10 @@ export async function syncStyleRankEffect(actor, styleRank) {
   if (styleItem && styleAct) {
     const desiredFormula = rank.die ?? "0";
     const currentFormula = styleAct.damage?.parts?.[0]?.custom?.formula;
-    if (currentFormula !== desiredFormula) {
+    const critAllowed = Boolean(styleAct.damage?.critical?.allow);
+    if (currentFormula !== desiredFormula || !critAllowed) {
       await styleItem.update({
+        "system.activities.actFlStyleDie001.damage.critical.allow": true,
         "system.activities.actFlStyleDie001.damage.parts": [{
           number: null,
           denomination: null,

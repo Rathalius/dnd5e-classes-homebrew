@@ -162,6 +162,9 @@
                                                            },
                                       "actFlStyleDie001":  {
                                                                "damage":  {
+                                                                              "critical":  {
+                                                                                               "allow":  true
+                                                                                           },
                                                                               "parts":  [
                                                                                             {
                                                                                                 "custom":  {

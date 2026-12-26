@@ -114,6 +114,7 @@ export function computeStyledAttack(state, { weaponId, weaponName = "", actionTy
   next.lastWeaponId = weaponKey;
   next.lastWeaponName = weaponName || weaponKey;
   next.lastActionType = actionType;
+  next.lastAttackWasCrit = Boolean(isCrit);
   next.actedThisTurn = true;
 
   // Voie du Néant : +1 Concentration sur touche réussie (max 3)
@@ -196,6 +197,7 @@ export function computeDamageTaken(state, damageAmount, conSaveSucceeded = false
 export function computeTurnStart(state, regenAmount = 0) {
   const next = { ...state };
   next.styleDieUsedThisTurn = false;
+  next.lastAttackWasCrit = false;
   let healed = 0;
   let dtEnded = false;
   let sdtEndedWithBacklash = false;

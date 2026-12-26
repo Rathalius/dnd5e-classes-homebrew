@@ -452,7 +452,7 @@ Hooks.on("dnd5e.preRollDamage", (rollConfig) => {
   const fl = owner.getFlag(MODULE_ID, FL_FLAG_KEY);
   const rank = STYLE_RANKS[fl?.styleRank ?? 0] ?? STYLE_RANKS[0];
 
-  // Cas 1 : clic manuel sur l'activité "Dé de Style (1×/tour)" → utilise toujours le dé du rang ACTUEL
+  // Cas 1 : clic manuel sur l'activité "Dé de Style (1×/tour)" → utilise toujours le dé du rang ACTUEL + autorise & applique le critique
   if (activity?._id === "actFlStyleDie001") {
     if (!rank.die) {
       ui.notifications.warn("Rang D (Dismal) : aucun Dé de Style disponible (montez au rang C minimum).");
@@ -460,18 +460,26 @@ Hooks.on("dnd5e.preRollDamage", (rollConfig) => {
     }
     if (Array.isArray(rollConfig.rolls) && rollConfig.rolls[0]) {
       rollConfig.rolls[0].parts = [rank.die];
+      rollConfig.rolls[0].options ??= {};
+      rollConfig.rolls[0].options.critical = { ...(rollConfig.rolls[0].options.critical ?? {}), allow: true };
+      if (fl?.lastAttackWasCrit) {
+        rollConfig.isCritical = true;
+        rollConfig.rolls[0].options.isCritical = true;
+      }
     }
     pendingStyleDieOwners.add(owner.id);
     return;
   }
 
-  // Cas 2 : jet de dégâts d'arme ou d'attaque de familier → ajoute automatiquement +Dé de Style (1×/tour)
+  // Cas 2 : jet de dégâts d'arme ou d'attaque de familier → ajoute automatiquement +Dé de Style (1×/tour, double sur critique)
   if (!rank.die || fl?.styleDieUsedThisTurn) return;
   const isWeaponOrSummon = Boolean(summonOwnerId) || item.type === "weapon" || activity?.type === "attack";
   if (!isWeaponOrSummon) return;
 
   if (Array.isArray(rollConfig.rolls) && Array.isArray(rollConfig.rolls[0]?.parts)) {
     rollConfig.rolls[0].parts.push(rank.die);
+    rollConfig.rolls[0].options ??= {};
+    rollConfig.rolls[0].options.critical = { ...(rollConfig.rolls[0].options.critical ?? {}), allow: true };
     pendingStyleDieOwners.add(owner.id);
   }
 });
@@ -489,10 +497,12 @@ Hooks.on("dnd5e.rollDamage", async (arg1, arg2) => {
   pendingStyleDieOwners.delete(owner.id);
   const fl = foundry.utils.deepClone(await getOrInitFielLameState(owner));
   const rank = STYLE_RANKS[fl.styleRank ?? 0] ?? STYLE_RANKS[0];
+  const wasCrit = Boolean(fl.lastAttackWasCrit);
   fl.styleDieUsedThisTurn = true;
+  fl.lastAttackWasCrit = false;
   await owner.setFlag(MODULE_ID, FL_FLAG_KEY, fl);
   if (rank.die) {
-    ui.notifications.info(`🔥 Dé de Style (${rank.letter} : +${rank.die}) appliqué (1×/tour) !`);
+    ui.notifications.info(`🔥 Dé de Style (${rank.letter} : +${rank.die}${wasCrit ? " ×2 CRITIQUE" : ""}) appliqué (1×/tour) !`);
   }
 });
 
