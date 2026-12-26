@@ -487,6 +487,7 @@ export async function handleFielLameCombatEnd(actor) {
   state.dtActive = false;
   state.sdtTurnsRemaining = 0;
   state.sdtBacklash = false;
+  state.concentration = 0;
   state.lastWeaponId = null;
   state.lastWeaponName = null;
   state.actedThisTurn = false;
@@ -494,6 +495,9 @@ export async function handleFielLameCombatEnd(actor) {
   state.critAdvantageSourceWeaponName = null;
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
   await syncStyleRankEffect(actor, 0);
+  if (state.selectedPath === "neant") {
+    await syncFeatureUses(actor, "neant-concentration", 0);
+  }
   if (wasDtOrSdt) {
     await removeTaggedEffect(actor, "devil-trigger");
     await removeTaggedEffect(actor, "sin-devil-trigger");
