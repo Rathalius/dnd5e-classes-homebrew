@@ -15,7 +15,7 @@ import {
   computeTurnEnd
 } from "./fl-engine.mjs";
 import { playStyleRankSound } from "./fl-audio.mjs";
-import { onDevilTriggerTransform, syncFeatureUses } from "./fl-subclasses.mjs";
+import { onDevilTriggerTransform, syncFeatureUses, triggerGrimoireAutoAttacks } from "./fl-subclasses.mjs";
 
 export const MODULE_ID = "dnd5e-classes-homebrew";
 export const FL_FLAG_KEY = "fielLameState";
@@ -459,6 +459,11 @@ export async function handleFielLameTurnStart(actor) {
     await removeTaggedEffect(actor, "sin-devil-trigger");
     await onDevilTriggerTransform(actor, false);
     ui?.notifications?.warn(`💀 ${actor.name} : Contrecoup Sin Devil Trigger (Style D, DT 0).`);
+  }
+
+  // Voie du Grimoire Niv. 10+ (Promotion Démoniaque) : attaques autonomes gratuites des familiers sous DT/SDT
+  if ((nextState.dtActive || (nextState.sdtTurnsRemaining ?? 0) > 0) && nextState.selectedPath === "grimoire") {
+    await triggerGrimoireAutoAttacks(actor);
   }
 }
 

@@ -14,7 +14,8 @@ import {
   FL_FLAG_KEY,
   getActorFielLameLevel,
   getOrInitFielLameState,
-  syncDevilTriggerItemUses
+  syncDevilTriggerItemUses,
+  registerStyledAttack
 } from "./fl-state.mjs";
 
 const STANCE_DEFS = {
@@ -238,6 +239,102 @@ export async function syncGrimoirePromotionOnSummons(ownerActor, dtActive) {
     } else if (!dtActive && existingIds.length > 0) {
       await a.deleteEmbeddedDocuments("ActiveEffect", existingIds);
     }
+  }
+}
+
+/**
+ * Grimoire Niv. 10+ (Promotion Démoniaque) : au début de chaque tour du Fiel-Lame sous DT,
+ * chaque Familier d'Ombre / de Foudre vivant sur la scène porte automatiquement 1 attaque autonome
+ * (+1d6 dégâts bonus inclus, ne réduit jamais une cible en dessous de 1 PV, fait monter le Style).
+ */
+export async function triggerGrimoireAutoAttacks(ownerActor) {
+  if (!canvas.scene) return;
+  const level = getActorFielLameLevel(ownerActor);
+  if (level < 10) return;
+
+  const gridSize = canvas.grid?.size ?? 100;
+  const gridDist = canvas.dimensions?.distance ?? 5;
+  const chaMod = ownerActor.system?.abilities?.cha?.mod ?? 3;
+  const pb = ownerActor.system?.attributes?.prof ?? Math.ceil(level / 4) + 1;
+  const atkBonus = chaMod + pb;
+
+  const tokens = canvas.tokens?.placeables ?? [];
+  const familiars = tokens.filter(t => {
+    const a = t.actor;
+    if (!a || (a.system?.attributes?.hp?.value ?? 0) <= 0) return false;
+    const kind = a.getFlag(MODULE_ID, "summonKind");
+    return a.getFlag(MODULE_ID, "summonOwnerId") === ownerActor.id &&
+      (kind === "npcFlOmbre000001" || kind === "npcFlFoudre00001");
+  });
+  if (!familiars.length) return;
+
+  const hostiles = tokens.filter(t =>
+    t.document?.disposition === CONST.TOKEN_DISPOSITIONS.HOSTILE &&
+    (t.actor?.system?.attributes?.hp?.value ?? 0) > 0
+  );
+
+  for (const famTok of familiars) {
+    const famActor = famTok.actor;
+    const kind = famActor.getFlag(MODULE_ID, "summonKind");
+    const isShadow = kind === "npcFlOmbre000001";
+    const maxRangeFt = isShadow ? 10 : 60;
+
+    // Priorité à une cible déjà ciblée à portée, sinon l'ennemi hostile le plus proche à portée
+    const distFt = (t) => Math.round((Math.hypot(t.center.x - famTok.center.x, t.center.y - famTok.center.y) / gridSize) * gridDist);
+    const targeted = Array.from(game.user?.targets ?? []).find(t =>
+      (t.actor?.system?.attributes?.hp?.value ?? 0) > 0 && distFt(t) <= maxRangeFt
+    );
+    const nearest = hostiles
+      .map(t => ({ t, d: distFt(t) }))
+      .filter(x => x.d <= maxRangeFt)
+      .sort((a, b) => a.d - b.d)[0]?.t ?? null;
+
+    const target = targeted ?? nearest;
+    if (!target) {
+      await ChatMessage.create({
+        speaker: ChatMessage.getSpeaker({ actor: famActor }),
+        content: `<p>⚡ <strong>Promotion Démoniaque — ${famActor.name} :</strong> aucune cible hostile à portée (${maxRangeFt} ft).</p>`
+      });
+      continue;
+    }
+
+    const atkRoll = await new Roll("1d20 + @atk", { atk: atkBonus }).evaluate();
+    const d20 = atkRoll.dice?.[0]?.total ?? 10;
+    const isCrit = d20 === 20;
+    const isFumble = d20 === 1;
+    const targetAc = target.actor?.system?.attributes?.ac?.value ?? 10;
+    const isHit = isCrit || (!isFumble && atkRoll.total >= targetAc);
+
+    let dmgText = "<em>Raté</em>";
+    if (isHit) {
+      const formula = isCrit ? "2d8 + 2d6 + @cha" : "1d8 + 1d6 + @cha";
+      const dmgRoll = await new Roll(formula, { cha: chaMod }).evaluate();
+      const dmg = Math.max(1, dmgRoll.total);
+      const dmgType = isShadow ? "tranchants/nécrotiques" : "foudre";
+
+      // Règle Voie du Grimoire : les familiers ne peuvent jamais réduire une cible sous 1 PV
+      const hp = target.actor?.system?.attributes?.hp;
+      let hpNote = "";
+      if (hp && target.actor.isOwner) {
+        const nextHp = hp.value > 1 ? Math.max(1, hp.value - dmg) : hp.value;
+        if (nextHp !== hp.value) {
+          await target.actor.update({ "system.attributes.hp.value": nextHp });
+        }
+        hpNote = nextHp === 1 ? " (cible maintenue à <strong>1 PV</strong> — prête pour <em>Échec et Mat</em> !)" : ` (${hp.value} → ${nextHp} PV)`;
+      }
+      dmgText = `<strong>${dmg}</strong> dégâts ${dmgType}${isCrit ? " (CRITIQUE !)" : ""}${hpNote}`;
+      await registerStyledAttack(ownerActor, kind, "summon", isCrit, famActor.name);
+    }
+
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor: famActor }),
+      content: `
+        <div class="fl-chat-card" style="border-left: 4px solid #6b21a8; padding-left: 8px;">
+          <h4>⚡ Attaque Autonome (Promotion Démoniaque) — ${famActor.name}</h4>
+          <p>Cible : <strong>${target.name}</strong> • Jet d'attaque : <strong>${atkRoll.total}</strong> (vs CA ${targetAc}) → ${dmgText}</p>
+        </div>
+      `
+    });
   }
 }
 

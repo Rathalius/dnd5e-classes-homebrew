@@ -9,7 +9,7 @@
 
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eSous \u003cstrong\u003eDevil Trigger\u003c/strong\u003e, vos deux Familiers gagnent +1d6 dégâts nécrotiques/foudre et attaquent automatiquement de manière autonome (chacun porte 1 attaque sans consommer votre Action bonus).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAutomatisé sous Devil Trigger :\u003c/strong\u003e Tant que votre \u003cstrong\u003eDevil Trigger\u003c/strong\u003e (ou \u003cem\u003eSin Devil Trigger\u003c/em\u003e) est actif, vos Familiers d\u0027Ombre et de Foudre gagnent \u003cstrong\u003e+1d6 dégâts\u003c/strong\u003e (nécrotiques / foudre) et \u003cstrong\u003eattaquent automatiquement de manière autonome\u003c/strong\u003e au début de chacun de vos tours (sans consommer votre Action Bonus ni votre Action Attaquer) ! Les cibles restent plafonnées à 1 PV pour \u003cem\u003eÉchec et Mat\u003c/em\u003e et chaque touche fait monter votre Note de Style.\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {
