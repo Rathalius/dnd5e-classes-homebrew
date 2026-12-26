@@ -90,6 +90,30 @@ const STANCE_DEFS = {
   }
 };
 
+export const DT_PATH_COLORS = Object.freeze({
+  none: "#dc2626",       // Rouge (niv. 1-2)
+  virtuose: "#dc2626",   // Rouge (Dante)
+  neant: "#2563eb",      // Bleu (Vergil)
+  grimoire: "#9333ea",   // Violet (V)
+  catalyseur: "#06b6d4"  // Cyan (Nero)
+});
+
+/**
+ * Consomme `amount` runes de DT et synchronise les charges sur la fiche.
+ * @returns {Promise<boolean>}
+ */
+export async function consumeDtRunes(actor, amount, label = "Capacité DT") {
+  const state = foundry.utils.deepClone(await getOrInitFielLameState(actor));
+  if ((state.dtCurrent ?? 0) < amount) {
+    ui.notifications.warn(`${label} requiert ${amount} rune(s) de DT (actuel : ${state.dtCurrent ?? 0}/${state.dtMax}).`);
+    return false;
+  }
+  state.dtCurrent = Math.max(0, state.dtCurrent - amount);
+  await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+  await syncDevilTriggerItemUses(actor, state);
+  return true;
+}
+
 function getPrimaryToken(actor) {
   return actor?.getActiveTokens?.()?.[0] ?? canvas.tokens?.controlled?.find(t => t.actor?.id === actor?.id) ?? null;
 }
@@ -130,12 +154,13 @@ export async function onDevilTriggerTransform(actor, isActive) {
         };
         await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
       }
+      const dtColor = level >= 3 ? (DT_PATH_COLORS[state.selectedPath] ?? DT_PATH_COLORS.none) : DT_PATH_COLORS.none;
       await token.document.update({
         "texture.scaleX": (state.preTransformToken.scaleX || 1) * 1.12,
         "texture.scaleY": (state.preTransformToken.scaleY || 1) * 1.12,
         "light.bright": Math.max(2, state.preTransformToken.bright || 0),
         "light.dim": Math.max(5, state.preTransformToken.dim || 0),
-        "light.color": "#dc2626"
+        "light.color": dtColor
       });
     } else if (state.preTransformToken) {
       const prev = state.preTransformToken;

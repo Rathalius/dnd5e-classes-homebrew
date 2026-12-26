@@ -53,6 +53,7 @@ import {
   addRoyalGuardCharge,
   triggerReadGrimoire,
   consumeSssFinisher,
+  consumeDtRunes,
   syncFeatureUses
 } from "./fiel-lame/fl-subclasses.mjs";
 import {
@@ -362,8 +363,14 @@ Hooks.on("dnd5e.postUseActivity", async (activity) => {
   if (actId === "actFlGriFin00001") return consumeSssFinisher(actor, "Échec et Mat Royal");
 
   // Voie du Néant
-  if (actId === "actFlNeaLam00001") return markTargetSpectralBlade(actor, targetToken);
+  if (actId === "actFlNeaLam00001") {
+    const paid = await consumeDtRunes(actor, 1, "Lames Spectrales");
+    if (!paid) return;
+    return markTargetSpectralBlade(actor, targetToken);
+  }
   if (actId === "actFlNeaEnt00001") {
+    const paid = await consumeDtRunes(actor, 2, "Entaille Dimensionnelle");
+    if (!paid) return;
     const fl = await getOrInitFielLameState(actor);
     if (fl.dtActive || (fl.concentration ?? 0) >= 3) {
       const bonusRoll = await new Roll("1d8").evaluate();
@@ -374,8 +381,16 @@ Hooks.on("dnd5e.postUseActivity", async (activity) => {
     }
     return;
   }
-  if (actId === "actFlNeaTp000001") return teleportAdjacentToTarget(actor, targetToken, 60, { requireSpectralMark: true });
-  if (actId === "actFlNeaGrd00001") return activateSpectralBladeRing(actor);
+  if (actId === "actFlNeaTp000001") {
+    const paid = await consumeDtRunes(actor, 1, "Pas du Néant");
+    if (!paid) return;
+    return teleportAdjacentToTarget(actor, targetToken, 60, { requireSpectralMark: true });
+  }
+  if (actId === "actFlNeaGrd00001") {
+    const paid = await consumeDtRunes(actor, 1, "Anneau de Lames Spectrales");
+    if (!paid) return;
+    return activateSpectralBladeRing(actor);
+  }
   if (actId === "actFlNeaSumDop01") return summonFielLameCreature(actor, "npcFlDoppel00001");
   if (actId === "actFlNeaFin00001") return consumeSssFinisher(actor, "Jugement Final (JCE)");
 

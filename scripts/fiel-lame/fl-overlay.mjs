@@ -125,6 +125,10 @@ export async function renderStyleOverlay(actor) {
     ? `<div class="fl-ov-crit">⚡ Crit prêt !</div>`
     : "";
 
+  const lastWpnBadge = state.lastWeaponName
+    ? `<div class="fl-ov-weapon" title="Dernière arme utilisée (anti-spam)">⚔️ ${foundry.utils.escapeHTML(state.lastWeaponName)}</div>`
+    : "";
+
   el.style.setProperty("--fl-rank-color", rank.color);
   el.innerHTML = `
     <button type="button" class="fl-ov-close" title="Masquer l'overlay">×</button>
@@ -134,6 +138,7 @@ export async function renderStyleOverlay(actor) {
       <span class="fl-ov-actor">${actor.name}</span>
       ${dtBadge}
     </div>
+    ${lastWpnBadge}
     ${critBadge}
   `;
 

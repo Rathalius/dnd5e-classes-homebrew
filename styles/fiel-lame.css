@@ -285,6 +285,16 @@
     box-shadow: 0 0 8px #ef4444;
   }
 
+  .fl-style-overlay .fl-ov-weapon {
+    margin-top: 0.2rem;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.67rem;
+    color: #cbd5e1;
+  }
+
   .fl-style-overlay .fl-ov-crit {
     margin-top: 0.2rem;
     font-size: 0.68rem;
