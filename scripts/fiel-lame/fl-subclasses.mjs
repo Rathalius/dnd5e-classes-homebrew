@@ -141,26 +141,19 @@ export async function onDevilTriggerTransform(actor, isActive) {
   const level = getActorFielLameLevel(actor);
   const token = getPrimaryToken(actor);
 
-  // 1) Transformation visuelle du Token (aura démoniaque cramoisie + scale 1.12x)
+  // 1) Transformation visuelle du Token (léger scale ×1.12 ; les éclairs animés sont gérés par fl-vfx.mjs)
   if (token?.document) {
     if (isActive) {
       if (!state.preTransformToken) {
         state.preTransformToken = {
           scaleX: token.document.texture.scaleX ?? 1,
-          scaleY: token.document.texture.scaleY ?? 1,
-          bright: token.document.light.bright ?? 0,
-          dim: token.document.light.dim ?? 0,
-          color: token.document.light.color ?? null
+          scaleY: token.document.texture.scaleY ?? 1
         };
         await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
       }
-      const dtColor = level >= 3 ? (DT_PATH_COLORS[state.selectedPath] ?? DT_PATH_COLORS.none) : DT_PATH_COLORS.none;
       await token.document.update({
         "texture.scaleX": (state.preTransformToken.scaleX || 1) * 1.12,
-        "texture.scaleY": (state.preTransformToken.scaleY || 1) * 1.12,
-        "light.bright": Math.max(2, state.preTransformToken.bright || 0),
-        "light.dim": Math.max(5, state.preTransformToken.dim || 0),
-        "light.color": dtColor
+        "texture.scaleY": (state.preTransformToken.scaleY || 1) * 1.12
       });
     } else if (state.preTransformToken) {
       const prev = state.preTransformToken;
@@ -168,10 +161,7 @@ export async function onDevilTriggerTransform(actor, isActive) {
       await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
       await token.document.update({
         "texture.scaleX": prev.scaleX,
-        "texture.scaleY": prev.scaleY,
-        "light.bright": prev.bright,
-        "light.dim": prev.dim,
-        "light.color": prev.color
+        "texture.scaleY": prev.scaleY
       });
     }
   }

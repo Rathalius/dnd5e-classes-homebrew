@@ -482,7 +482,11 @@ export async function handleFielLameTurnEnd(actor) {
 export async function handleFielLameCombatEnd(actor) {
   if (!hasFielLameClass(actor)) return;
   const state = foundry.utils.deepClone(await getOrInitFielLameState(actor));
+  const wasDtOrSdt = Boolean(state.dtActive || (state.sdtTurnsRemaining ?? 0) > 0);
   state.styleRank = 0;
+  state.dtActive = false;
+  state.sdtTurnsRemaining = 0;
+  state.sdtBacklash = false;
   state.lastWeaponId = null;
   state.lastWeaponName = null;
   state.actedThisTurn = false;
@@ -490,6 +494,17 @@ export async function handleFielLameCombatEnd(actor) {
   state.critAdvantageSourceWeaponName = null;
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
   await syncStyleRankEffect(actor, 0);
+  if (wasDtOrSdt) {
+    await removeTaggedEffect(actor, "devil-trigger");
+    await removeTaggedEffect(actor, "sin-devil-trigger");
+    await onDevilTriggerTransform(actor, false);
+    if (typeof ChatMessage !== "undefined") {
+      await ChatMessage.create({
+        speaker: ChatMessage.getSpeaker({ actor }),
+        content: `<p>🔥 <strong>${actor.name}</strong> : fin du combat — <strong>Devil Trigger</strong> désactivé automatiquement (${state.dtCurrent}/${state.dtMax} runes conservées).</p>`
+      });
+    }
+  }
 }
 
 export async function handleFielLameDamageTaken(actor, damageAmount) {

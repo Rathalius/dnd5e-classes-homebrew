@@ -21,6 +21,7 @@ import {
 import { getFielLameProgression } from "./fl-engine.mjs";
 import { playStyleRankSound } from "./fl-audio.mjs";
 import { activateVirtuoseStance, triggerReadGrimoire } from "./fl-subclasses.mjs";
+import { getSubclassHudInfo } from "./fl-overlay.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
@@ -76,6 +77,7 @@ export class FielLameHUD extends HandlebarsApplicationMixin(ApplicationV2) {
       state,
       rankInfo,
       pathInfo,
+      subclassHud: getSubclassHudInfo(this.actor, state),
       freeSwapsLabel: prog.freeSwaps === Infinity ? "Illimités" : `${prog.freeSwaps}/tour`
     };
   }

@@ -42,6 +42,7 @@ import {
 import { STYLE_RANKS, FIEL_LAME_PATHS, getFielLameProgression } from "./fiel-lame/fl-engine.mjs";
 import { FielLameHUD, FielLameDTHUD } from "./fiel-lame/fl-hud.mjs";
 import { renderStyleOverlay, hideStyleOverlay, getOverlayActorId } from "./fiel-lame/fl-overlay.mjs";
+import { syncActorLightningAura, syncAllSceneLightningAuras, removeTokenLightningAura } from "./fiel-lame/fl-vfx.mjs";
 import {
   summonFielLameCreature,
   teleportAdjacentToTarget,
@@ -187,7 +188,43 @@ Hooks.once("ready", () => {
   if (game.user?.character && hasFielLameClass(game.user.character)) {
     renderStyleOverlay(game.user.character);
   }
+  syncAllSceneLightningAuras();
 });
+
+Hooks.on("canvasReady", () => {
+  syncAllSceneLightningAuras();
+});
+
+Hooks.on("deleteToken", (tokenDoc) => {
+  removeTokenLightningAura(tokenDoc.id);
+  refreshGrimoireCheckmateIndicators();
+});
+
+Hooks.on("updateToken", (_tokenDoc, changes) => {
+  if ("x" in changes || "y" in changes) {
+    refreshGrimoireCheckmateIndicators();
+  }
+});
+
+/**
+ * Rafraîchit en temps réel l'indicateur Échec et Mat (≤ 20 ft) sur l'overlay et le HUD Style
+ * pour les Fiel-Lames de la Voie du Grimoire lorsqu'un token bouge ou qu'un ennemi perd des PV.
+ */
+function refreshGrimoireCheckmateIndicators() {
+  const ovActorId = getOverlayActorId();
+  if (ovActorId) {
+    const ovActor = game.actors?.get(ovActorId);
+    const fl = ovActor?.getFlag(MODULE_ID, FL_FLAG_KEY);
+    if (fl?.selectedPath === "grimoire") renderStyleOverlay(ovActor);
+  }
+  for (const [actorId, hud] of activeFielLameStyleHuds.entries()) {
+    if (!hud?.rendered) continue;
+    const a = game.actors?.get(actorId);
+    if (a?.getFlag(MODULE_ID, FL_FLAG_KEY)?.selectedPath === "grimoire") {
+      hud.render({ force: false });
+    }
+  }
+}
 
 /**
  * Met à jour l'overlay flottant DMC lorsqu'on sélectionne un token Fiel-Lame sur le canvas.
@@ -269,6 +306,39 @@ Hooks.on("getActorSheetHeaderButtons", (sheet, buttons) => {
 });
 
 /**
+ * Synergie Critique : accorde automatiquement l'Avantage sur le prochain jet d'attaque
+ * avec une arme ou un familier différent de celui ayant réalisé le coup critique.
+ */
+Hooks.on("dnd5e.preRollAttack", (rollConfig) => {
+  const item = rollConfig?.subject?.item ?? null;
+  const actor = rollConfig?.subject?.actor ?? item?.actor ?? null;
+  if (!actor || !item) return;
+
+  let owner = null;
+  let weaponKey = null;
+
+  const summonOwnerId = actor.getFlag(MODULE_ID, "summonOwnerId");
+  if (summonOwnerId) {
+    owner = game.actors?.get(summonOwnerId) ?? null;
+    weaponKey = String(actor.getFlag(MODULE_ID, "summonKind") || actor.id);
+  } else if (hasFielLameClass(actor)) {
+    owner = actor;
+    weaponKey = String(item.id || item.type || "unknown");
+  }
+
+  if (!owner || !hasFielLameClass(owner)) return;
+  const fl = owner.getFlag(MODULE_ID, FL_FLAG_KEY);
+  if (!fl?.critAdvantageSourceWeaponId) return;
+
+  if (fl.critAdvantageSourceWeaponId !== weaponKey) {
+    rollConfig.advantage = true;
+    if (Array.isArray(rollConfig.rolls) && rollConfig.rolls[0]?.options) {
+      rollConfig.rolls[0].options.advantage = true;
+    }
+  }
+});
+
+/**
  * Automatisation du gain de Style dès qu'un Fiel-Lame lance un jet d'attaque (dnd5e v4+ & v6+).
  */
 Hooks.on("dnd5e.rollAttack", async (arg1, arg2) => {
@@ -293,13 +363,22 @@ Hooks.on("dnd5e.rollAttack", async (arg1, arg2) => {
   const targetAc = targetToken?.actor?.system?.attributes?.ac?.value ?? null;
   const isHit = isCrit || (!isFumble && (targetAc === null || (roll?.total ?? 0) >= targetAc));
 
-  // Si l'attaquant est une invocation (Familier Ombre/Foudre ou Doppelgänger), fait monter le Style du maître uniquement si ça touche !
+  // Si l'attaquant est une invocation (Familier Ombre/Foudre/Cauchemar ou Doppelgänger), fait monter le Style du maître uniquement si ça touche !
   const summonOwnerId = actor.getFlag(MODULE_ID, "summonOwnerId");
   if (summonOwnerId) {
     const owner = game.actors?.get(summonOwnerId);
-    if (owner && owner.isOwner && hasFielLameClass(owner) && isHit) {
-      const summonKind = actor.getFlag(MODULE_ID, "summonKind") || actor.id;
-      await registerStyledAttack(owner, summonKind, "summon", isCrit, actor.name);
+    if (owner && owner.isOwner && hasFielLameClass(owner)) {
+      const summonKind = String(actor.getFlag(MODULE_ID, "summonKind") || actor.id);
+      if (isHit) {
+        await registerStyledAttack(owner, summonKind, "summon", isCrit, actor.name);
+      } else {
+        const state = foundry.utils.deepClone(await getOrInitFielLameState(owner));
+        if (state.critAdvantageSourceWeaponId && state.critAdvantageSourceWeaponId !== summonKind) {
+          state.critAdvantageSourceWeaponId = null;
+          state.critAdvantageSourceWeaponName = null;
+          await owner.setFlag(MODULE_ID, FL_FLAG_KEY, state);
+        }
+      }
     }
     return;
   }
@@ -309,7 +388,12 @@ Hooks.on("dnd5e.rollAttack", async (arg1, arg2) => {
   if (!isHit) {
     // Attaque ratée : +0 Style, +0 DT (la Concentration du Néant ne baisse que sur dégâts subis)
     const state = foundry.utils.deepClone(await getOrInitFielLameState(actor));
+    const weaponKey = String(item.id || item.type || "unknown");
     state.actedThisTurn = true;
+    if (state.critAdvantageSourceWeaponId && state.critAdvantageSourceWeaponId !== weaponKey) {
+      state.critAdvantageSourceWeaponId = null;
+      state.critAdvantageSourceWeaponName = null;
+    }
     await actor.setFlag(MODULE_ID, FL_FLAG_KEY, state);
     ui.notifications.info(`❌ Attaque ratée (${roll?.total ?? "?"}${targetAc !== null ? ` vs CA ${targetAc}` : ""}) : +0 Style.`);
     return;
@@ -355,9 +439,24 @@ Hooks.on("dnd5e.postUseActivity", async (activity) => {
   if (actId === "actFlCatFin00001") return consumeSssFinisher(actor, "Buster Apocalyptique");
 
   // Voie du Grimoire
-  if (actId === "actFlGriSumOmb01") return summonFielLameCreature(actor, "npcFlOmbre000001");
-  if (actId === "actFlGriSumFou01") return summonFielLameCreature(actor, "npcFlFoudre00001");
-  if (actId === "actFlGriSumCau01") return summonFielLameCreature(actor, "npcFlCauchm00001");
+  if (actId === "actFlGriSumOmb01") {
+    const paid = await consumeDtRunes(actor, 1, "Invocation Familier d'Ombre");
+    if (!paid) return;
+    return summonFielLameCreature(actor, "npcFlOmbre000001");
+  }
+  if (actId === "actFlGriSumFou01") {
+    const paid = await consumeDtRunes(actor, 1, "Invocation Familier de Foudre");
+    if (!paid) return;
+    return summonFielLameCreature(actor, "npcFlFoudre00001");
+  }
+  if (actId === "actFlGriSumCau01") {
+    const fl = await getOrInitFielLameState(actor);
+    if (!fl.dtActive) {
+      const paid = await consumeDtRunes(actor, 3, "Invocation Cauchemar");
+      if (!paid) return;
+    }
+    return summonFielLameCreature(actor, "npcFlCauchm00001");
+  }
   if (actId === "actFlGriChkAtk01") return teleportAdjacentToTarget(actor, targetToken, 20);
   if (actId === "actFlGriLect0001") return triggerReadGrimoire(actor);
   if (actId === "actFlGriFin00001") return consumeSssFinisher(actor, "Échec et Mat Royal");
@@ -391,7 +490,14 @@ Hooks.on("dnd5e.postUseActivity", async (activity) => {
     if (!paid) return;
     return activateSpectralBladeRing(actor);
   }
-  if (actId === "actFlNeaSumDop01") return summonFielLameCreature(actor, "npcFlDoppel00001");
+  if (actId === "actFlNeaSumDop01") {
+    const fl = await getOrInitFielLameState(actor);
+    if (!fl.dtActive) {
+      const paid = await consumeDtRunes(actor, 2, "Invocation Doppelgänger d'Ombre");
+      if (!paid) return;
+    }
+    return summonFielLameCreature(actor, "npcFlDoppel00001");
+  }
   if (actId === "actFlNeaFin00001") return consumeSssFinisher(actor, "Jugement Final (JCE)");
 
   // Voie du Virtuose
@@ -573,9 +679,14 @@ Hooks.on("updateActor", async (actor, changes, options, userId) => {
     if (getOverlayActorId() === actor.id || game.user?.character?.id === actor.id || actor.isOwner) {
       renderStyleOverlay(actor);
     }
+    syncActorLightningAura(actor);
   }
 
   if (options?._fielLameDamageTaken > 0 && game.user.id === userId) {
     await handleFielLameDamageTaken(actor, options._fielLameDamageTaken);
+  }
+
+  if (foundry.utils.hasProperty(changes, "system.attributes.hp.value")) {
+    refreshGrimoireCheckmateIndicators();
   }
 });

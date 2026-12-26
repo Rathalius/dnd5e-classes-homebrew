@@ -21,6 +21,11 @@
         Dernière arme : <strong>{{#if state.lastWeaponName}}{{state.lastWeaponName}}{{else}}Aucune{{/if}}</strong>
         {{#if state.actedThisTurn}}<span class="fl-acted-ok">✓ Actif</span>{{else}}<span class="fl-acted-warn">⏳ Pas encore agi</span>{{/if}}
       </div>
+      {{#if subclassHud}}
+        <div class="fl-hud-sub {{subclassHud.cls}}" title="{{subclassHud.title}}">
+          {{subclassHud.text}}
+        </div>
+      {{/if}}
     </div>
   </header>
 
