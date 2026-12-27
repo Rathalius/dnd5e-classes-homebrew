@@ -20,6 +20,14 @@ import { onDevilTriggerTransform, syncFeatureUses, triggerGrimoireAutoAttacks } 
 export const MODULE_ID = "dnd5e-classes-homebrew";
 export const FL_FLAG_KEY = "fielLameState";
 
+export const DT_DAMAGE_TYPES = Object.freeze({
+  none: { type: "fire", label: "Feu" },
+  virtuose: { type: "fire", label: "Feu" },
+  neant: { type: "force", label: "Force" },
+  grimoire: { type: "necrotic", label: "Nécrotique" },
+  catalyseur: { type: "lightning", label: "Foudre" }
+});
+
 export function hasFielLameClass(actor) {
   return Boolean(
     actor?.items?.find(
@@ -409,14 +417,15 @@ export async function toggleDevilTrigger(actor) {
   next.dtActive = true;
   await actor.setFlag(MODULE_ID, FL_FLAG_KEY, next);
 
+  const dtDmg = DT_DAMAGE_TYPES[next.selectedPath] ?? DT_DAMAGE_TYPES.none;
   await applyTimedEffect(actor, {
     flagTag: "devil-trigger",
-    name: "Devil Trigger (Transformation)",
+    name: `Devil Trigger (+1d6 ${dtDmg.label}, +10 ft)`,
     img: "icons/creatures/magical/spirit-fire-orange.webp",
     changes: [
       { key: "system.attributes.movement.walk", type: "add", value: "10" },
-      { key: "system.rolls.damage.mwak.bonus", type: "add", value: "+1d6" },
-      { key: "system.rolls.damage.rwak.bonus", type: "add", value: "+1d6" }
+      { key: "system.bonuses.mwak.damage", type: "add", value: `+1d6[${dtDmg.type}]` },
+      { key: "system.bonuses.rwak.damage", type: "add", value: `+1d6[${dtDmg.type}]` }
     ],
     rounds: 10
   });
@@ -428,7 +437,7 @@ export async function toggleDevilTrigger(actor) {
       <div class="fl-chat-card" style="border-left: 4px solid #ef4444; padding-left: 8px;">
         <h3>👹 DEVIL TRIGGER ACTIVÉ — ${actor.name}</h3>
         <p>Runes : <strong>${next.dtCurrent}/${next.dtMax}</strong> (draine 2 runes au début de chaque tour).</p>
-        <p><small>Effets : +10 ft vitesse, +1d6 dégâts démoniaques par attaque d'arme, régénération +${getRegenMod(actor)} PV/tour.</small></p>
+        <p><small>Effets : +10 ft vitesse, <strong>+1d6 ${dtDmg.label}</strong> automatique par attaque d'arme, régénération +${getRegenMod(actor)} PV/tour.</small></p>
       </div>
     `
   });
@@ -459,14 +468,15 @@ export async function activateSinDevilTrigger(actor) {
   await syncDevilTriggerItemUses(actor, next);
 
   await removeTaggedEffect(actor, "devil-trigger");
+  const sdtDmg = DT_DAMAGE_TYPES[next.selectedPath] ?? DT_DAMAGE_TYPES.none;
   await applyTimedEffect(actor, {
     flagTag: "sin-devil-trigger",
-    name: "Sin Devil Trigger",
+    name: `Sin Devil Trigger (+2d8 ${sdtDmg.label}, Vol 60 ft)`,
     img: "icons/magic/fire/blast-jet-stream-embers-orange.webp",
     changes: [
       { key: "system.attributes.movement.fly", type: "upgrade", value: "60" },
-      { key: "system.rolls.damage.mwak.bonus", type: "add", value: "+2d8" },
-      { key: "system.rolls.damage.rwak.bonus", type: "add", value: "+2d8" }
+      { key: "system.bonuses.mwak.damage", type: "add", value: `+2d8[${sdtDmg.type}]` },
+      { key: "system.bonuses.rwak.damage", type: "add", value: `+2d8[${sdtDmg.type}]` }
     ],
     rounds: 2
   });
@@ -476,7 +486,7 @@ export async function activateSinDevilTrigger(actor) {
     content: `
       <div class="fl-chat-card" style="border-left: 4px solid #a855f7; padding-left: 8px;">
         <h3>👑 SIN DEVIL TRIGGER — ${actor.name}</h3>
-        <p>10 runes consumées ! <strong>2 tours</strong> de forme apocalyptique : Vol 60 ft, +2d8 dégâts démoniaques, résistances physiques/élémentaires.</p>
+        <p>10 runes consumées ! <strong>2 tours</strong> de forme apocalyptique : Vol 60 ft, <strong>+2d8 ${sdtDmg.label}</strong> automatique par attaque d'arme, résistances physiques/élémentaires.</p>
         <p><small>⚠️ Contrecoup à la fin : DT à 0, Style retombé à D, 1 tour sans génération de DT.</small></p>
       </div>
     `

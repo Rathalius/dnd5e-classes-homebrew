@@ -295,6 +295,7 @@ export async function syncGrimoirePromotionOnSummons(ownerActor, dtActive) {
 
     const existingIds = a.effects.filter(e => e.getFlag(MODULE_ID, "flEffectTag") === "promotion-demoniaque").map(e => e.id);
     if (dtActive && existingIds.length === 0) {
+      const promoType = summonKind === "npcFlOmbre000001" ? "necrotic" : "lightning";
       await a.createEmbeddedDocuments("ActiveEffect", [{
         _id: foundry.utils.randomID(),
         name: "Promotion Démoniaque (+1d6 & Autonome)",
@@ -303,8 +304,8 @@ export async function syncGrimoirePromotionOnSummons(ownerActor, dtActive) {
         statuses: [],
         system: {
           changes: [
-            { key: "system.rolls.damage.msak.bonus", type: "add", value: "+1d6" },
-            { key: "system.rolls.damage.rsak.bonus", type: "add", value: "+1d6" }
+            { key: "system.bonuses.msak.damage", type: "add", value: `+1d6[${promoType}]` },
+            { key: "system.bonuses.rsak.damage", type: "add", value: `+1d6[${promoType}]` }
           ]
         },
         flags: { [MODULE_ID]: { flEffectTag: "promotion-demoniaque" } }
