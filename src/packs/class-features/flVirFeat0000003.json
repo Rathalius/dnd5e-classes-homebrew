@@ -101,10 +101,64 @@
                                                                                   "value":  1,
                                                                                   "type":  "bonus"
                                                                               }
+                                                           },
+                                      "actFlVirDanse001":  {
+                                                               "_id":  "actFlVirDanse001",
+                                                               "type":  "attack",
+                                                               "name":  "Danse Macabre (1 DT — +1 Style \u0026 2d6 Feu)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 1 rune DT"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "attack":  {
+                                                                              "ability":  "",
+                                                                              "bonus":  "",
+                                                                              "flat":  false,
+                                                                              "type":  {
+                                                                                           "value":  "melee",
+                                                                                           "classification":  "weapon"
+                                                                                       }
+                                                                          },
+                                                               "damage":  {
+                                                                              "includeBase":  false,
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  2,
+                                                                                                "denomination":  6,
+                                                                                                "bonus":  "@abilities.cha.mod",
+                                                                                                "types":  [
+                                                                                                              "fire"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "15",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
                                                            }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003eUtilisez l\u0027une des \u003cstrong\u003e4 Actions Bonus\u003c/strong\u003e ci-dessous pour activer une Stance (remplace la précédente et ajoute automatiquement son feat dédié sur votre fiche ; sous \u003cstrong\u003eDT au niv. 14+\u003c/strong\u003e, vous pouvez maintenir \u003cstrong\u003e2 Stances simultanément\u003c/strong\u003e) :\u003c/p\u003e\n\u003cul\u003e\n  \u003cli\u003e\u003cstrong\u003e- Faucon (Mobilité) :\u003c/strong\u003e +5 ft de vitesse et débloque \u003cem\u003eTéléportation du Faucon\u003c/em\u003e (Action Bonus : téléportation 15 ft sans attaque d\u0027opportunité).\u003c/li\u003e\n  \u003cli\u003e\u003cstrong\u003e- Garde Royale (Parade) :\u003c/strong\u003e débloque \u003cem\u003eParade Royale\u003c/em\u003e (Réaction : réduit les dégâts de \u003ccode\u003e1d8 + Mod. CHA\u003c/code\u003e, ou \u003ccode\u003e2d8\u003c/code\u003e au niv. 14+, et stocke +1 charge sur \u003cem\u003eLibération Royale\u003c/em\u003e, max 3).\u003c/li\u003e\n  \u003cli\u003e\u003cstrong\u003e- Maître d\u0027Armes (Mêlée) :\u003c/strong\u003e débloque \u003cem\u003eEnchaînement du Maître\u003c/em\u003e (Action Bonus : frappe d\u0027arme supplémentaire à \u003ccode\u003e1d6\u003c/code\u003e tranchant).\u003c/li\u003e\n  \u003cli\u003e\u003cstrong\u003e- Flingueur (Distance) :\u003c/strong\u003e ignore le Désavantage à distance à 5 ft et débloque \u003cem\u003eTir Ricochet\u003c/em\u003e (Action Bonus : tir ricochet sur une 2e cible à 15 ft, \u003ccode\u003e1d6 + Mod. DEX\u003c/code\u003e).\u003c/li\u003e\n\u003c/ul\u003e",
+                                       "value":  "\u003cp\u003eUtilisez l\u0027une des \u003cstrong\u003e4 Actions Bonus\u003c/strong\u003e ci-dessous pour activer une Stance (remplace la précédente et ajoute automatiquement son feat dédié sur votre fiche ; sous \u003cstrong\u003eDT au niv. 14+\u003c/strong\u003e, vous pouvez maintenir \u003cstrong\u003e2 Stances simultanément\u003c/strong\u003e) :\u003c/p\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003e- Faucon (Mobilité) :\u003c/strong\u003e +5 ft de vitesse et débloque \u003cem\u003eTéléportation du Faucon\u003c/em\u003e (Action Bonus : 15 ft, ou \u003cstrong\u003e30 ft sous DT\u003c/strong\u003e).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e- Garde Royale (Parade) :\u003c/strong\u003e débloque \u003cem\u003eParade Royale\u003c/em\u003e (Réaction : réduit de \u003ccode\u003e1d8 + CHA\u003c/code\u003e et stocke +1 charge sur \u003cem\u003eLibération Royale\u003c/em\u003e, ou \u003cstrong\u003e+2 charges sous DT\u003c/strong\u003e).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e- Maître d\u0027Armes (Mêlée) :\u003c/strong\u003e \u003cstrong\u003e+2 dégâts en mêlée\u003c/strong\u003e et débloque \u003cem\u003eEnchaînement du Maître\u003c/em\u003e (Action Bonus : attaque de mêlée \u003ccode\u003e1d8 + FOR/DEX\u003c/code\u003e tranchant, \u003cstrong\u003e+1d6 Feu sous DT\u003c/strong\u003e).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e- Flingueur (Distance) :\u003c/strong\u003e ignore le Désavantage à 5 ft et débloque \u003cem\u003eTir Ricochet\u003c/em\u003e (Action Bonus : \u003ccode\u003e1d6 + DEX\u003c/code\u003e perforant, \u003cstrong\u003e+1d6 Feu sous DT\u003c/strong\u003e).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e- Danse Macabre (1 DT — Action Bonus) :\u003c/strong\u003e dépensez \u003cstrong\u003e1 rune DT\u003c/strong\u003e pour frapper jusqu\u0027à 15 ft (\u003ccode\u003e2d6 + CHA\u003c/code\u003e Feu) et gagner immédiatement \u003cstrong\u003e+1 rang de Style\u003c/strong\u003e sans anti-spam.\u003c/li\u003e\u003c/ul\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

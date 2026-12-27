@@ -105,14 +105,15 @@ const STANCE_DEFS = {
     name: "Stance : Maître d'Armes",
     img: "icons/skills/melee/blade-tips-double-blue.webp",
     featName: "Enchaînement du Maître (Stance)",
-    featDesc: "<p><strong>Action Bonus :</strong> Portez une frappe d'arme supplémentaire infligeant <code>1d6</code> dégâts tranchants.</p>",
-    changes: [],
+    featDesc: "<p><strong>Passif :</strong> +2 dégâts sur vos attaques de mêlée. <strong>Action Bonus :</strong> Portez une attaque de mêlée stylée infligeant <code>1d8 + Mod. FOR/DEX</code> tranchant (compte comme une arme différente pour le Style ; <code>+1d6</code> Feu sous <em>Devil Trigger</em>).</p>",
+    changes: [{ key: "system.bonuses.mwak.damage", type: "add", value: "+2" }],
     activities: {
       actFlStcSwdEn001: {
-        _id: "actFlStcSwdEn001", type: "damage", name: "Enchaînement du Maître (+1d6)",
+        _id: "actFlStcSwdEn001", type: "attack", name: "Enchaînement du Maître (1d8 + Mod.)",
         activation: { type: "bonus", value: 1, condition: "" },
         consumption: { targets: [], scaling: { allowed: false } },
-        damage: { parts: [{ number: 1, denomination: 6, bonus: "", types: ["slashing"], custom: { enabled: false, formula: "" } }] },
+        attack: { ability: "", bonus: "", flat: false, type: { value: "melee", classification: "weapon" } },
+        damage: { includeBase: false, parts: [{ number: 1, denomination: 8, bonus: "@mod", types: ["slashing"], custom: { enabled: false, formula: "" } }] },
         range: { value: "5", units: "ft" },
         target: { affects: { count: "1", type: "creatures" } }
       }
@@ -268,8 +269,8 @@ export async function onDevilTriggerTransform(actor, isActive) {
     }
   }
 
-  // 3) Grimoire Niv. 10+ : Promotion Démoniaque automatique sur les familiers Ombre / Foudre présents sur la scène
-  if (state.selectedPath === "grimoire" && level >= 10) {
+  // 3) Grimoire Niv. 3+ : Renforcement DT automatique sur les familiers (+1d4 & +10 ft dès niv. 3 ; +1d6 & Autonome dès niv. 10)
+  if (state.selectedPath === "grimoire" && level >= 3) {
     await syncGrimoirePromotionOnSummons(actor, isActive);
   }
 
@@ -295,17 +296,23 @@ export async function syncGrimoirePromotionOnSummons(ownerActor, dtActive) {
 
     const existingIds = a.effects.filter(e => e.getFlag(MODULE_ID, "flEffectTag") === "promotion-demoniaque").map(e => e.id);
     if (dtActive && existingIds.length === 0) {
+      const ownerLevel = getActorFielLameLevel(ownerActor);
       const promoType = summonKind === "npcFlOmbre000001" ? "necrotic" : "lightning";
+      const dieFormula = ownerLevel >= 10 ? `+1d6[${promoType}]` : `+1d4[${promoType}]`;
+      const effName = ownerLevel >= 10
+        ? "Promotion Démoniaque (+1d6, +10 ft & Autonome)"
+        : "Lien Démoniaque DT (+1d4 & +10 ft)";
       await a.createEmbeddedDocuments("ActiveEffect", [{
         _id: foundry.utils.randomID(),
-        name: "Promotion Démoniaque (+1d6 & Autonome)",
+        name: effName,
         img: "icons/magic/defensive/barrier-shield-dome-blue-purple.webp",
         type: "base",
         statuses: [],
         system: {
           changes: [
-            { key: "system.bonuses.msak.damage", type: "add", value: `+1d6[${promoType}]` },
-            { key: "system.bonuses.rsak.damage", type: "add", value: `+1d6[${promoType}]` }
+            { key: "system.attributes.movement.walk", type: "add", value: "10" },
+            { key: "system.bonuses.msak.damage", type: "add", value: dieFormula },
+            { key: "system.bonuses.rsak.damage", type: "add", value: dieFormula }
           ]
         },
         flags: { [MODULE_ID]: { flEffectTag: "promotion-demoniaque" } }
@@ -484,9 +491,9 @@ export async function summonFielLameCreature(actor, npcId) {
   });
   await canvas.scene.createEmbeddedDocuments("Token", [tokenData.toObject()]);
 
-  // Si Grimoire niv. 10+ et DT déjà actif -> applique Promotion Démoniaque immédiatement !
+  // Si Grimoire niv. 3+ et DT déjà actif -> applique le renforcement DT immédiatement !
   const state = await getOrInitFielLameState(actor);
-  if (state.dtActive && state.selectedPath === "grimoire" && level >= 10) {
+  if (state.dtActive && state.selectedPath === "grimoire" && level >= 3) {
     setTimeout(() => syncGrimoirePromotionOnSummons(actor, true), 250);
   }
 
@@ -770,11 +777,50 @@ export async function addRoyalGuardCharge(actor, amount = 1) {
 }
 
 /**
+ * Grimoire : Soin des Familiers (1 DT, Action Bonus) :
+ * Soigne les familiers vivants sur la scène de 1d8 + Mod. CHA PV.
+ */
+export async function triggerGrimoireFrenzy(actor) {
+  const chaMod = actor.system?.abilities?.cha?.mod ?? 0;
+  const healRoll = await new Roll("1d8 + @cha", { cha: chaMod }).evaluate();
+  const healAmount = Math.max(1, healRoll.total);
+
+  const healedNames = [];
+  for (const tok of canvas.tokens?.placeables ?? []) {
+    const a = tok.actor;
+    if (!a || !a.isOwner) continue;
+    if (a.getFlag(MODULE_ID, "summonOwnerId") !== actor.id) continue;
+    const kind = a.getFlag(MODULE_ID, "summonKind");
+    if (kind !== "npcFlOmbre000001" && kind !== "npcFlFoudre00001") continue;
+    const hp = a.system?.attributes?.hp;
+    if (!hp || hp.value <= 0) continue;
+    const nextHp = Math.min(hp.max, hp.value + healAmount);
+    await a.update({ "system.attributes.hp.value": nextHp });
+    healedNames.push(`${a.name} (${hp.value} → ${nextHp}/${hp.max} PV)`);
+  }
+
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `
+      <div class="fl-chat-card" style="border-left: 4px solid #9333ea; padding-left: 8px;">
+        <h4>📖 Soin des Familiers (1 DT) — ${actor.name}</h4>
+        <p><strong>Soin (+${healAmount} PV) :</strong> ${healedNames.length ? healedNames.join(", ") : "Aucun familier vivant sur la scène"}.</p>
+      </div>
+    `
+  });
+}
+
+/**
  * Grimoire : Lecture du Grimoire (+2 DT, +3 si un Familier est actif sur la scène).
+ * Bloqué si le Devil Trigger / SDT est actuellement actif.
  */
 export async function triggerReadGrimoire(actor) {
   const state = foundry.utils.deepClone(await getOrInitFielLameState(actor));
   if (state.dtMax <= 0) return;
+  if (state.dtActive || (state.sdtTurnsRemaining ?? 0) > 0) {
+    ui.notifications.warn("Impossible de générer des runes DT pendant que le Devil Trigger est actif !");
+    return;
+  }
   const hasSummonOnScene = (canvas.tokens?.placeables ?? []).some(
     t => t.actor?.getFlag(MODULE_ID, "summonOwnerId") === actor.id
   );

@@ -54,6 +54,7 @@ import {
   activateVirtuoseStance,
   addRoyalGuardCharge,
   triggerReadGrimoire,
+  triggerGrimoireFrenzy,
   consumeSssFinisher,
   consumeDtRunes,
   syncFeatureUses,
@@ -485,6 +486,18 @@ Hooks.on("dnd5e.preRollDamage", (rollConfig) => {
     }
   }
 
+  // Bonus DT des sous-classes sur leurs capacités signatures :
+  // - Virtuose sous DT : Enchaînement du Maître & Tir Ricochet gagnent +1d6 Feu
+  // - Catalyseur sous DT : Bras Démoniaque (Buster) gagne +1d8 Foudre
+  const ownerInDt = Boolean(fl?.dtActive || (fl?.sdtTurnsRemaining ?? 0) > 0);
+  if (ownerInDt && Array.isArray(rollConfig.rolls) && Array.isArray(rollConfig.rolls[0]?.parts)) {
+    if (activity?._id === "actFlStcSwdEn001" || activity?._id === "actFlStcGunRc001") {
+      rollConfig.rolls[0].parts.push("1d6[fire]");
+    } else if (activity?._id === "actFlCatBus00001") {
+      rollConfig.rolls[0].parts.push("1d8[lightning]");
+    }
+  }
+
   // Cas 2 : jet de dégâts d'arme ou d'attaque de familier → ajoute automatiquement +Dé de Style en Force (1×/tour, double sur critique)
   if (!rank.die || fl?.styleDieUsedThisTurn) return;
   const isWeaponOrSummon = Boolean(summonOwnerId) || item.type === "weapon" || activity?.type === "attack";
@@ -564,8 +577,12 @@ Hooks.on("dnd5e.postUseActivity", async (activity) => {
 
   if (!actor.isOwner || !hasFielLameClass(actor)) return;
 
-  // Voie du Catalyseur
-  if (actId === "actFlCatExcChg01") return addExceedCharges(actor, 1);
+  // Voie du Catalyseur (sous DT : Surcharge génère +2 Exceed au lieu de 1)
+  if (actId === "actFlCatExcChg01") {
+    const fl = await getOrInitFielLameState(actor);
+    const gain = (fl.dtActive || (fl.sdtTurnsRemaining ?? 0) > 0) ? 2 : 1;
+    return addExceedCharges(actor, gain, gain === 2 ? "Surcharge DT (+2 Exceed)" : "Surcharge (Action Bonus)");
+  }
   if (actId === "actFlCatFin00001") return consumeSssFinisher(actor, "Buster Apocalyptique");
 
   // Voie du Grimoire
@@ -579,6 +596,11 @@ Hooks.on("dnd5e.postUseActivity", async (activity) => {
     if (!paid) return;
     return summonFielLameCreature(actor, "npcFlFoudre00001");
   }
+  if (actId === "actFlGriFren0001") {
+    const paid = await consumeDtRunes(actor, 1, "Frénésie / Soin des Familiers");
+    if (!paid) return;
+    return triggerGrimoireFrenzy(actor);
+  }
   if (actId === "actFlGriSumCau01") {
     const fl = await getOrInitFielLameState(actor);
     if (!fl.dtActive) {
@@ -587,7 +609,11 @@ Hooks.on("dnd5e.postUseActivity", async (activity) => {
     }
     return summonFielLameCreature(actor, "npcFlCauchm00001");
   }
-  if (actId === "actFlGriChkAtk01") return teleportAdjacentToTarget(actor, targetToken, 20);
+  if (actId === "actFlGriChkAtk01") {
+    const fl = await getOrInitFielLameState(actor);
+    const maxFt = (fl.dtActive || (fl.sdtTurnsRemaining ?? 0) > 0) ? 30 : 20;
+    return teleportAdjacentToTarget(actor, targetToken, maxFt);
+  }
   if (actId === "actFlGriLect0001") return triggerReadGrimoire(actor);
   if (actId === "actFlGriFin00001") return consumeSssFinisher(actor, "Échec et Mat Royal");
 
@@ -643,10 +669,19 @@ Hooks.on("dnd5e.postUseActivity", async (activity) => {
   if (actId === "actFlVirStRyg001") return activateVirtuoseStance(actor, "royalguard");
   if (actId === "actFlVirStSwd001") return activateVirtuoseStance(actor, "swordmaster");
   if (actId === "actFlVirStGun001") return activateVirtuoseStance(actor, "gunslinger");
-  if (actId === "actFlStcRygPr001") return addRoyalGuardCharge(actor, 1);
+  if (actId === "actFlVirDanse001") {
+    const paid = await consumeDtRunes(actor, 1, "Danse Macabre");
+    if (!paid) return;
+    return registerStyledAttack(actor, `danse-macabre-${Date.now()}`, "technique", false, "Danse Macabre (1 DT)");
+  }
+  if (actId === "actFlStcRygPr001") {
+    const fl = await getOrInitFielLameState(actor);
+    const gain = (fl.dtActive || (fl.sdtTurnsRemaining ?? 0) > 0) ? 2 : 1;
+    return addRoyalGuardCharge(actor, gain);
+  }
   if (actId === "actFlVirArsFir01" || actId === "actFlVirArsLgt01" || actId === "actFlVirArsFrc01") {
     const fl = foundry.utils.deepClone(await getOrInitFielLameState(actor));
-    if (fl.dtMax > 0) {
+    if (fl.dtMax > 0 && !fl.dtActive && (fl.sdtTurnsRemaining ?? 0) === 0) {
       fl.dtCurrent = Math.min(fl.dtMax, (fl.dtCurrent ?? 0) + 1);
       await actor.setFlag(MODULE_ID, FL_FLAG_KEY, fl);
       await syncDevilTriggerItemUses(actor, fl);

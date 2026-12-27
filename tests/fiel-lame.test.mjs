@@ -67,8 +67,14 @@ let dmgPass = computeDamageTaken(rt.nextState, 16, true);
 assert.equal(dmgPass.dc, 10);
 assert.equal(dmgPass.nextState.styleRank, 3); // 4 - 1 = 3
 
-// 5. Début de tour DT (draine 2 runes + regen) & Fin de tour (decay -1 si inactif)
+// 5. Pas de génération de DT tant que le DT est actif
 let dtState = { ...rt.nextState, dtCurrent: 3, dtActive: true };
+let atkInDt = computeStyledAttack(dtState, { weaponId: "dagger", weaponName: "Dague", isCrit: false });
+assert.equal(atkInDt.dtGain, 0);
+assert.equal(computeTaunt(dtState, 2).dtGain, 0);
+assert.equal(computeDamageTaken(dtState, 20, true).dtGain, 0);
+
+// 6. Début de tour DT (draine 2 runes + regen) & Fin de tour (decay -1 si inactif)
 let ts = computeTurnStart(dtState, 4);
 assert.equal(ts.nextState.dtCurrent, 1);
 assert.equal(ts.healed, 4);

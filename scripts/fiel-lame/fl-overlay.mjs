@@ -70,6 +70,7 @@ export function getSubclassHudInfo(actor, state) {
   if (path === "grimoire") {
     const chaMod = actor.system?.abilities?.cha?.mod ?? 0;
     const threshold = Math.max(1, chaMod * 2);
+    const maxCheckmateFt = (state.dtActive || (state.sdtTurnsRemaining ?? 0) > 0) ? 30 : 20;
     const myTok = actor.getActiveTokens?.()?.[0] ?? null;
     const eligible = [];
 
@@ -86,7 +87,7 @@ export function getSubclassHudInfo(actor, state) {
         const tCx = (tok.document?.x ?? tok.x) + (tok.w ?? gridSize) / 2;
         const tCy = (tok.document?.y ?? tok.y) + (tok.h ?? gridSize) / 2;
         const distFt = Math.round((Math.hypot(tCx - myCx, tCy - myCy) / gridSize) * gridDist);
-        if (distFt <= 20) {
+        if (distFt <= maxCheckmateFt) {
           eligible.push({ name: tok.name, hp, distFt });
         }
       }
@@ -95,20 +96,20 @@ export function getSubclassHudInfo(actor, state) {
     if (eligible.length > 0) {
       const summary = eligible.length === 1
         ? `${eligible[0].name} (${eligible[0].distFt} ft)`
-        : `${eligible.length} cibles ≤ 20 ft`;
+        : `${eligible.length} cibles ≤ ${maxCheckmateFt} ft`;
       return {
         path,
         cls: "is-grimoire is-ready",
         text: `♟️ Échec & Mat PRÊT : ${summary}`,
-        title: `Ennemis ≤ ${threshold} PV à ≤ 20 ft : ${eligible.map(e => `${e.name} (${e.hp} PV, ${e.distFt} ft)`).join(", ")}`
+        title: `Ennemis ≤ ${threshold} PV à ≤ ${maxCheckmateFt} ft : ${eligible.map(e => `${e.name} (${e.hp} PV, ${e.distFt} ft)`).join(", ")}`
       };
     }
 
     return {
       path,
       cls: "is-grimoire is-muted",
-      text: `♟️ Échec & Mat : aucun (≤ 20 ft)`,
-      title: `Détection Échec et Mat : ennemi hostile à ≤ ${threshold} PV dans un rayon de 20 ft`
+      text: `♟️ Échec & Mat : aucun (≤ ${maxCheckmateFt} ft)`,
+      title: `Détection Échec et Mat : ennemi hostile à ≤ ${threshold} PV dans un rayon de ${maxCheckmateFt} ft`
     };
   }
 

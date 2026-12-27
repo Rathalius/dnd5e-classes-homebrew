@@ -102,9 +102,9 @@ export function computeStyledAttack(state, { weaponId, weaponName = "", actionTy
     styleDelta = next.styleRank - prevRank;
   }
 
-  // Génération de DT (bloquée pendant le tour de contrecoup SDT ou quand SDT/DT actif ? En DT/SDT, la génération de base est suspendue en SDT)
+  // Génération de DT (bloquée pendant le DT actif, le SDT actif ou le tour de contrecoup SDT)
   let dtGain = 0;
-  if (!isStale && !next.sdtBacklash && (next.sdtTurnsRemaining ?? 0) === 0 && next.dtMax > 0) {
+  if (!isStale && !next.dtActive && !next.sdtBacklash && (next.sdtTurnsRemaining ?? 0) === 0 && next.dtMax > 0) {
     const rankInfo = STYLE_RANKS[next.styleRank];
     const beforeDt = next.dtCurrent ?? 0;
     next.dtCurrent = Math.min(next.dtMax, beforeDt + rankInfo.dtGain);
@@ -144,7 +144,7 @@ export function computeTaunt(state, enemyCount = 1) {
   next.actedThisTurn = true;
 
   let dtGain = 0;
-  if (!next.sdtBacklash && (next.sdtTurnsRemaining ?? 0) === 0 && next.dtMax > 0) {
+  if (!next.dtActive && !next.sdtBacklash && (next.sdtTurnsRemaining ?? 0) === 0 && next.dtMax > 0) {
     const beforeDt = next.dtCurrent ?? 0;
     next.dtCurrent = Math.min(next.dtMax, beforeDt + 1);
     dtGain = next.dtCurrent - beforeDt;
@@ -171,7 +171,7 @@ export function computeDamageTaken(state, damageAmount, conSaveSucceeded = false
   next.styleRank = Math.max(0, prevRank - drop);
 
   let dtGain = 0;
-  if (!next.sdtBacklash && (next.sdtTurnsRemaining ?? 0) === 0 && next.dtMax > 0) {
+  if (!next.dtActive && !next.sdtBacklash && (next.sdtTurnsRemaining ?? 0) === 0 && next.dtMax > 0) {
     const before = next.dtCurrent ?? 0;
     next.dtCurrent = Math.min(next.dtMax, before + 1);
     dtGain = next.dtCurrent - before;
