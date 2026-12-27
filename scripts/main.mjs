@@ -37,7 +37,8 @@ import {
   handleFielLameTurnStart,
   handleFielLameTurnEnd,
   handleFielLameDamageTaken,
-  handleFielLameRest
+  handleFielLameRest,
+  isActorInActiveCombat
 } from "./fiel-lame/fl-state.mjs";
 import { STYLE_RANKS, FIEL_LAME_PATHS, getFielLameProgression } from "./fiel-lame/fl-engine.mjs";
 import { FielLameHUD, FielLameDTHUD } from "./fiel-lame/fl-hud.mjs";
@@ -435,10 +436,10 @@ Hooks.on("dnd5e.rollAttack", async (arg1, arg2) => {
 });
 
 /**
- * Automatisation du Dé de Style (1×/tour) selon le rang ACTUEL (C: 1d4, B: 1d6, A: 1d8, S: 1d10, SS: 1d12, SSS: 2d6).
- * Injecte automatiquement le bon dé sur le premier jet de dégâts d'arme/familier du tour (ou sur l'activité Dé de Style).
+ * Automatisation du Dé de Style (1×/tour, dégâts de Force) selon le rang ACTUEL (C: 1d4, B: 1d6, A: 1d8, S: 1d10, SS: 1d12, SSS: 2d6).
+ * Injecte automatiquement le bon dé en Force sur le premier jet de dégâts d'arme/familier du tour (ou sur l'activité Dé de Style).
  */
-const pendingStyleDieOwners = new Set();
+const pendingStyleDieOwners = new Map(); // ownerId -> { die, letter, isCrit }
 
 Hooks.on("dnd5e.preRollDamage", (rollConfig) => {
   const activity = rollConfig?.subject ?? null;
@@ -460,7 +461,7 @@ Hooks.on("dnd5e.preRollDamage", (rollConfig) => {
       return false;
     }
     if (Array.isArray(rollConfig.rolls) && rollConfig.rolls[0]) {
-      rollConfig.rolls[0].parts = [rank.die];
+      rollConfig.rolls[0].parts = [`${rank.die}[force]`];
       rollConfig.rolls[0].options ??= {};
       rollConfig.rolls[0].options.critical = { ...(rollConfig.rolls[0].options.critical ?? {}), allow: true };
       if (fl?.lastAttackWasCrit) {
@@ -468,49 +469,62 @@ Hooks.on("dnd5e.preRollDamage", (rollConfig) => {
         rollConfig.rolls[0].options.isCritical = true;
       }
     }
-    pendingStyleDieOwners.add(owner.id);
+    pendingStyleDieOwners.set(owner.id, { die: rank.die, letter: rank.letter, isCrit: Boolean(fl?.lastAttackWasCrit) });
     return;
   }
 
   // Bonus DT sur Lames Spectrales (Voie du Néant : +1d6 Force sous DT/SDT)
   if (activity?._id === "actFlNeaLam00001" && (fl?.dtActive || (fl?.sdtTurnsRemaining ?? 0) > 0)) {
     if (Array.isArray(rollConfig.rolls) && Array.isArray(rollConfig.rolls[0]?.parts)) {
-      rollConfig.rolls[0].parts.push("1d6");
+      rollConfig.rolls[0].parts.push("1d6[force]");
     }
   }
 
-  // Cas 2 : jet de dégâts d'arme ou d'attaque de familier → ajoute automatiquement +Dé de Style (1×/tour, double sur critique)
+  // Cas 2 : jet de dégâts d'arme ou d'attaque de familier → ajoute automatiquement +Dé de Style en Force (1×/tour, double sur critique)
   if (!rank.die || fl?.styleDieUsedThisTurn) return;
   const isWeaponOrSummon = Boolean(summonOwnerId) || item.type === "weapon" || activity?.type === "attack";
   if (!isWeaponOrSummon) return;
 
   if (Array.isArray(rollConfig.rolls) && Array.isArray(rollConfig.rolls[0]?.parts)) {
-    rollConfig.rolls[0].parts.push(rank.die);
+    rollConfig.rolls[0].parts.push(`${rank.die}[force]`);
     rollConfig.rolls[0].options ??= {};
     rollConfig.rolls[0].options.critical = { ...(rollConfig.rolls[0].options.critical ?? {}), allow: true };
-    pendingStyleDieOwners.add(owner.id);
+    pendingStyleDieOwners.set(owner.id, { die: rank.die, letter: rank.letter, isCrit: Boolean(rollConfig.isCritical || fl?.lastAttackWasCrit) });
   }
 });
 
 Hooks.on("dnd5e.rollDamage", async (arg1, arg2) => {
+  if (pendingStyleDieOwners.size === 0) return;
+
+  // Résout l'acteur propriétaire soit via arg2.subject, soit via la file pendingStyleDieOwners (compat dnd5e v4 & v6)
   const activity = Array.isArray(arg1) ? arg2?.subject : null;
   const item = activity?.item ?? (!Array.isArray(arg1) ? arg1 : null);
   const actor = activity?.actor ?? item?.actor ?? null;
-  if (!actor) return;
 
-  const summonOwnerId = actor.getFlag(MODULE_ID, "summonOwnerId");
-  const owner = summonOwnerId ? game.actors?.get(summonOwnerId) : (hasFielLameClass(actor) ? actor : null);
+  let owner = null;
+  if (actor) {
+    const summonOwnerId = actor.getFlag(MODULE_ID, "summonOwnerId");
+    owner = summonOwnerId ? game.actors?.get(summonOwnerId) : (hasFielLameClass(actor) ? actor : null);
+  }
+  if (!owner || !pendingStyleDieOwners.has(owner.id)) {
+    const firstPendingId = pendingStyleDieOwners.keys().next().value;
+    owner = firstPendingId ? game.actors?.get(firstPendingId) : null;
+  }
   if (!owner || !owner.isOwner || !pendingStyleDieOwners.has(owner.id)) return;
 
+  const info = pendingStyleDieOwners.get(owner.id);
   pendingStyleDieOwners.delete(owner.id);
+
   const fl = foundry.utils.deepClone(await getOrInitFielLameState(owner));
-  const rank = STYLE_RANKS[fl.styleRank ?? 0] ?? STYLE_RANKS[0];
-  const wasCrit = Boolean(fl.lastAttackWasCrit);
-  fl.styleDieUsedThisTurn = true;
+  // Verrouille le 1×/tour en combat (hors combat reste libre pour tester)
+  if (isActorInActiveCombat(owner)) {
+    fl.styleDieUsedThisTurn = true;
+  }
   fl.lastAttackWasCrit = false;
   await owner.setFlag(MODULE_ID, FL_FLAG_KEY, fl);
-  if (rank.die) {
-    ui.notifications.info(`🔥 Dé de Style (${rank.letter} : +${rank.die}${wasCrit ? " ×2 CRITIQUE" : ""}) appliqué (1×/tour) !`);
+
+  if (info?.die) {
+    ui.notifications.info(`🔥 Dé de Style (${info.letter} : +${info.die} Force${info.isCrit ? " ×2 CRITIQUE" : ""}) appliqué (1×/tour) !`);
   }
 });
 
