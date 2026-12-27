@@ -416,6 +416,10 @@ export async function attachOrbToTarget(actor, targetToken = null) {
     return arr.length ? arr.join(", ") : "Aucune";
   };
 
+  const failleParts = ["+1d4 Radiant (1×/round)"];
+  if (level >= 5) failleParts.push("relance des 1 aux dégâts");
+  if (level >= 11) failleParts.push("Crit 19–20");
+
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
     content: `
@@ -427,7 +431,7 @@ export async function attachOrbToTarget(actor, targetToken = null) {
           <li><strong>Immunités dégâts :</strong> ${fmtTrait(traits.di)}</li>
           <li><strong>Immunités états :</strong> ${fmtTrait(traits.ci)}</li>
         </ul>
-        <p><small>💥 <strong>Faille exposée :</strong> les alliés relancent les 1 aux dégâts et obtiennent <strong>Crit 19–20</strong> (ou +${prog.spiritDie} dégâts de Faille 1×/tour). Chaque touche en mêlée déclenche une <strong>Pulsation de Soin</strong> (max <strong>${next.orbState.maxPulsesPerRound}/round</strong>).</small></p>
+        <p><small>💥 <strong>Faille exposée (Niv. ${level}) :</strong> ${failleParts.join(" + ")}. Chaque touche en mêlée déclenche une <strong>Pulsation de Soin</strong> (max <strong>${next.orbState.maxPulsesPerRound}/round</strong>).</small></p>
       </div>
     `
   });

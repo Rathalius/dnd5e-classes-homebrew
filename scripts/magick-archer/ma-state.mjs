@@ -425,7 +425,8 @@ export async function fireRecoveryArrow(actor, allyToken = null) {
   await syncEtherItemUses(actor, spent.nextState);
 
   const ally = allyToken ?? game.user?.targets?.first() ?? null;
-  const prog = getMagickArcherProgression(getActorMagickArcherLevel(actor));
+  const level = getActorMagickArcherLevel(actor);
+  const prog = getMagickArcherProgression(level);
   const intMod = Math.max(1, getIntMod(actor));
   const isElem = spent.nextState.selectedPath === "elementaliste";
   const formula = isElem ? `2d8 + ${intMod}` : `${prog.boltDie} + ${intMod}`;
@@ -433,14 +434,27 @@ export async function fireRecoveryArrow(actor, allyToken = null) {
   const healVal = Math.max(1, roll.total);
 
   const healTarget = ally?.actor ?? actor;
-  const healRes = await applyHealingToActor(healTarget, healVal);
-  const hpNote = healRes.applied
-    ? `<br><small>💚 <strong>${foundry.utils.escapeHTML(ally?.name ?? actor.name)}</strong> : +${healRes.healed} PV (${healRes.hpAfter}/${healRes.effMax} PV)</small>`
-    : "";
+  const targetCurHp = healTarget?.system?.attributes?.hp?.value ?? 1;
+  const isStabilizeOnly = level < 5 && targetCurHp <= 0;
+
+  let hpNote = "";
+  if (isStabilizeOnly) {
+    hpNote = `<br><small>🩹 <strong>${foundry.utils.escapeHTML(ally?.name ?? actor.name)}</strong> est à 0 PV : <strong>stabilisé uniquement</strong> (le relèvement à 0 PV se débloque au niveau 5).</small>`;
+  } else {
+    const healRes = await applyHealingToActor(healTarget, healVal);
+    if (healRes.applied) {
+      hpNote = `<br><small>💚 <strong>${foundry.utils.escapeHTML(ally?.name ?? actor.name)}</strong> : +${healRes.healed} PV (${healRes.hpAfter}/${healRes.effMax} PV)</small>`;
+    }
+  }
+
+  const tierExtras = [];
+  if (level >= 5) tierExtras.push("peut relever à 0 PV");
+  if (level >= 9) tierExtras.push("purge 1 état mineur pour +1 Éther");
+  const extraLabel = tierExtras.length ? ` (${tierExtras.join(", ")})` : "";
 
   await roll.toMessage({
     speaker: ChatMessage.getSpeaker({ actor }),
-    flavor: `💚🏹 <strong>FLÈCHE DE RÉTABLISSEMENT (60 ft)</strong>${ally ? ` → <strong>${foundry.utils.escapeHTML(ally.name)}</strong>` : ""} : restaure <strong>+${healVal} PV</strong>, stabilise/relève à 0 PV et purge 1 état mineur !${hpNote}${isElem ? "<br><small>✨ Voie de l'Élémentaliste : peut verrouiller jusqu'à 2 alliés simultanément !</small>" : ""}`
+    flavor: `💚🏹 <strong>FLÈCHE DE RÉTABLISSEMENT (60 ft)</strong>${ally ? ` → <strong>${foundry.utils.escapeHTML(ally.name)}</strong>` : ""} : ${isStabilizeOnly ? "<strong>Stabilise</strong> l'allié à 0 PV" : `restaure <strong>+${healVal} PV</strong>`}${extraLabel} !${hpNote}${isElem ? "<br><small>✨ Voie de l'Élémentaliste : peut verrouiller jusqu'à 2 alliés simultanément !</small>" : ""}`
   });
 
   return spent.nextState;
