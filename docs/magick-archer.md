@@ -9,7 +9,7 @@ Archer arcanique tactique fusionnant le meilleur du **Magick Archer** (DD1 / DD2
 ## 1. Châssis D&D 5.5 & Arc Magique
 
 - **Caractéristiques principales :** **Intelligence (INT)** (jets d'attaque et dégâts de l'Arc Magique, DD = `8 + BM + Mod. INT`) + **Dextérité (DEX)** (CA, Initiative, dagues de secours).
-- **Dé de vie :** `d8` (`8 + Mod. CON` au niv. 1).
+- **Dé de vie :** `d6` (`6 + Mod. CON` au niv. 1).
 - **Jets de sauvegarde :** Dextérité, Intelligence.
 - **Maîtrises :** Armures légères, dagues, épées courtes, arcs courts/longs, **Arc Magique** (exclusif à la classe).
 - **Bottes d'arme (Weapon Mastery 5.5) :** `2` (niv. 1) → `3` (niv. 5) → `4` (niv. 17).

@@ -9,7 +9,7 @@ Mage-épéiste explosif (*glass cannon* ultra-nerveux) inspiré du **High Scepte
 ## 1. Châssis D&D 5.5 & Contrainte de Main Libre
 
 - **Caractéristiques principales :** **Dextérité (DEX)** (attaques d'épée, CA, esquives) + **Intelligence (INT)** (DD = `8 + BM + Mod. INT`, puissance des détonations).
-- **Dé de vie :** `d8` (`8 + Mod. CON` au niv. 1).
+- **Dé de vie :** `d6` (`6 + Mod. CON` au niv. 1).
 - **Jets de sauvegarde :** Dextérité, Intelligence.
 - **Maîtrises :** Armures légères uniquement, armes simples, épées à une main (épée courte, rapière, cimeterre, **épée longue traitée comme *Finesse***), **Bottes d'arme (Weapon Masteries 5.5)**.
 - **Contrainte signature — Main Libre Obligatoire :** combat avec une épée à une main et garde l'autre main libre (aucun bouclier, aucune arme à deux mains) pour tisser instantanément ses techniques.
