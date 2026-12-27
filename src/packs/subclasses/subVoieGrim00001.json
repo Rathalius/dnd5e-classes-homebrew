@@ -123,5 +123,6 @@
                    "identifier":  "voie-du-grimoire"
                },
     "type":  "subclass",
-    "img":  "icons/sundries/books/book-open-purple.webp"
+    "img":  "icons/sundries/books/book-open-purple.webp",
+    "folder":  "fldSubFielLame01"
 }

@@ -119,5 +119,6 @@
                    "identifier":  "voie-du-virtuose"
                },
     "type":  "subclass",
-    "img":  "icons/weapons/swords/sword-guard-flanged-purple.webp"
+    "img":  "icons/weapons/swords/sword-guard-flanged-purple.webp",
+    "folder":  "fldSubFielLame01"
 }

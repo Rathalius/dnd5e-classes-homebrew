@@ -1,0 +1,50 @@
+[
+    {
+        "_id":  "fldSubCroupier01",
+        "name":  "Croupier",
+        "type":  "Item",
+        "sorting":  "m",
+        "color":  "#b45309",
+        "folder":  null
+    },
+    {
+        "_id":  "fldSubFielLame01",
+        "name":  "Fiel-Lame",
+        "type":  "Item",
+        "sorting":  "m",
+        "color":  "#991b1b",
+        "folder":  null
+    },
+    {
+        "_id":  "fldSubSpiritLn01",
+        "name":  "Lance-Esprit (Spirit Lancer)",
+        "type":  "Item",
+        "sorting":  "m",
+        "color":  "#0f766e",
+        "folder":  null
+    },
+    {
+        "_id":  "fldSubHighScep01",
+        "name":  "Haut Sceptre (High Scepter)",
+        "type":  "Item",
+        "sorting":  "m",
+        "color":  "#9f1239",
+        "folder":  null
+    },
+    {
+        "_id":  "fldSubAlchemis01",
+        "name":  "Alchimiste (Alchemist)",
+        "type":  "Item",
+        "sorting":  "m",
+        "color":  "#1e3a8a",
+        "folder":  null
+    },
+    {
+        "_id":  "fldSubMagickAr01",
+        "name":  "Archer Magique (Magick Archer)",
+        "type":  "Item",
+        "sorting":  "m",
+        "color":  "#3f6212",
+        "folder":  null
+    }
+]

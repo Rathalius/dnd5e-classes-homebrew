@@ -161,5 +161,6 @@
                    "identifier":  "voie-du-neant"
                },
     "type":  "subclass",
-    "img":  "icons/magic/fire/dagger-rune-enchant-blue-gray.webp"
+    "img":  "icons/magic/fire/dagger-rune-enchant-blue-gray.webp",
+    "folder":  "fldSubFielLame01"
 }

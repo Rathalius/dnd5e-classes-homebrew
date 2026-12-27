@@ -157,5 +157,6 @@
                    "identifier":  "voie-du-catalyseur"
                },
     "type":  "subclass",
-    "img":  "icons/skills/melee/blood-slash-foam-red.webp"
+    "img":  "icons/skills/melee/blood-slash-foam-red.webp",
+    "folder":  "fldSubFielLame01"
 }

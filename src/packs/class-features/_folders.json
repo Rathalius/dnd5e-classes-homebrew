@@ -86,5 +86,197 @@
         "type":  "Item",
         "sorting":  "m",
         "folder":  null
+    },
+    {
+        "_id":  "fldAlcBase000001",
+        "name":  "Capacités de base \u0026 Arts",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#d97706",
+        "folder":  "fldAlcRoot000001"
+    },
+    {
+        "_id":  "fldAlcCata000001",
+        "name":  "Voie du Catalyseur Alchimique",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#dc2626",
+        "folder":  "fldAlcRoot000001"
+    },
+    {
+        "_id":  "fldAlcRemp000001",
+        "name":  "Voie du Rempart Doré",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#eab308",
+        "folder":  "fldAlcRoot000001"
+    },
+    {
+        "_id":  "fldAlcRoot000001",
+        "name":  "Alchimiste (Alchemist DDON)",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#b45309",
+        "folder":  null
+    },
+    {
+        "_id":  "fldAlcScul000001",
+        "name":  "Voie du Sculpteur",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#7c3aed",
+        "folder":  "fldAlcRoot000001"
+    },
+    {
+        "_id":  "fldAlcVifA000001",
+        "name":  "Voie du Vif-Argent",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#0284c7",
+        "folder":  "fldAlcRoot000001"
+    },
+    {
+        "_id":  "fldHsBase0000001",
+        "name":  "Capacités de base \u0026 Arts",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#7e22ce",
+        "folder":  "fldHsRoot0000001"
+    },
+    {
+        "_id":  "fldHsEclp0000001",
+        "name":  "Voie de l\u0027Éclipse",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#312e81",
+        "folder":  "fldHsRoot0000001"
+    },
+    {
+        "_id":  "fldHsMira0000001",
+        "name":  "Voie du Mirage",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#9333ea",
+        "folder":  "fldHsRoot0000001"
+    },
+    {
+        "_id":  "fldHsRoot0000001",
+        "name":  "Haut Sceptre (High Scepter)",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#6d28d9",
+        "folder":  null
+    },
+    {
+        "_id":  "fldHsRuin0000001",
+        "name":  "Voie de la Ruine",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#be123c",
+        "folder":  "fldHsRoot0000001"
+    },
+    {
+        "_id":  "fldHsSiph0000001",
+        "name":  "Voie du Siphon",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#0f766e",
+        "folder":  "fldHsRoot0000001"
+    },
+    {
+        "_id":  "fldMaBase0000001",
+        "name":  "Capacités de base \u0026 Traits",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#0891b2",
+        "folder":  "fldMaRoot0000001"
+    },
+    {
+        "_id":  "fldMaElem0000001",
+        "name":  "Voie de l\u0027Élémentaliste",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#16a34a",
+        "folder":  "fldMaRoot0000001"
+    },
+    {
+        "_id":  "fldMaMart0000001",
+        "name":  "Voie du Martyr",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#991b1b",
+        "folder":  "fldMaRoot0000001"
+    },
+    {
+        "_id":  "fldMaRico0000001",
+        "name":  "Voie du Ricochet",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#eab308",
+        "folder":  "fldMaRoot0000001"
+    },
+    {
+        "_id":  "fldMaRivt0000001",
+        "name":  "Voie du Rivet Ardent",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#dc2626",
+        "folder":  "fldMaRoot0000001"
+    },
+    {
+        "_id":  "fldMaRoot0000001",
+        "name":  "Archer Magique (Magick Archer)",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#0e7490",
+        "folder":  null
+    },
+    {
+        "_id":  "fldSlAssa0000001",
+        "name":  "Voie de l\u0027Assaut",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#b45309",
+        "folder":  "fldSlRoot0000001"
+    },
+    {
+        "_id":  "fldSlBase0000001",
+        "name":  "Capacités de base \u0026 Arts",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#0369a1",
+        "folder":  "fldSlRoot0000001"
+    },
+    {
+        "_id":  "fldSlFauc0000001",
+        "name":  "Voie du Faucon",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#1d4ed8",
+        "folder":  "fldSlRoot0000001"
+    },
+    {
+        "_id":  "fldSlReve0000001",
+        "name":  "Voie du Révélateur",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#0f766e",
+        "folder":  "fldSlRoot0000001"
+    },
+    {
+        "_id":  "fldSlRoot0000001",
+        "name":  "Lance-Esprit (Spirit Lancer)",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#0284c7",
+        "folder":  null
+    },
+    {
+        "_id":  "fldSlSanc0000001",
+        "name":  "Voie du Sanctuaire",
+        "type":  "Item",
+        "sorting":  "a",
+        "color":  "#15803d",
+        "folder":  "fldSlRoot0000001"
     }
 ]
