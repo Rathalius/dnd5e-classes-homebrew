@@ -314,7 +314,7 @@
                                            "_id":  "advHsGrnt0000002",
                                            "type":  "ItemGrant",
                                            "level":  2,
-                                           "title":  "Glissement Mirage \u0026 Arts Magiques",
+                                           "title":  "Glissement Mirage (Mirage Shift)",
                                            "icon":  "icons/magic/defensive/illusion-evasion-echo-purple.webp",
                                            "value":  {
 
@@ -325,10 +325,6 @@
                                                                  "items":  [
                                                                                {
                                                                                    "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.hsFeat0000000003",
-                                                                                   "optional":  false
-                                                                               },
-                                                                               {
-                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.hsFeat0000000004",
                                                                                    "optional":  false
                                                                                }
                                                                            ]
@@ -520,6 +516,74 @@
                                                                                }
                                                                            ]
                                                              }
+                                       },
+                                       {
+                                           "_id":  "advHsArtsCh00001",
+                                           "type":  "ItemChoice",
+                                           "level":  2,
+                                           "title":  "Arts Magiques",
+                                           "icon":  "icons/magic/lightning/bolt-forked-blue-yellow.webp",
+                                           "hint":  "Choisissez vos Arts Magiques de Tissage Instantané. Aux niveaux 5, 9, 13 et 17, vous apprenez un nouvel Art et pouvez en remplacer un.",
+                                           "configuration":  {
+                                                                 "allowDrops":  false,
+                                                                 "choices":  {
+                                                                                 "2":  {
+                                                                                           "count":  2,
+                                                                                           "replacement":  false
+                                                                                       },
+                                                                                 "5":  {
+                                                                                           "count":  1,
+                                                                                           "replacement":  true
+                                                                                       },
+                                                                                 "9":  {
+                                                                                           "count":  1,
+                                                                                           "replacement":  true
+                                                                                       },
+                                                                                 "13":  {
+                                                                                            "count":  1,
+                                                                                            "replacement":  true
+                                                                                        },
+                                                                                 "17":  {
+                                                                                            "count":  1,
+                                                                                            "replacement":  true
+                                                                                        }
+                                                                             },
+                                                                 "pool":  [
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.hsArtRuinSh00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.hsArtLumWav00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.hsArtDrkMst00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.hsArtBlkVnm00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.hsArtRuinFg00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.hsArtAbysPl00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.hsArtAethBr00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.hsArtCrmSrg00001"
+                                                                              }
+                                                                          ],
+                                                                 "restriction":  {
+                                                                                     "type":  "feat",
+                                                                                     "subtype":  "",
+                                                                                     "level":  ""
+                                                                                 },
+                                                                 "type":  "feat"
+                                                             },
+                                           "value":  {
+
+                                                     }
                                        }
                                    ]
                }

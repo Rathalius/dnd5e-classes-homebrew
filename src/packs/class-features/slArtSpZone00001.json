@@ -1,0 +1,82 @@
+{
+    "_id":  "slArtSpZone00001",
+    "name":  "Art : Spirit Zone",
+    "type":  "feat",
+    "img":  "icons/magic/light/explosion-star-glow-yellow.webp",
+    "folder":  "fldSlArts0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 3 pts d\u0027Esprit (Action).\u003c/strong\u003e Vous plantez votre lance au sol et libérez une onde radiale de \u003cstrong\u003e15 ft\u003c/strong\u003e : les ennemis subissent \u003ccode\u003e3d8\u003c/code\u003e dégâts Radiants (JS DEX DD SAG pour moitié) et les alliés dans la zone récupèrent \u003ccode\u003e1d8 + SAG\u003c/code\u003e PV.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Lance-Esprit 2",
+                   "identifier":  "sl-art-spirit-zone",
+                   "activities":  {
+                                      "actSlArtZone0001":  {
+                                                               "_id":  "actSlArtZone0001",
+                                                               "type":  "save",
+                                                               "name":  "Spirit Zone (3 Esprit — 15 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 3 pts d\u0027Esprit"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "dex"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "wis",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  3,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "",
+                                                                                                "types":  [
+                                                                                                              "radiant"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "",
+                                                                             "units":  "self"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "radius",
+                                                                                               "size":  "15",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

@@ -1,0 +1,78 @@
+{
+    "_id":  "alcArtStake00001",
+    "name":  "Art : Stake",
+    "type":  "feat",
+    "img":  "icons/magic/earth/strike-fist-stone-gray.webp",
+    "folder":  "fldAlcArts000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction.\u003c/strong\u003e Frappe perforante aux Gantelets Alchimiques infligeant \u003ccode\u003e1d8 + FOR/DEX\u003c/code\u003e dégâts Perforants et plantant immédiatement \u003cstrong\u003e+2 Charges d\u0027Élixir\u003c/strong\u003e sur la cible.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Alchimiste 2",
+                   "identifier":  "alc-art-stake",
+                   "activities":  {
+                                      "actAlcArtStk0001":  {
+                                                               "_id":  "actAlcArtStk0001",
+                                                               "type":  "attack",
+                                                               "name":  "Stake (+2 Élixir)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "attack":  {
+                                                                              "ability":  "",
+                                                                              "bonus":  "",
+                                                                              "flat":  false,
+                                                                              "type":  {
+                                                                                           "value":  "melee",
+                                                                                           "classification":  "weapon"
+                                                                                       }
+                                                                          },
+                                                               "damage":  {
+                                                                              "includeBase":  false,
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  1,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "@mod",
+                                                                                                "types":  [
+                                                                                                              "piercing"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "5",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

@@ -1,0 +1,78 @@
+{
+    "_id":  "hsArtRuinSh00001",
+    "name":  "Art : Tir de Ruine (Ruin Shot)",
+    "type":  "feat",
+    "img":  "icons/magic/lightning/bolt-forked-blue-yellow.webp",
+    "folder":  "fldHsArts0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 1 pt Magique (Action Bonus ou à la place d\u0027une attaque).\u003c/strong\u003e Vous projetez un trait d\u0027énergie de Force à \u003cstrong\u003e60 ft\u003c/strong\u003e (attaque de sort INT) infligeant \u003ccode\u003e@scale.high-scepter.ruin-die + INT\u003c/code\u003e dégâts de Force.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Haut Sceptre 2",
+                   "identifier":  "hs-art-ruin-shot",
+                   "activities":  {
+                                      "actHsArtRSh00001":  {
+                                                               "_id":  "actHsArtRSh00001",
+                                                               "type":  "attack",
+                                                               "name":  "Tir de Ruine (1 Magie — 60 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 1 pt Magique"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "attack":  {
+                                                                              "ability":  "int",
+                                                                              "bonus":  "",
+                                                                              "flat":  false,
+                                                                              "type":  {
+                                                                                           "value":  "ranged",
+                                                                                           "classification":  "spell"
+                                                                                       }
+                                                                          },
+                                                               "damage":  {
+                                                                              "includeBase":  false,
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  null,
+                                                                                                "denomination":  null,
+                                                                                                "bonus":  "",
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  true,
+                                                                                                               "formula":  "@scale.high-scepter.ruin-die + @abilities.int.mod"
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "60",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

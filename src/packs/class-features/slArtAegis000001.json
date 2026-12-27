@@ -1,0 +1,64 @@
+{
+    "_id":  "slArtAegis000001",
+    "name":  "Art : Gratia Aegis",
+    "type":  "feat",
+    "img":  "icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp",
+    "folder":  "fldSlArts0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 2 pts d\u0027Esprit (Réaction).\u003c/strong\u003e Lorsqu\u0027un allié à \u003cstrong\u003e15 ft\u003c/strong\u003e subit des dégâts, vous projetez un écran d\u0027Esprit qui absorbe \u003ccode\u003e2d8 + SAG\u003c/code\u003e dégâts.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Lance-Esprit 2",
+                   "identifier":  "sl-art-gratia-aegis",
+                   "activities":  {
+                                      "actSlArtAegi0001":  {
+                                                               "_id":  "actSlArtAegi0001",
+                                                               "type":  "heal",
+                                                               "name":  "Gratia Aegis (2 Esprit — Réaction)",
+                                                               "activation":  {
+                                                                                  "type":  "reaction",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 2 pts d\u0027Esprit"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "healing":  {
+                                                                               "number":  2,
+                                                                               "denomination":  8,
+                                                                               "bonus":  "@abilities.wis.mod",
+                                                                               "types":  [
+                                                                                             "temphp"
+                                                                                         ],
+                                                                               "custom":  {
+                                                                                              "enabled":  false,
+                                                                                              "formula":  ""
+                                                                                          }
+                                                                           },
+                                                               "range":  {
+                                                                             "value":  "15",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "ally"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

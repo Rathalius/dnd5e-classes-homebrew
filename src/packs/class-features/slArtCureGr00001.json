@@ -1,0 +1,64 @@
+{
+    "_id":  "slArtCureGr00001",
+    "name":  "Art : Cure Gratia",
+    "type":  "feat",
+    "img":  "icons/magic/life/heart-cross-strong-green.webp",
+    "folder":  "fldSlArts0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 2 pts d\u0027Esprit (Action Bonus).\u003c/strong\u003e Vous lancez un faisceau curatif sur un allié à \u003cstrong\u003e30 ft\u003c/strong\u003e, lui restaurant \u003ccode\u003e2d6 + SAG\u003c/code\u003e PV.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Lance-Esprit 2",
+                   "identifier":  "sl-art-cure-gratia",
+                   "activities":  {
+                                      "actSlArtCure0001":  {
+                                                               "_id":  "actSlArtCure0001",
+                                                               "type":  "heal",
+                                                               "name":  "Cure Gratia (2 Esprit)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 2 pts d\u0027Esprit"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "healing":  {
+                                                                               "number":  2,
+                                                                               "denomination":  6,
+                                                                               "bonus":  "@abilities.wis.mod",
+                                                                               "types":  [
+                                                                                             "healing"
+                                                                                         ],
+                                                                               "custom":  {
+                                                                                              "enabled":  false,
+                                                                                              "formula":  ""
+                                                                                          }
+                                                                           },
+                                                               "range":  {
+                                                                             "value":  "30",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "ally"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

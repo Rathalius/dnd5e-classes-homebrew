@@ -316,26 +316,6 @@
                                                              }
                                        },
                                        {
-                                           "_id":  "advAlGrnt0000002",
-                                           "type":  "ItemGrant",
-                                           "level":  2,
-                                           "title":  "Arts Alchimiques",
-                                           "icon":  "icons/magic/earth/strike-fist-stone-gray.webp",
-                                           "value":  {
-
-                                                     },
-                                           "configuration":  {
-                                                                 "spell":  null,
-                                                                 "optional":  false,
-                                                                 "items":  [
-                                                                               {
-                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.alcFeat000000003",
-                                                                                   "optional":  false
-                                                                               }
-                                                                           ]
-                                                             }
-                                       },
-                                       {
                                            "_id":  "advAlSubc0000003",
                                            "type":  "Subclass",
                                            "level":  3,
@@ -521,6 +501,74 @@
                                                                                }
                                                                            ]
                                                              }
+                                       },
+                                       {
+                                           "_id":  "advAlcArtCh00001",
+                                           "type":  "ItemChoice",
+                                           "level":  2,
+                                           "title":  "Arts Alchimiques",
+                                           "icon":  "icons/magic/earth/strike-fist-stone-gray.webp",
+                                           "hint":  "Choisissez vos Arts Alchimiques. Aux niveaux 5, 9, 13 et 17, vous apprenez un nouvel Art et pouvez en remplacer un.",
+                                           "configuration":  {
+                                                                 "allowDrops":  false,
+                                                                 "choices":  {
+                                                                                 "2":  {
+                                                                                           "count":  2,
+                                                                                           "replacement":  false
+                                                                                       },
+                                                                                 "5":  {
+                                                                                           "count":  1,
+                                                                                           "replacement":  true
+                                                                                       },
+                                                                                 "9":  {
+                                                                                           "count":  1,
+                                                                                           "replacement":  true
+                                                                                       },
+                                                                                 "13":  {
+                                                                                            "count":  1,
+                                                                                            "replacement":  true
+                                                                                        },
+                                                                                 "17":  {
+                                                                                            "count":  1,
+                                                                                            "replacement":  true
+                                                                                        }
+                                                                             },
+                                                                 "pool":  [
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.alcArtStake00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.alcArtDolis00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.alcArtClust00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.alcArtReckl00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.alcArtWall000001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.alcArtWave000001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.alcArtGrasp00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.alcArtAegis00001"
+                                                                              }
+                                                                          ],
+                                                                 "restriction":  {
+                                                                                     "type":  "feat",
+                                                                                     "subtype":  "",
+                                                                                     "level":  ""
+                                                                                 },
+                                                                 "type":  "feat"
+                                                             },
+                                           "value":  {
+
+                                                     }
                                        }
                                    ]
                }

@@ -1,0 +1,78 @@
+{
+    "_id":  "maArtSixfld00001",
+    "name":  "Trait : Sixfold Bolt",
+    "type":  "feat",
+    "img":  "icons/magic/water/projectiles-ice-faceted-salvo-blue.webp",
+    "folder":  "fldMaArts0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 2 Charges d\u0027Éther (Action).\u003c/strong\u003e Salve concentrée de 6 projectiles glacés (\u003cstrong\u003e80 ft\u003c/strong\u003e, ignore abris 1/2 et 3/4, attaque de sort INT) infligeant \u003ccode\u003e3d6 + INT\u003c/code\u003e dégâts de Froid.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Archer Magique 2",
+                   "identifier":  "ma-art-sixfold-bolt",
+                   "activities":  {
+                                      "actMaArtSix00001":  {
+                                                               "_id":  "actMaArtSix00001",
+                                                               "type":  "attack",
+                                                               "name":  "Sixfold Bolt (2 Éther — 80 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 2 Charges d\u0027Éther"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "attack":  {
+                                                                              "ability":  "int",
+                                                                              "bonus":  "",
+                                                                              "flat":  false,
+                                                                              "type":  {
+                                                                                           "value":  "ranged",
+                                                                                           "classification":  "spell"
+                                                                                       }
+                                                                          },
+                                                               "damage":  {
+                                                                              "includeBase":  false,
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  3,
+                                                                                                "denomination":  6,
+                                                                                                "bonus":  "@abilities.int.mod",
+                                                                                                "types":  [
+                                                                                                              "cold"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "80",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

@@ -1,0 +1,82 @@
+{
+    "_id":  "hsArtCrmSrg00001",
+    "name":  "Art : Crimson Surge",
+    "type":  "feat",
+    "img":  "icons/magic/fire/beam-jet-stream-embers.webp",
+    "folder":  "fldHsArts0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 3 pts Magiques (Action).\u003c/strong\u003e Vague d\u0027énergie écarlate en ligne de \u003cstrong\u003e30 ft\u003c/strong\u003e infligeant \u003ccode\u003e3d8 + INT\u003c/code\u003e dégâts de Feu (JS DEX DD INT pour moitié).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Haut Sceptre 2",
+                   "identifier":  "hs-art-crimson-surge",
+                   "activities":  {
+                                      "actHsArtCrm00001":  {
+                                                               "_id":  "actHsArtCrm00001",
+                                                               "type":  "save",
+                                                               "name":  "Crimson Surge (3 Magie — Ligne 30 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 3 pts Magiques"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "dex"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "int",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  3,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "@abilities.int.mod",
+                                                                                                "types":  [
+                                                                                                              "fire"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "",
+                                                                             "units":  "self"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "line",
+                                                                                               "size":  "30",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

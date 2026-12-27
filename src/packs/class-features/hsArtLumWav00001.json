@@ -1,0 +1,82 @@
+{
+    "_id":  "hsArtLumWav00001",
+    "name":  "Art : Vague Lumineuse (Luminous)",
+    "type":  "feat",
+    "img":  "icons/magic/light/explosion-star-large-orange.webp",
+    "folder":  "fldHsArts0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 3 pts Magiques (Action).\u003c/strong\u003e Décharge radiante de \u003cstrong\u003e15 ft\u003c/strong\u003e de rayon autour de vous : \u003ccode\u003e3d8 + INT\u003c/code\u003e dégâts Radiants (JS CON DD INT pour moitié ; sur échec, la cible est \u003cem\u003eAveuglée\u003c/em\u003e 1 round).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Haut Sceptre 2",
+                   "identifier":  "hs-art-luminous",
+                   "activities":  {
+                                      "actHsArtLum00001":  {
+                                                               "_id":  "actHsArtLum00001",
+                                                               "type":  "save",
+                                                               "name":  "Vague Lumineuse (3 Magie — 15 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 3 pts Magiques"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "con"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "int",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  3,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "@abilities.int.mod",
+                                                                                                "types":  [
+                                                                                                              "radiant"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "",
+                                                                             "units":  "self"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "radius",
+                                                                                               "size":  "15",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

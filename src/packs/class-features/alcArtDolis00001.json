@@ -1,0 +1,82 @@
+{
+    "_id":  "alcArtDolis00001",
+    "name":  "Art : Dolis",
+    "type":  "feat",
+    "img":  "icons/magic/earth/barrier-stone-explosion-debris.webp",
+    "folder":  "fldAlcArts000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 1 Charge Cristalline (Action).\u003c/strong\u003e Vous fracassez le sol de vos gantelets (rayon \u003cstrong\u003e10 ft\u003c/strong\u003e) : \u003ccode\u003e2d8 + CON\u003c/code\u003e dégâts de votre élément actif (JS DEX DD CON pour moitié) et implante \u003cstrong\u003e+1 Charge d\u0027Élixir\u003c/strong\u003e sur chaque ennemi touché.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Alchimiste 2",
+                   "identifier":  "alc-art-dolis",
+                   "activities":  {
+                                      "actAlcArtDol0001":  {
+                                                               "_id":  "actAlcArtDol0001",
+                                                               "type":  "save",
+                                                               "name":  "Dolis (1 Charge — 10 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 1 Charge Cristalline"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "dex"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "con",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  2,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "@abilities.con.mod",
+                                                                                                "types":  [
+                                                                                                              "fire"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "",
+                                                                             "units":  "self"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "radius",
+                                                                                               "size":  "10",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

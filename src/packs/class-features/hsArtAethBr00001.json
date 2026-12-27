@@ -1,0 +1,64 @@
+{
+    "_id":  "hsArtAethBr00001",
+    "name":  "Art : Aether Barrier",
+    "type":  "feat",
+    "img":  "icons/magic/defensive/shield-barrier-flaming-pentagon-blue.webp",
+    "folder":  "fldHsArts0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 2 pts Magiques (Réaction).\u003c/strong\u003e Lorsque vous subissez des dégâts, vous tissez un écran d\u0027éther absorbant \u003ccode\u003e2d6 + INT\u003c/code\u003e dégâts (PV temporaires immédiats).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Haut Sceptre 2",
+                   "identifier":  "hs-art-aether-barrier",
+                   "activities":  {
+                                      "actHsArtAet00001":  {
+                                                               "_id":  "actHsArtAet00001",
+                                                               "type":  "heal",
+                                                               "name":  "Aether Barrier (2 Magie — Réaction)",
+                                                               "activation":  {
+                                                                                  "type":  "reaction",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 2 pts Magiques"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "healing":  {
+                                                                               "number":  2,
+                                                                               "denomination":  6,
+                                                                               "bonus":  "@abilities.int.mod",
+                                                                               "types":  [
+                                                                                             "temphp"
+                                                                                         ],
+                                                                               "custom":  {
+                                                                                              "enabled":  false,
+                                                                                              "formula":  ""
+                                                                                          }
+                                                                           },
+                                                               "range":  {
+                                                                             "value":  "",
+                                                                             "units":  "self"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "self"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

@@ -1,0 +1,78 @@
+{
+    "_id":  "alcArtReckl00001",
+    "name":  "Art : Reckless",
+    "type":  "feat",
+    "img":  "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
+    "folder":  "fldAlcArts000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction Bonus.\u003c/strong\u003e Ruée acrobatique de \u003cstrong\u003e15 ft\u003c/strong\u003e sans provoquer d\u0027attaque d\u0027opportunité : effectuez une frappe rapide (\u003ccode\u003e1d6 + FOR/DEX\u003c/code\u003e) qui plante \u003cstrong\u003e+1 Charge d\u0027Élixir\u003c/strong\u003e au passage.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Alchimiste 2",
+                   "identifier":  "alc-art-reckless",
+                   "activities":  {
+                                      "actAlcArtRck0001":  {
+                                                               "_id":  "actAlcArtRck0001",
+                                                               "type":  "attack",
+                                                               "name":  "Reckless (Ruée 15 ft +1 Élixir)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "attack":  {
+                                                                              "ability":  "",
+                                                                              "bonus":  "",
+                                                                              "flat":  false,
+                                                                              "type":  {
+                                                                                           "value":  "melee",
+                                                                                           "classification":  "weapon"
+                                                                                       }
+                                                                          },
+                                                               "damage":  {
+                                                                              "includeBase":  false,
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  1,
+                                                                                                "denomination":  6,
+                                                                                                "bonus":  "@mod",
+                                                                                                "types":  [
+                                                                                                              "bludgeoning"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "5",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

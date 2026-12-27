@@ -1,15 +1,15 @@
 {
-    "_id":  "maFeat0000000003",
-    "name":  "Traits Tactiques (Frosthunter \u0026 Soporific)",
+    "_id":  "maArtFrostH00001",
+    "name":  "Trait : Frosthunter Bolt",
     "type":  "feat",
     "img":  "icons/magic/water/snowflake-ice-blue-white.webp",
-    "folder":  "fldMaBase0000001",
+    "folder":  "fldMaArts0000001",
     "effects":  [
 
                 ],
     "system":  {
                    "description":  {
-                                       "value":  "\u003cul\u003e\u003cli\u003e\u003cstrong\u003e- Frosthunter Bolt (1 Éther, Action) :\u003c/strong\u003e trait de glace à tête chercheuse (80 ft, \u003ccode\u003e2d8 + INT\u003c/code\u003e Froid, vitesse réduite de 15 ft).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e- Soporific Bolt (2 Éther, Action) :\u003c/strong\u003e flèche soporifique (60 ft, JS CON ou \u003cem\u003eInconscient / Endormi\u003c/em\u003e jusqu\u0027à subir des dégâts ou fin du tour suivant).\u003c/li\u003e\u003c/ul\u003e",
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 1 Charge d\u0027Éther (Action).\u003c/strong\u003e Trait de glace à tête chercheuse (\u003cstrong\u003e80 ft\u003c/strong\u003e, attaque de sort INT) infligeant \u003ccode\u003e2d8 + INT\u003c/code\u003e dégâts de Froid et réduisant la vitesse de la cible de \u003cstrong\u003e15 ft\u003c/strong\u003e jusqu\u0027au tour suivant.\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {
@@ -17,10 +17,10 @@
                                 "subtype":  ""
                             },
                    "requirements":  "Archer Magique 2",
-                   "identifier":  "traits-tactiques",
+                   "identifier":  "ma-art-frosthunter",
                    "activities":  {
-                                      "actMaFrostHt0001":  {
-                                                               "_id":  "actMaFrostHt0001",
+                                      "actMaArtFrs00001":  {
+                                                               "_id":  "actMaArtFrs00001",
                                                                "type":  "attack",
                                                                "name":  "Frosthunter Bolt (1 Éther — 80 ft)",
                                                                "activation":  {
@@ -64,49 +64,6 @@
                                                                           },
                                                                "range":  {
                                                                              "value":  "80",
-                                                                             "units":  "ft"
-                                                                         },
-                                                               "target":  {
-                                                                              "affects":  {
-                                                                                              "count":  "1",
-                                                                                              "type":  "creatures"
-                                                                                          }
-                                                                          }
-                                                           },
-                                      "actMaSoporif0001":  {
-                                                               "_id":  "actMaSoporif0001",
-                                                               "type":  "save",
-                                                               "name":  "Soporific Bolt (2 Éther — 60 ft)",
-                                                               "activation":  {
-                                                                                  "type":  "action",
-                                                                                  "value":  1,
-                                                                                  "condition":  "Coûte 2 Charges d\u0027Éther"
-                                                                              },
-                                                               "consumption":  {
-                                                                                   "targets":  [
-
-                                                                                               ],
-                                                                                   "scaling":  {
-                                                                                                   "allowed":  false
-                                                                                               }
-                                                                               },
-                                                               "save":  {
-                                                                            "ability":  [
-                                                                                            "con"
-                                                                                        ],
-                                                                            "dc":  {
-                                                                                       "calculation":  "int",
-                                                                                       "formula":  ""
-                                                                                   }
-                                                                        },
-                                                               "damage":  {
-                                                                              "onSave":  "none",
-                                                                              "parts":  [
-
-                                                                                        ]
-                                                                          },
-                                                               "range":  {
-                                                                             "value":  "60",
                                                                              "units":  "ft"
                                                                          },
                                                                "target":  {

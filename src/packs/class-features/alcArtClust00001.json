@@ -1,0 +1,82 @@
+{
+    "_id":  "alcArtClust00001",
+    "name":  "Art : Cluster",
+    "type":  "feat",
+    "img":  "icons/magic/earth/projectiles-stone-salvo.webp",
+    "folder":  "fldAlcArts000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 1 Charge Cristalline (Action).\u003c/strong\u003e Pluie de cristaux dorés à \u003cstrong\u003e30 ft\u003c/strong\u003e (rayon \u003cstrong\u003e15 ft\u003c/strong\u003e) infligeant \u003ccode\u003e3d6\u003c/code\u003e dégâts de votre élément actif (JS DEX DD CON pour moitié).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Alchimiste 2",
+                   "identifier":  "alc-art-cluster",
+                   "activities":  {
+                                      "actAlcArtClu0001":  {
+                                                               "_id":  "actAlcArtClu0001",
+                                                               "type":  "save",
+                                                               "name":  "Cluster (1 Charge — 15 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 1 Charge Cristalline"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "dex"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "con",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  3,
+                                                                                                "denomination":  6,
+                                                                                                "bonus":  "",
+                                                                                                "types":  [
+                                                                                                              "fire"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "30",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "radius",
+                                                                                               "size":  "15",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

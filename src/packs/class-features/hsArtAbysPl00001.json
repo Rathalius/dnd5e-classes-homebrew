@@ -1,0 +1,82 @@
+{
+    "_id":  "hsArtAbysPl00001",
+    "name":  "Art : Abyssal Pull",
+    "type":  "feat",
+    "img":  "icons/magic/unholy/strike-beam-blood-large-red-purple.webp",
+    "folder":  "fldHsArts0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 2 pts Magiques (Action Bonus).\u003c/strong\u003e Vortex gravitationnel à \u003cstrong\u003e30 ft\u003c/strong\u003e (rayon \u003cstrong\u003e10 ft\u003c/strong\u003e) : \u003ccode\u003e2d6 + INT\u003c/code\u003e dégâts de Force et JS FOR (DD INT) ou les ennemis sont attirés de \u003cstrong\u003e10 ft\u003c/strong\u003e vers le centre.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Haut Sceptre 2",
+                   "identifier":  "hs-art-abyssal-pull",
+                   "activities":  {
+                                      "actHsArtAby00001":  {
+                                                               "_id":  "actHsArtAby00001",
+                                                               "type":  "save",
+                                                               "name":  "Abyssal Pull (2 Magie — 10 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 2 pts Magiques"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "str"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "int",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  2,
+                                                                                                "denomination":  6,
+                                                                                                "bonus":  "@abilities.int.mod",
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "30",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "radius",
+                                                                                               "size":  "10",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

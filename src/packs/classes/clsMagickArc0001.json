@@ -314,26 +314,6 @@
                                                              }
                                        },
                                        {
-                                           "_id":  "advMaGrnt0000002",
-                                           "type":  "ItemGrant",
-                                           "level":  2,
-                                           "title":  "Traits Tactiques",
-                                           "icon":  "icons/magic/water/snowflake-ice-blue-white.webp",
-                                           "value":  {
-
-                                                     },
-                                           "configuration":  {
-                                                                 "spell":  null,
-                                                                 "optional":  false,
-                                                                 "items":  [
-                                                                               {
-                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.maFeat0000000003",
-                                                                                   "optional":  false
-                                                                               }
-                                                                           ]
-                                                             }
-                                       },
-                                       {
                                            "_id":  "advMaSubc0000003",
                                            "type":  "Subclass",
                                            "level":  3,
@@ -519,6 +499,74 @@
                                                                                }
                                                                            ]
                                                              }
+                                       },
+                                       {
+                                           "_id":  "advMaArtCh000001",
+                                           "type":  "ItemChoice",
+                                           "level":  2,
+                                           "title":  "Traits Tactiques",
+                                           "icon":  "icons/magic/water/snowflake-ice-blue-white.webp",
+                                           "hint":  "Choisissez vos Traits Tactiques de l\u0027Arc Magique. Aux niveaux 5, 9, 13 et 17, vous apprenez un nouveau Trait et pouvez en remplacer un.",
+                                           "configuration":  {
+                                                                 "allowDrops":  false,
+                                                                 "choices":  {
+                                                                                 "2":  {
+                                                                                           "count":  2,
+                                                                                           "replacement":  false
+                                                                                       },
+                                                                                 "5":  {
+                                                                                           "count":  1,
+                                                                                           "replacement":  true
+                                                                                       },
+                                                                                 "9":  {
+                                                                                           "count":  1,
+                                                                                           "replacement":  true
+                                                                                       },
+                                                                                 "13":  {
+                                                                                            "count":  1,
+                                                                                            "replacement":  true
+                                                                                        },
+                                                                                 "17":  {
+                                                                                            "count":  1,
+                                                                                            "replacement":  true
+                                                                                        }
+                                                                             },
+                                                                 "pool":  [
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.maArtFrostH00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.maArtSopor000001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.maArtSixfld00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.maArtFlameF00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.maArtVortex00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.maArtScensn00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.maArtWardAr00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.maArtShackl00001"
+                                                                              }
+                                                                          ],
+                                                                 "restriction":  {
+                                                                                     "type":  "feat",
+                                                                                     "subtype":  "",
+                                                                                     "level":  ""
+                                                                                 },
+                                                                 "type":  "feat"
+                                                             },
+                                           "value":  {
+
+                                                     }
                                        }
                                    ]
                }

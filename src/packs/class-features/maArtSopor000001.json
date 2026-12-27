@@ -1,0 +1,67 @@
+{
+    "_id":  "maArtSopor000001",
+    "name":  "Trait : Soporific Bolt",
+    "type":  "feat",
+    "img":  "icons/magic/control/sleep-bubble-purple.webp",
+    "folder":  "fldMaArts0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 2 Charges d\u0027Éther (Action).\u003c/strong\u003e Flèche soporifique à \u003cstrong\u003e60 ft\u003c/strong\u003e : la cible doit réussir un JS CON (DD INT) ou tomber \u003cem\u003eInconsciente (Endormie)\u003c/em\u003e jusqu\u0027à subir des dégâts ou la fin de son prochain tour.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Archer Magique 2",
+                   "identifier":  "ma-art-soporific",
+                   "activities":  {
+                                      "actMaArtSop00001":  {
+                                                               "_id":  "actMaArtSop00001",
+                                                               "type":  "save",
+                                                               "name":  "Soporific Bolt (2 Éther — 60 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 2 Charges d\u0027Éther"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "con"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "int",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "none",
+                                                                              "parts":  [
+
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "60",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

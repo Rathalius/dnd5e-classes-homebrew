@@ -1,0 +1,78 @@
+{
+    "_id":  "slArtAlbatr00001",
+    "name":  "Art : Albatross Dive",
+    "type":  "feat",
+    "img":  "icons/skills/melee/strike-polearm-glowing-white.webp",
+    "folder":  "fldSlArts0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 2 pts d\u0027Esprit (Action).\u003c/strong\u003e Vous bondissez jusqu\u0027à \u003cstrong\u003e20 ft\u003c/strong\u003e sans provoquer d\u0027attaque d\u0027opportunité et plongez sur une cible : attaque d\u0027arme (DEX) infligeant \u003ccode\u003e2d10 + DEX\u003c/code\u003e dégâts Radiants. En cas de touche, la cible doit réussir un JS FOR (DD SAG) ou tomber \u003cem\u003eÀ terre\u003c/em\u003e, et vous régénérez \u003cstrong\u003e+2 pts d\u0027Esprit\u003c/strong\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Lance-Esprit 2",
+                   "identifier":  "sl-art-albatross-dive",
+                   "activities":  {
+                                      "actSlArtAlba0001":  {
+                                                               "_id":  "actSlArtAlba0001",
+                                                               "type":  "attack",
+                                                               "name":  "Albatross Dive (2 Esprit)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 2 pts d\u0027Esprit"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "attack":  {
+                                                                              "ability":  "dex",
+                                                                              "bonus":  "",
+                                                                              "flat":  false,
+                                                                              "type":  {
+                                                                                           "value":  "melee",
+                                                                                           "classification":  "weapon"
+                                                                                       }
+                                                                          },
+                                                               "damage":  {
+                                                                              "includeBase":  false,
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  2,
+                                                                                                "denomination":  10,
+                                                                                                "bonus":  "@abilities.dex.mod",
+                                                                                                "types":  [
+                                                                                                              "radiant"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "20",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

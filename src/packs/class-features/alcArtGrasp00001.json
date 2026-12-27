@@ -1,0 +1,67 @@
+{
+    "_id":  "alcArtGrasp00001",
+    "name":  "Art : Golden Grasp",
+    "type":  "feat",
+    "img":  "icons/magic/control/debuff-chains-ropes-purple.webp",
+    "folder":  "fldAlcArts000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 1 Charge Cristalline (Action Bonus).\u003c/strong\u003e Chaîne d\u0027or à \u003cstrong\u003e20 ft\u003c/strong\u003e : la cible doit réussir un JS FOR (DD CON) ou être attirée de \u003cstrong\u003e15 ft\u003c/strong\u003e vers vous et devenir \u003cem\u003eEntravée\u003c/em\u003e jusqu\u0027à la fin de votre tour.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Alchimiste 2",
+                   "identifier":  "alc-art-golden-grasp",
+                   "activities":  {
+                                      "actAlcArtGrp0001":  {
+                                                               "_id":  "actAlcArtGrp0001",
+                                                               "type":  "save",
+                                                               "name":  "Golden Grasp (1 Charge — 20 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 1 Charge Cristalline"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "str"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "con",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "none",
+                                                                              "parts":  [
+
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "20",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

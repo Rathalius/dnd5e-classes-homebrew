@@ -1,0 +1,52 @@
+{
+    "_id":  "alcArtWall000001",
+    "name":  "Art : Alchem Wall",
+    "type":  "feat",
+    "img":  "icons/magic/earth/barrier-stone-brown-green.webp",
+    "folder":  "fldAlcArts000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 1 Charge Cristalline (Action Bonus).\u003c/strong\u003e Vous faites surgir un mur cristallin de \u003cstrong\u003e15 ft\u003c/strong\u003e de long à moins de \u003cstrong\u003e20 ft\u003c/strong\u003e (abri 3/4, terrain infranchissable, 1 min). Il peut exploser en chaîne lors de votre \u003cem\u003eAlchem Burst\u003c/em\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Alchimiste 2",
+                   "identifier":  "alc-art-alchem-wall",
+                   "activities":  {
+                                      "actAlcArtWll0001":  {
+                                                               "_id":  "actAlcArtWll0001",
+                                                               "type":  "utility",
+                                                               "name":  "Alchem Wall (1 Charge — 15 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 1 Charge Cristalline"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "range":  {
+                                                                             "value":  "20",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "self"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

@@ -278,5 +278,37 @@
         "sorting":  "a",
         "color":  "#15803d",
         "folder":  "fldSlRoot0000001"
+    },
+    {
+        "_id":  "fldSlArts0000001",
+        "name":  "Arts de la Lance (Choix)",
+        "type":  "Item",
+        "sorting":  "m",
+        "color":  "#0d9488",
+        "folder":  "fldSlRoot0000001"
+    },
+    {
+        "_id":  "fldHsArts0000001",
+        "name":  "Arts Magiques (Choix)",
+        "type":  "Item",
+        "sorting":  "m",
+        "color":  "#be123c",
+        "folder":  "fldHsRoot0000001"
+    },
+    {
+        "_id":  "fldAlcArts000001",
+        "name":  "Arts Alchimiques (Choix)",
+        "type":  "Item",
+        "sorting":  "m",
+        "color":  "#1d4ed8",
+        "folder":  "fldAlcRoot000001"
+    },
+    {
+        "_id":  "fldMaArts0000001",
+        "name":  "Traits Tactiques (Choix)",
+        "type":  "Item",
+        "sorting":  "m",
+        "color":  "#4d7c0f",
+        "folder":  "fldMaRoot0000001"
     }
 ]

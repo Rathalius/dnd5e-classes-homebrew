@@ -342,7 +342,7 @@
                                            "_id":  "advSlGrnt0000002",
                                            "type":  "ItemGrant",
                                            "level":  2,
-                                           "title":  "Acrobaties \u0026 Arts de la Lance",
+                                           "title":  "Acrobaties : Vault \u0026 Backstep",
                                            "icon":  "icons/skills/movement/arrow-upward-yellow.webp",
                                            "value":  {
 
@@ -353,10 +353,6 @@
                                                                  "items":  [
                                                                                {
                                                                                    "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slFeat0000000003",
-                                                                                   "optional":  false
-                                                                               },
-                                                                               {
-                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slFeat0000000004",
                                                                                    "optional":  false
                                                                                }
                                                                            ]
@@ -572,6 +568,74 @@
                                                                                }
                                                                            ]
                                                              }
+                                       },
+                                       {
+                                           "_id":  "advSlArtsCh00001",
+                                           "type":  "ItemChoice",
+                                           "level":  2,
+                                           "title":  "Arts de la Lance",
+                                           "icon":  "icons/skills/melee/spear-tips-quintuple-orange.webp",
+                                           "hint":  "Choisissez vos Arts de la Lance (comme des Manœuvres ou Invocations Occultes). Aux niveaux 5, 9, 13 et 17, vous apprenez un nouvel Art et pouvez en remplacer un.",
+                                           "configuration":  {
+                                                                 "allowDrops":  false,
+                                                                 "choices":  {
+                                                                                 "2":  {
+                                                                                           "count":  2,
+                                                                                           "replacement":  false
+                                                                                       },
+                                                                                 "5":  {
+                                                                                           "count":  1,
+                                                                                           "replacement":  true
+                                                                                       },
+                                                                                 "9":  {
+                                                                                           "count":  1,
+                                                                                           "replacement":  true
+                                                                                       },
+                                                                                 "13":  {
+                                                                                            "count":  1,
+                                                                                            "replacement":  true
+                                                                                        },
+                                                                                 "17":  {
+                                                                                            "count":  1,
+                                                                                            "replacement":  true
+                                                                                        }
+                                                                             },
+                                                                 "pool":  [
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slArtColPrc00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slArtWallGr00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slArtCureGr00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slArtSpZone00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slArtAlbatr00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slArtThrust00001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slArtAegis000001"
+                                                                              },
+                                                                              {
+                                                                                  "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slArtSpiral00001"
+                                                                              }
+                                                                          ],
+                                                                 "restriction":  {
+                                                                                     "type":  "feat",
+                                                                                     "subtype":  "",
+                                                                                     "level":  ""
+                                                                                 },
+                                                                 "type":  "feat"
+                                                             },
+                                           "value":  {
+
+                                                     }
                                        }
                                    ]
                }

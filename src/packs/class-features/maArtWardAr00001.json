@@ -1,0 +1,64 @@
+{
+    "_id":  "maArtWardAr00001",
+    "name":  "Trait : Ward Arrow",
+    "type":  "feat",
+    "img":  "icons/magic/defensive/barrier-shield-dome-blue-purple.webp",
+    "folder":  "fldMaArts0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 1 Charge d\u0027Éther (Action Bonus).\u003c/strong\u003e Flèche protectrice sur un allié à \u003cstrong\u003e60 ft\u003c/strong\u003e lui octroyant \u003ccode\u003e2d6 + INT\u003c/code\u003e PV temporaires et l\u0027Avantage à son prochain jet de sauvegarde avant votre prochain tour.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Archer Magique 2",
+                   "identifier":  "ma-art-ward-arrow",
+                   "activities":  {
+                                      "actMaArtWrd00001":  {
+                                                               "_id":  "actMaArtWrd00001",
+                                                               "type":  "heal",
+                                                               "name":  "Ward Arrow (1 Éther — 60 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 1 Charge d\u0027Éther"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "healing":  {
+                                                                               "number":  2,
+                                                                               "denomination":  6,
+                                                                               "bonus":  "@abilities.int.mod",
+                                                                               "types":  [
+                                                                                             "temphp"
+                                                                                         ],
+                                                                               "custom":  {
+                                                                                              "enabled":  false,
+                                                                                              "formula":  ""
+                                                                                          }
+                                                                           },
+                                                               "range":  {
+                                                                             "value":  "60",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "ally"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

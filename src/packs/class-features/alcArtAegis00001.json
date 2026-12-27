@@ -1,0 +1,64 @@
+{
+    "_id":  "alcArtAegis00001",
+    "name":  "Art : Crystal Aegis",
+    "type":  "feat",
+    "img":  "icons/magic/defensive/armor-shield-barrier-steel.webp",
+    "folder":  "fldAlcArts000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 1 Charge Cristalline (Action Bonus).\u003c/strong\u003e Vous cristallisez votre armure pour gagner \u003ccode\u003e2d6 + CON\u003c/code\u003e PV temporaires jusqu\u0027au début de votre prochain tour.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Alchimiste 2",
+                   "identifier":  "alc-art-crystal-aegis",
+                   "activities":  {
+                                      "actAlcArtAeg0001":  {
+                                                               "_id":  "actAlcArtAeg0001",
+                                                               "type":  "heal",
+                                                               "name":  "Crystal Aegis (1 Charge — PV Temp.)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 1 Charge Cristalline"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "healing":  {
+                                                                               "number":  2,
+                                                                               "denomination":  6,
+                                                                               "bonus":  "@abilities.con.mod",
+                                                                               "types":  [
+                                                                                             "temphp"
+                                                                                         ],
+                                                                               "custom":  {
+                                                                                              "enabled":  false,
+                                                                                              "formula":  ""
+                                                                                          }
+                                                                           },
+                                                               "range":  {
+                                                                             "value":  "",
+                                                                             "units":  "self"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "self"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}
