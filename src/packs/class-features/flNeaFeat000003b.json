@@ -32,7 +32,7 @@
                                                                               "bonus":  "",
                                                                               "flat":  false
                                                                           },
-                                                               "name":  "Lames Spectrales (1 DT / Gratuit +1d6 sous DT)",
+                                                               "name":  "Lames Spectrales (1 DT / Gratuit sous DT)",
                                                                "damage":  {
                                                                               "includeBase":  false,
                                                                               "parts":  [
@@ -62,7 +62,7 @@
                                                            }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction Bonus (1 DT) :\u003c/strong\u003e projetez \u003cstrong\u003e2 lames spectrales\u003c/strong\u003e à 60 ft (\u003ccode\u003e1d6\u003c/code\u003e niv. 3, \u003ccode\u003e1d8\u003c/code\u003e niv. 6, \u003ccode\u003e1d10\u003c/code\u003e niv. 10, \u003ccode\u003e1d12\u003c/code\u003e niv. 14, \u003ccode\u003e2d6\u003c/code\u003e niv. 17 par lame, dégâts de Force) :\u003c/p\u003e\n\u003cul\u003e\n  \u003cli\u003e\u003cstrong\u003e- 1 cible :\u003c/strong\u003e les 2 lames frappent la même cible (dégâts automatiquement doublés : \u003ccode\u003e2dX\u003c/code\u003e Force).\u003c/li\u003e\n  \u003cli\u003e\u003cstrong\u003e- 2 cibles :\u003c/strong\u003e 1 lame (\u003ccode\u003e1dX\u003c/code\u003e Force) sur chaque cible.\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003eChaque cible est automatiquement \u003cstrong\u003eMarquée (Lame Spectrale)\u003c/strong\u003e pour \u003cem\u003ePas du Néant\u003c/em\u003e. \u003cstrong\u003eSous Devil Trigger :\u003c/strong\u003e \u003cstrong\u003egratuit (0 rune DT)\u003c/strong\u003e et ajoute automatiquement \u003ccode\u003e+1d6\u003c/code\u003e Force (\u003cem\u003eBlistering Blades\u003c/em\u003e).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction Bonus (1 DT) :\u003c/strong\u003e projetez \u003cstrong\u003e2 lames spectrales\u003c/strong\u003e à 60 ft (\u003ccode\u003e1d6\u003c/code\u003e niv. 3, \u003ccode\u003e1d8\u003c/code\u003e niv. 6, \u003ccode\u003e1d10\u003c/code\u003e niv. 10, \u003ccode\u003e1d12\u003c/code\u003e niv. 14, \u003ccode\u003e2d6\u003c/code\u003e niv. 17 par lame, dégâts de Force) :\u003c/p\u003e\n\u003cul\u003e\n  \u003cli\u003e\u003cstrong\u003e- 1 cible :\u003c/strong\u003e les 2 lames frappent la même cible (dégâts automatiquement doublés : \u003ccode\u003e2dX\u003c/code\u003e Force).\u003c/li\u003e\n  \u003cli\u003e\u003cstrong\u003e- 2 cibles :\u003c/strong\u003e 1 lame (\u003ccode\u003e1dX\u003c/code\u003e Force) sur chaque cible.\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003eChaque cible est automatiquement \u003cstrong\u003eMarquée (Lame Spectrale)\u003c/strong\u003e pour \u003cem\u003ePas du Néant\u003c/em\u003e. \u003cstrong\u003eSous Devil Trigger :\u003c/strong\u003e \u003cstrong\u003egratuit (0 rune DT)\u003c/strong\u003e.\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

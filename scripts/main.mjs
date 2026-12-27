@@ -476,15 +476,11 @@ Hooks.on("dnd5e.preRollDamage", (rollConfig) => {
   // Lames Spectrales (Voie du Néant) :
   // - 1 cible ciblée → 2 lames concentrées (2× @scale.voie-du-neant.lames-spectrales)
   // - 2 cibles ciblées → 1 lame sur chaque cible (1× @scale.voie-du-neant.lames-spectrales)
-  // - Sous DT/SDT → +1d6 Force bonus
   if (activity?._id === "actFlNeaLam00001") {
     if (Array.isArray(rollConfig.rolls) && Array.isArray(rollConfig.rolls[0]?.parts)) {
       const targetCount = game.user?.targets?.size ?? 1;
       if (targetCount <= 1) {
         rollConfig.rolls[0].parts.push("@scale.voie-du-neant.lames-spectrales[force]");
-      }
-      if (fl?.dtActive || (fl?.sdtTurnsRemaining ?? 0) > 0) {
-        rollConfig.rolls[0].parts.push("1d6[force]");
       }
     }
   }
