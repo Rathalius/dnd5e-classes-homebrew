@@ -13,6 +13,7 @@ import {
   computeAlchemBurst,
   computeSpendCrystal
 } from "./alc-engine.mjs";
+import { applyDamageToActor } from "../ddon-hp-utils.mjs";
 
 export const MODULE_ID = "dnd5e-classes-homebrew";
 export const ALC_FLAG_KEY = "alchemistState";
@@ -250,10 +251,11 @@ export async function detonateAlchemBurst(actor, targetTokenUuidOrAll = "all", {
   const isCat = next.selectedPath === "catalyseur";
 
   for (const det of res.detonations) {
+    let targetActor = null;
     try {
       const realUuid = resolveAlcUuid(det.uuid, prevMarks[det.uuid]);
       const doc = await fromUuid(realUuid);
-      const targetActor = doc?.actor ?? doc;
+      targetActor = doc?.actor ?? doc;
       if (targetActor?.isOwner) {
         await removeTaggedEffect(targetActor, "elixir-mark");
       }
@@ -262,6 +264,8 @@ export async function detonateAlchemBurst(actor, targetTokenUuidOrAll = "all", {
     const el = ALCHEM_ELEMENTS[det.element] ?? ALCHEM_ELEMENTS.fire;
     const formula = conMod > 0 ? `${det.formula} + ${conMod}` : det.formula;
     const roll = await new Roll(formula).evaluate();
+    const dmgRes = targetActor ? await applyDamageToActor(targetActor, roll.total) : { applied: false };
+    const hpNote = dmgRes.applied ? `<br><small>❤️ <strong>${foundry.utils.escapeHTML(det.name)}</strong> : −${dmgRes.dmg} PV (${dmgRes.hpAfter} PV rest.)</small>` : "";
 
     const staggerNote = det.triggersStagger
       ? `<br>⚡ <strong>CHOC (Stagger — 3+ Charges) :</strong> JS CON <strong>DD ${staggerDc}</strong> ou <strong>À terre + perte de Réaction</strong> !`
@@ -272,7 +276,7 @@ export async function detonateAlchemBurst(actor, targetTokenUuidOrAll = "all", {
 
     await roll.toMessage({
       speaker: ChatMessage.getSpeaker({ actor }),
-      flavor: `💥 <strong>ALCHEM BURST (${el.icon} ${el.label}) — ${foundry.utils.escapeHTML(det.name)}</strong> (${det.stacks} charge(s) × ${prog.elixirDie}${conMod > 0 ? ` + ${conMod} CON` : ""})${staggerNote}${catNote}`
+      flavor: `💥 <strong>ALCHEM BURST (${el.icon} ${el.label}) — ${foundry.utils.escapeHTML(det.name)}</strong> (${det.stacks} charge(s) × ${prog.elixirDie}${conMod > 0 ? ` + ${conMod} CON` : ""})${hpNote}${staggerNote}${catNote}`
     });
   }
 

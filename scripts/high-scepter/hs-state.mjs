@@ -16,6 +16,7 @@ import {
   computeCastEclipse,
   computeHighScepterTurnStart
 } from "./hs-engine.mjs";
+import { applyDamageToActor } from "../ddon-hp-utils.mjs";
 
 export const MODULE_ID = "dnd5e-classes-homebrew";
 export const HS_FLAG_KEY = "highScepterState";
@@ -250,10 +251,11 @@ export async function detonateRuinBlades(actor, targetKeyOrUuid) {
 
   await saveHighScepterState(actor, res.nextState);
 
-  // Nettoie l'Active Effect sur la cible
+  // Nettoie l'Active Effect sur la cible et récupère l'acteur cible pour appliquer les dégâts
+  let targetActor = null;
   try {
     const doc = await fromUuid(resolveHsUuid(key, prevEntry));
-    const targetActor = doc?.actor ?? doc;
+    targetActor = doc?.actor ?? doc;
     if (targetActor?.isOwner) {
       await removeTaggedEffect(targetActor, "ruin-blade-mark");
     }
@@ -261,11 +263,13 @@ export async function detonateRuinBlades(actor, targetKeyOrUuid) {
 
   const fullFormula = intMod > 0 ? `${res.formula} + ${intMod}` : res.formula;
   const roll = await new Roll(fullFormula).evaluate();
+  const dmgRes = targetActor ? await applyDamageToActor(targetActor, roll.total) : { applied: false };
+  const hpNote = dmgRes.applied ? `<br><small>❤️ <strong>${foundry.utils.escapeHTML(res.targetName)}</strong> : −${dmgRes.dmg} PV (${dmgRes.hpAfter} PV rest.)</small>` : "";
   const isRuineChain = state.selectedPath === "ruine" && level >= 6;
 
   await roll.toMessage({
     speaker: ChatMessage.getSpeaker({ actor }),
-    flavor: `💥 <strong>DÉTONATION LAME DE RUINE — ${foundry.utils.escapeHTML(res.targetName)}</strong> (${res.stacks} marque(s) × ${prog.ruinDie}${intMod > 0 ? ` + ${intMod} INT` : ""}) — Dégâts de <strong>Force / Nécrotique</strong> !${isRuineChain ? "<br><small>⚡ Voie de la Ruine : les ennemis adjacents (5 ft) subissent la moitié des dégâts !</small>" : ""}`
+    flavor: `💥 <strong>DÉTONATION LAME DE RUINE — ${foundry.utils.escapeHTML(res.targetName)}</strong> (${res.stacks} marque(s) × ${prog.ruinDie}${intMod > 0 ? ` + ${intMod} INT` : ""}) — Dégâts <strong>Nécrotiques (Ténèbres)</strong> !${hpNote}${isRuineChain ? "<br><small>⚡ Voie de la Ruine : les ennemis adjacents (5 ft) subissent la moitié des dégâts !</small>" : ""}`
   });
 
   return { nextState: res.nextState, total: roll.total };

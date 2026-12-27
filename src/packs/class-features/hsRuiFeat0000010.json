@@ -53,7 +53,7 @@
                                                                                                 "denomination":  10,
                                                                                                 "bonus":  "@abilities.dex.mod",
                                                                                                 "types":  [
-                                                                                                              "force"
+                                                                                                              "necrotic"
                                                                                                           ],
                                                                                                 "custom":  {
                                                                                                                "enabled":  false,

@@ -20,6 +20,7 @@ import {
   castEclipse
 } from "./hs-state.mjs";
 import { getHighScepterProgression } from "./hs-engine.mjs";
+import { applyDamageToTargets } from "../ddon-hp-utils.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
@@ -120,9 +121,10 @@ export class HighScepterHUD extends HandlebarsApplicationMixin(ApplicationV2) {
     const prog = getHighScepterProgression(getActorHighScepterLevel(this.actor));
     const intMod = this.actor.system?.abilities?.int?.mod ?? 0;
     const roll = await new Roll(`${prog.ruinDie} + @int`, { int: intMod }).evaluate();
+    const hpNote = await applyDamageToTargets(game.user?.targets, roll.total);
     await roll.toMessage({
       speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-      flavor: `✨ <strong>Tir de Ruine (1 Magie — 60 ft)</strong> : dégâts de <strong>Force</strong> !`
+      flavor: `🌑 <strong>Tir de Ruine (1 Magie — 60 ft)</strong> : dégâts <strong>Nécrotiques (Ténèbres)</strong> !${hpNote}`
     });
     this.render({ force: false });
   }
@@ -142,11 +144,12 @@ export class HighScepterHUD extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!paid) return;
     const roll = await new Roll("3d8 + @int", { int: this.actor.system?.abilities?.int?.mod ?? 0 }).evaluate();
     const dc = 8 + (this.actor.system?.attributes?.prof ?? 2) + (this.actor.system?.abilities?.int?.mod ?? 0);
+    const hpNote = await applyDamageToTargets(game.user?.targets, roll.total);
     await roll.toMessage({
       speaker: ChatMessage.getSpeaker({ actor: this.actor }),
       flavor: mode === "radiant"
-        ? `☀️ <strong>Vague Lumineuse (3 Magie — 15 ft, JS CON DD ${dc})</strong> : dégâts <strong>Radiants</strong> + Aveuglé 1 round sur échec !`
-        : `🌑 <strong>Brume d'Ombre (3 Magie — 15 ft, JS CON DD ${dc})</strong> : dégâts <strong>Nécrotiques</strong> + vitesse divisée par 2 sur échec !`
+        ? `☀️ <strong>Vague Lumineuse (3 Magie — 15 ft, JS CON DD ${dc})</strong> : dégâts <strong>Radiants (Lumière)</strong> + Aveuglé 1 round sur échec !${hpNote}`
+        : `🌑 <strong>Brume d'Ombre (3 Magie — 15 ft, JS CON DD ${dc})</strong> : dégâts <strong>Nécrotiques (Ténèbres)</strong> + vitesse divisée par 2 sur échec !${hpNote}`
     });
     this.render({ force: false });
   }

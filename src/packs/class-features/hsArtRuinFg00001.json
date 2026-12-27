@@ -9,7 +9,7 @@
                 ],
     "system":  {
                    "description":  {
-                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 2 pts Magiques (Action).\u003c/strong\u003e Estoc arcanique à \u003cstrong\u003e10 ft\u003c/strong\u003e (attaque d\u0027arme DEX) infligeant \u003ccode\u003e2d8 + DEX\u003c/code\u003e dégâts de Force et plantant immédiatement \u003cstrong\u003e+1 stack de Ruin Blade\u003c/strong\u003e sur la cible.\u003c/p\u003e",
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 2 pts Magiques (Action).\u003c/strong\u003e Estoc arcanique à \u003cstrong\u003e10 ft\u003c/strong\u003e (attaque d\u0027arme DEX) infligeant \u003ccode\u003e2d8 + DEX\u003c/code\u003e dégâts Nécrotiques et plantant immédiatement \u003cstrong\u003e+1 stack de Ruin Blade\u003c/strong\u003e sur la cible.\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {
@@ -53,7 +53,7 @@
                                                                                                 "denomination":  8,
                                                                                                 "bonus":  "@abilities.dex.mod",
                                                                                                 "types":  [
-                                                                                                              "force"
+                                                                                                              "necrotic"
                                                                                                           ],
                                                                                                 "custom":  {
                                                                                                                "enabled":  false,

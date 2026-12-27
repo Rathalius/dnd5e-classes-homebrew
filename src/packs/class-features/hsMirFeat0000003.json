@@ -9,7 +9,7 @@
                 ],
     "system":  {
                    "description":  {
-                                       "value":  "\u003cp\u003eVotre \u003cem\u003eGlissement Mirage\u003c/em\u003e laisse une illusion solide sur votre case de départ : si un ennemi la frappe ou traverse son espace, elle explose pour \u003ccode\u003eDé de Ruine + INT\u003c/code\u003e dégâts de Force.\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eVotre \u003cem\u003eGlissement Mirage\u003c/em\u003e laisse une illusion solide sur votre case de départ : si un ennemi la frappe ou traverse son espace, elle explose pour \u003ccode\u003eDé de Ruine + INT\u003c/code\u003e dégâts Nécrotiques.\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {

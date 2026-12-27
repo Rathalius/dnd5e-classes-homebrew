@@ -17,6 +17,7 @@ import {
   computeDetonateRivets,
   computeMartyrBolt
 } from "./ma-engine.mjs";
+import { applyDamageToActor, applyHealingToActor, applyDamageToTargets } from "../ddon-hp-utils.mjs";
 
 export const MODULE_ID = "dnd5e-classes-homebrew";
 export const MA_FLAG_KEY = "magickArcherState";
@@ -220,10 +221,11 @@ export async function fireLockedSalvo(actor) {
 
   for (const [key, entry] of Object.entries(state.currentLocks)) {
     let targetAc = null;
+    let tActor = null;
     const realUuid = resolveTargetUuid(key, entry);
     try {
       const doc = await fromUuid(realUuid);
-      const tActor = doc?.actor ?? doc;
+      tActor = doc?.actor ?? doc;
       targetAc = tActor?.system?.attributes?.ac?.value ?? null;
     } catch { /* ignore */ }
 
@@ -256,8 +258,14 @@ export async function fireLockedSalvo(actor) {
       }
     }
 
+    let hpTag = "";
+    if (targetDmg > 0 && tActor) {
+      const dmgRes = await applyDamageToActor(tActor, targetDmg);
+      if (dmgRes.applied) hpTag = ` <em>(❤️ ${dmgRes.hpAfter} PV rest.)</em>`;
+    }
+
     lines.push(
-      `<li><strong>${foundry.utils.escapeHTML(entry.name)}</strong> (${entry.locks} verrou${entry.locks > 1 ? "s" : ""}${targetAc !== null ? `, CA ${targetAc}` : ""}) : [${shotDetails.join(", ")}] → <strong>${targetDmg} dégâts ${el.label}</strong> (${targetHits}/${entry.locks} touches)</li>`
+      `<li><strong>${foundry.utils.escapeHTML(entry.name)}</strong> (${entry.locks} verrou${entry.locks > 1 ? "s" : ""}${targetAc !== null ? `, CA ${targetAc}` : ""}) : [${shotDetails.join(", ")}] → <strong>${targetDmg} dégâts ${el.label}</strong> (${targetHits}/${entry.locks} touches)${hpTag}</li>`
     );
   }
 
@@ -350,9 +358,10 @@ export async function detonateRivets(actor, targetKeyOrUuid) {
   }
   await saveMagickArcherState(actor, res.nextState);
 
+  let targetActor = null;
   try {
     const doc = await fromUuid(resolveTargetUuid(key, prevEntry));
-    const targetActor = doc?.actor ?? doc;
+    targetActor = doc?.actor ?? doc;
     if (targetActor?.isOwner) {
       await removeTaggedEffect(targetActor, "explosive-rivet");
     }
@@ -360,13 +369,15 @@ export async function detonateRivets(actor, targetKeyOrUuid) {
 
   const intMod = Math.max(0, getIntMod(actor));
   const roll = await new Roll(`${res.formula} + @int`, { int: intMod }).evaluate();
+  const dmgRes = targetActor ? await applyDamageToActor(targetActor, roll.total) : { applied: false };
+  const hpNote = dmgRes.applied ? `<br><small>❤️ <strong>${foundry.utils.escapeHTML(res.targetName)}</strong> : −${dmgRes.dmg} PV (${dmgRes.hpAfter} PV rest.)</small>` : "";
   const chainNote = state.selectedPath === "rivet"
     ? "<br><small>🔥 Voie du Rivet Ardent : explosion en chaîne de Feu à 5 ft autour de la cible !</small>"
     : "";
 
   await roll.toMessage({
     speaker: ChatMessage.getSpeaker({ actor }),
-    flavor: `💥🔥 <strong>DÉTONATION RIVET EXPLOSIF — ${foundry.utils.escapeHTML(res.targetName)}</strong> (${res.stacks} rivet(s) : ${res.formula} + ${intMod} INT) — Dégâts de <strong>Feu</strong> !${chainNote}`
+    flavor: `💥🔥 <strong>DÉTONATION RIVET EXPLOSIF — ${foundry.utils.escapeHTML(res.targetName)}</strong> (${res.stacks} rivet(s) : ${res.formula} + ${intMod} INT) — Dégâts de <strong>Feu</strong> !${hpNote}${chainNote}`
   });
 
   return res;
@@ -382,7 +393,7 @@ export async function fireRicochet(actor, isEnclosedSpace = false) {
     ui?.notifications?.warn(spent.reason);
     return null;
   }
-  await actor.setFlag(MODULE_ID, MA_FLAG_KEY, spent.nextState);
+  await saveMagickArcherState(actor, spent.nextState);
   await syncEtherItemUses(actor, spent.nextState);
 
   const isRicochetPath = spent.nextState.selectedPath === "ricochet";
@@ -390,10 +401,11 @@ export async function fireRicochet(actor, isEnclosedSpace = false) {
   const intMod = Math.max(0, getIntMod(actor));
   const dc = 8 + (actor.system?.attributes?.prof ?? 2) + intMod;
   const roll = await new Roll(`${diceCount}d8 + @int`, { int: intMod }).evaluate();
+  const hpNote = await applyDamageToTargets(game.user?.targets, roll.total);
 
   await roll.toMessage({
     speaker: ChatMessage.getSpeaker({ actor }),
-    flavor: `⚡🏹 <strong>FLÈCHE À RICOCHET (${isEnclosedSpace ? "ESPACE CLOS / DONJON" : "Terrain ouvert"})</strong> — ${diceCount}d8 + ${intMod} dégâts de <strong>Foudre</strong> (JS DEX DD ${dc} moitié, rebondit entre les ennemis à 20 ft) !`
+    flavor: `⚡🏹 <strong>FLÈCHE À RICOCHET (${isEnclosedSpace ? "ESPACE CLOS / DONJON" : "Terrain ouvert"})</strong> — ${diceCount}d8 + ${intMod} dégâts de <strong>Foudre</strong> (JS DEX DD ${dc} moitié, rebondit entre les ennemis à 20 ft) !${hpNote}`
   });
 
   return spent.nextState;
@@ -409,7 +421,7 @@ export async function fireRecoveryArrow(actor, allyToken = null) {
     ui?.notifications?.warn(spent.reason);
     return null;
   }
-  await actor.setFlag(MODULE_ID, MA_FLAG_KEY, spent.nextState);
+  await saveMagickArcherState(actor, spent.nextState);
   await syncEtherItemUses(actor, spent.nextState);
 
   const ally = allyToken ?? game.user?.targets?.first() ?? null;
@@ -418,10 +430,17 @@ export async function fireRecoveryArrow(actor, allyToken = null) {
   const isElem = spent.nextState.selectedPath === "elementaliste";
   const formula = isElem ? `2d8 + ${intMod}` : `${prog.boltDie} + ${intMod}`;
   const roll = await new Roll(formula).evaluate();
+  const healVal = Math.max(1, roll.total);
+
+  const healTarget = ally?.actor ?? actor;
+  const healRes = await applyHealingToActor(healTarget, healVal);
+  const hpNote = healRes.applied
+    ? `<br><small>💚 <strong>${foundry.utils.escapeHTML(ally?.name ?? actor.name)}</strong> : +${healRes.healed} PV (${healRes.hpAfter}/${healRes.effMax} PV)</small>`
+    : "";
 
   await roll.toMessage({
     speaker: ChatMessage.getSpeaker({ actor }),
-    flavor: `💚🏹 <strong>FLÈCHE DE RÉTABLISSEMENT (60 ft)</strong>${ally ? ` → <strong>${foundry.utils.escapeHTML(ally.name)}</strong>` : ""} : restaure <strong>+${Math.max(1, roll.total)} PV</strong>, stabilise/relève à 0 PV et purge 1 état mineur !${isElem ? "<br><small>✨ Voie de l'Élémentaliste : peut verrouiller jusqu'à 2 alliés simultanément !</small>" : ""}`
+    flavor: `💚🏹 <strong>FLÈCHE DE RÉTABLISSEMENT (60 ft)</strong>${ally ? ` → <strong>${foundry.utils.escapeHTML(ally.name)}</strong>` : ""} : restaure <strong>+${healVal} PV</strong>, stabilise/relève à 0 PV et purge 1 état mineur !${hpNote}${isElem ? "<br><small>✨ Voie de l'Élémentaliste : peut verrouiller jusqu'à 2 alliés simultanément !</small>" : ""}`
   });
 
   return spent.nextState;
@@ -440,7 +459,7 @@ export async function castMartyrBolt(actor, hpSacrificed) {
     return null;
   }
 
-  await actor.setFlag(MODULE_ID, MA_FLAG_KEY, res.nextState);
+  await saveMagickArcherState(actor, res.nextState);
 
   // Active Effect réduisant réellement `system.attributes.hp.tempmax` jusqu'au Repos long
   await applyTimedEffect(actor, {
@@ -454,10 +473,11 @@ export async function castMartyrBolt(actor, hpSacrificed) {
   const intMod = Math.max(0, getIntMod(actor));
   const dc = 8 + (actor.system?.attributes?.prof ?? 4) + intMod;
   const roll = await new Roll(`${res.formula} + @int`, { int: intMod }).evaluate();
+  const hpNote = await applyDamageToTargets(game.user?.targets, roll.total);
 
   await roll.toMessage({
     speaker: ChatMessage.getSpeaker({ actor }),
-    flavor: `🩸🏹 <strong>TRAIT DU MARTYR — ${actor.name}</strong> (${res.sacrificed} PV max sacrifiés, pénalité cumulée : <strong>${res.totalPenalty} PV max</strong> jusqu'au Repos long) !<br>Pluie de traits sur toutes les cibles verrouillées : <strong>${res.formula} + ${intMod}</strong> dégâts <strong>Radiants / Force</strong> (JS DEX DD ${dc} moitié) !`
+    flavor: `🩸🏹 <strong>TRAIT DU MARTYR — ${actor.name}</strong> (${res.sacrificed} PV max sacrifiés, pénalité cumulée : <strong>${res.totalPenalty} PV max</strong> jusqu'au Repos long) !<br>Pluie de traits sur toutes les cibles verrouillées : <strong>${res.formula} + ${intMod}</strong> dégâts <strong>Radiants / Force</strong> (JS DEX DD ${dc} moitié) !${hpNote}`
   });
 
   return res;

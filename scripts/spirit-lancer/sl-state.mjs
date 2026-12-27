@@ -15,6 +15,7 @@ import {
   computeOrbPulse,
   computeSpiritTurnStart
 } from "./sl-engine.mjs";
+import { applyHealingToActor } from "../ddon-hp-utils.mjs";
 
 export const MODULE_ID = "dnd5e-classes-homebrew";
 export const SL_FLAG_KEY = "spiritLancerState";
@@ -189,6 +190,20 @@ export async function triggerBoost(actor, type) {
     const roll = await new Roll(healFormula, { wis: Math.max(1, wisMod) }).evaluate();
     const healVal = Math.max(1, roll.total);
 
+    // Applique automatiquement le soin au Lance-Esprit + aux alliés ciblés
+    const healedActors = new Map([[actor.id, actor]]);
+    for (const t of game.user?.targets ?? []) {
+      if (t?.actor) healedActors.set(t.actor.id, t.actor);
+    }
+    const healNotes = [];
+    for (const a of healedActors.values()) {
+      const hRes = await applyHealingToActor(a, healVal);
+      if (hRes.applied) {
+        healNotes.push(`💚 <strong>${foundry.utils.escapeHTML(a.name)}</strong> : +${hRes.healed} PV (${hRes.hpAfter}/${hRes.effMax})`);
+      }
+    }
+    const healAppliedHtml = healNotes.length ? `<p><small>${healNotes.join(" • ")}</small></p>` : "";
+
     await applyTimedEffect(actor, {
       flagTag: "spirit-boost",
       name: `Heal Boost (${prog.spiritDie} + SAG / tour)`,
@@ -210,6 +225,7 @@ export async function triggerBoost(actor, type) {
         <div class="sl-chat-card is-heal">
           <h3>💚 HEAL BOOST — ${actor.name}</h3>
           <p>Vague de soin instantanée (15 ft + autour de l'Orbe) : <strong>+${healVal} PV</strong> (${healFormula.replace("@wis", String(Math.max(1, wisMod)))}).</p>
+          ${healAppliedHtml}
           <p><small>Régénération continue pendant <strong>${BOOST_DURATION_TURNS} tours</strong> en début de tour • Esprit restant : <strong>${res.nextState.spiritCurrent}/${res.nextState.spiritMax}</strong>.</small></p>
           ${sanctNote}${purgeNote}
         </div>
@@ -438,6 +454,10 @@ export async function triggerOrbPulse(actor, hitterName = "") {
   const formula = isRevBonus ? `${prog.spiritDie} + ${wisMod * 2}` : `${prog.spiritDie} + ${wisMod}`;
   const roll = await new Roll(formula).evaluate();
   const healAmt = Math.max(1, roll.total);
+  const selfHeal = await applyHealingToActor(actor, healAmt);
+  const healTag = selfHeal.applied
+    ? `<p><small>💚 <strong>${foundry.utils.escapeHTML(actor.name)}</strong> : +${selfHeal.healed} PV (${selfHeal.hpAfter}/${selfHeal.effMax})</small></p>`
+    : "";
 
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
@@ -445,6 +465,7 @@ export async function triggerOrbPulse(actor, hitterName = "") {
       <div class="sl-chat-card is-heal">
         <h4>💫 Pulsation de l'Orbe (${res.pulsesUsed}/${res.maxPulses} ce round)</h4>
         <p>${hitterName ? `Déclenchée par <strong>${foundry.utils.escapeHTML(hitterName)}</strong> sur <em>${foundry.utils.escapeHTML(res.nextState.orbState.targetName ?? "la cible")}</em> : ` : ""}les alliés à 10 ft de la cible récupèrent <strong>+${healAmt} PV</strong> (${formula}) !</p>
+        ${healTag}
       </div>
     `
   });

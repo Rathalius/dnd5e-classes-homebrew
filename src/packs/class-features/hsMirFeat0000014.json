@@ -9,7 +9,7 @@
                 ],
     "system":  {
                    "description":  {
-                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction (4 Magie) :\u003c/strong\u003e téléportez-vous entre jusqu\u0027à 4 ennemis dans un rayon de 30 ft, infligeant \u003ccode\u003e5d8 + DEX\u003c/code\u003e dégâts de Force à chacun (JS DEX moitié).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction (4 Magie) :\u003c/strong\u003e téléportez-vous entre jusqu\u0027à 4 ennemis dans un rayon de 30 ft, infligeant \u003ccode\u003e5d8 + DEX\u003c/code\u003e dégâts Nécrotiques à chacun (JS DEX moitié).\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {
@@ -53,7 +53,7 @@
                                                                                                 "denomination":  8,
                                                                                                 "bonus":  "@abilities.dex.mod",
                                                                                                 "types":  [
-                                                                                                              "force"
+                                                                                                              "necrotic"
                                                                                                           ],
                                                                                                 "custom":  {
                                                                                                                "enabled":  false,

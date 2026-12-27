@@ -9,7 +9,7 @@
                 ],
     "system":  {
                    "description":  {
-                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction Bonus (2 Magie) :\u003c/strong\u003e renvoyez l\u0027énergie absorbée sur une cible à 60 ft : \u003ccode\u003e3d8 + INT\u003c/code\u003e dégâts de Force (et brise la Concentration avec Désavantage).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction Bonus (2 Magie) :\u003c/strong\u003e renvoyez l\u0027énergie absorbée sur une cible à 60 ft : \u003ccode\u003e3d8 + INT\u003c/code\u003e dégâts Nécrotiques (et brise la Concentration avec Désavantage).\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {
@@ -53,7 +53,7 @@
                                                                                                 "denomination":  8,
                                                                                                 "bonus":  "@abilities.int.mod",
                                                                                                 "types":  [
-                                                                                                              "force"
+                                                                                                              "necrotic"
                                                                                                           ],
                                                                                                 "custom":  {
                                                                                                                "enabled":  false,

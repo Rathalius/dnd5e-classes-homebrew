@@ -9,7 +9,7 @@
                 ],
     "system":  {
                    "description":  {
-                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 1 pt Magique (Action Bonus ou à la place d\u0027une attaque).\u003c/strong\u003e Vous projetez un trait d\u0027énergie de Force à \u003cstrong\u003e60 ft\u003c/strong\u003e (attaque de sort INT) infligeant \u003ccode\u003e@scale.high-scepter.ruin-die + INT\u003c/code\u003e dégâts de Force.\u003c/p\u003e",
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 1 pt Magique (Action Bonus ou à la place d\u0027une attaque).\u003c/strong\u003e Vous projetez un trait d\u0027énergie Nécrotique à \u003cstrong\u003e60 ft\u003c/strong\u003e (attaque de sort INT) infligeant \u003ccode\u003e@scale.high-scepter.ruin-die + INT\u003c/code\u003e dégâts Nécrotiques.\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {
@@ -53,7 +53,7 @@
                                                                                                 "denomination":  null,
                                                                                                 "bonus":  "",
                                                                                                 "types":  [
-                                                                                                              "force"
+                                                                                                              "necrotic"
                                                                                                           ],
                                                                                                 "custom":  {
                                                                                                                "enabled":  true,

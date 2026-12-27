@@ -13,7 +13,7 @@
                    "hd":  {
                               "additional":  "",
                               "spent":  0,
-                              "denomination":  "d10"
+                              "denomination":  "d8"
                           },
                    "primaryAbility":  {
                                           "all":  false,
@@ -113,81 +113,6 @@
                                                                                                   "skills:inv",
                                                                                                   "skills:med",
                                                                                                   "skills:prc"
-                                                                                              ]
-                                                                                 }
-                                                                             ]
-                                                             }
-                                       },
-                                       {
-                                           "_id":  "advAlMast0000001",
-                                           "type":  "Trait",
-                                           "level":  1,
-                                           "title":  "Bottes d\u0027arme (Weapon Mastery)",
-                                           "value":  {
-
-                                                     },
-                                           "configuration":  {
-                                                                 "mode":  "mastery",
-                                                                 "allowReplacements":  true,
-                                                                 "grants":  [
-
-                                                                            ],
-                                                                 "choices":  [
-                                                                                 {
-                                                                                     "count":  2,
-                                                                                     "pool":  [
-                                                                                                  "weapon:sim:*",
-                                                                                                  "weapon:mar:*"
-                                                                                              ]
-                                                                                 }
-                                                                             ]
-                                                             }
-                                       },
-                                       {
-                                           "_id":  "advAlMast0000005",
-                                           "type":  "Trait",
-                                           "level":  5,
-                                           "title":  "Botte d\u0027arme supplémentaire",
-                                           "value":  {
-
-                                                     },
-                                           "configuration":  {
-                                                                 "mode":  "mastery",
-                                                                 "allowReplacements":  true,
-                                                                 "grants":  [
-
-                                                                            ],
-                                                                 "choices":  [
-                                                                                 {
-                                                                                     "count":  1,
-                                                                                     "pool":  [
-                                                                                                  "weapon:sim:*",
-                                                                                                  "weapon:mar:*"
-                                                                                              ]
-                                                                                 }
-                                                                             ]
-                                                             }
-                                       },
-                                       {
-                                           "_id":  "advAlMast0000017",
-                                           "type":  "Trait",
-                                           "level":  17,
-                                           "title":  "Botte d\u0027arme supplémentaire",
-                                           "value":  {
-
-                                                     },
-                                           "configuration":  {
-                                                                 "mode":  "mastery",
-                                                                 "allowReplacements":  true,
-                                                                 "grants":  [
-
-                                                                            ],
-                                                                 "choices":  [
-                                                                                 {
-                                                                                     "count":  1,
-                                                                                     "pool":  [
-                                                                                                  "weapon:sim:*",
-                                                                                                  "weapon:mar:*"
                                                                                               ]
                                                                                  }
                                                                              ]

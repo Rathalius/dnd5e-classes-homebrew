@@ -9,7 +9,7 @@
                 ],
     "system":  {
                    "description":  {
-                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 3 pts Magiques (Action).\u003c/strong\u003e Vague d\u0027énergie écarlate en ligne de \u003cstrong\u003e30 ft\u003c/strong\u003e infligeant \u003ccode\u003e3d8 + INT\u003c/code\u003e dégâts de Feu (JS DEX DD INT pour moitié).\u003c/p\u003e",
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eCoût : 3 pts Magiques (Action).\u003c/strong\u003e Vague d\u0027énergie écarlate en ligne de \u003cstrong\u003e30 ft\u003c/strong\u003e infligeant \u003ccode\u003e3d8 + INT\u003c/code\u003e dégâts Nécrotiques (JS DEX DD INT pour moitié).\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {
@@ -53,7 +53,7 @@
                                                                                                 "denomination":  8,
                                                                                                 "bonus":  "@abilities.int.mod",
                                                                                                 "types":  [
-                                                                                                              "fire"
+                                                                                                              "necrotic"
                                                                                                           ],
                                                                                                 "custom":  {
                                                                                                                "enabled":  false,
