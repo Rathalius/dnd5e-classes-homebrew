@@ -24,6 +24,7 @@ import { CroupierHUD } from "./croupier-hud.mjs";
 
 import {
   FL_FLAG_KEY,
+  DT_DAMAGE_TYPES,
   hasFielLameClass,
   detectFielLamePath,
   getOrInitFielLameState,
@@ -454,15 +455,16 @@ Hooks.on("dnd5e.preRollDamage", (rollConfig) => {
 
   const fl = owner.getFlag(MODULE_ID, FL_FLAG_KEY);
   const rank = STYLE_RANKS[fl?.styleRank ?? 0] ?? STYLE_RANKS[0];
+  const styleDmg = DT_DAMAGE_TYPES[fl?.selectedPath] ?? DT_DAMAGE_TYPES.none;
 
-  // Cas 1 : clic manuel sur l'activité "Dé de Style (1×/tour)" → utilise toujours le dé du rang ACTUEL + autorise & applique le critique
+  // Cas 1 : clic manuel sur l'activité "Dé de Style (1×/tour)" → utilise toujours le dé du rang ACTUEL + type de la Voie + autorise & applique le critique
   if (activity?._id === "actFlStyleDie001") {
     if (!rank.die) {
       ui.notifications.warn("Rang D (Dismal) : aucun Dé de Style disponible (montez au rang C minimum).");
       return false;
     }
     if (Array.isArray(rollConfig.rolls) && rollConfig.rolls[0]) {
-      rollConfig.rolls[0].parts = [`${rank.die}[force]`];
+      rollConfig.rolls[0].parts = [`${rank.die}[${styleDmg.type}]`];
       rollConfig.rolls[0].options ??= {};
       rollConfig.rolls[0].options.critical = { ...(rollConfig.rolls[0].options.critical ?? {}), allow: true };
       if (fl?.lastAttackWasCrit) {
@@ -470,7 +472,7 @@ Hooks.on("dnd5e.preRollDamage", (rollConfig) => {
         rollConfig.rolls[0].options.isCritical = true;
       }
     }
-    pendingStyleDieOwners.set(owner.id, { die: rank.die, letter: rank.letter, isCrit: Boolean(fl?.lastAttackWasCrit) });
+    pendingStyleDieOwners.set(owner.id, { die: rank.die, letter: rank.letter, label: styleDmg.label, isCrit: Boolean(fl?.lastAttackWasCrit) });
     return;
   }
 
@@ -498,16 +500,16 @@ Hooks.on("dnd5e.preRollDamage", (rollConfig) => {
     }
   }
 
-  // Cas 2 : jet de dégâts d'arme ou d'attaque de familier → ajoute automatiquement +Dé de Style en Force (1×/tour, double sur critique)
+  // Cas 2 : jet de dégâts d'arme ou d'attaque de familier → ajoute automatiquement +Dé de Style du type de la Voie (1×/tour, double sur critique)
   if (!rank.die || fl?.styleDieUsedThisTurn) return;
   const isWeaponOrSummon = Boolean(summonOwnerId) || item.type === "weapon" || activity?.type === "attack";
   if (!isWeaponOrSummon) return;
 
   if (Array.isArray(rollConfig.rolls) && Array.isArray(rollConfig.rolls[0]?.parts)) {
-    rollConfig.rolls[0].parts.push(`${rank.die}[force]`);
+    rollConfig.rolls[0].parts.push(`${rank.die}[${styleDmg.type}]`);
     rollConfig.rolls[0].options ??= {};
     rollConfig.rolls[0].options.critical = { ...(rollConfig.rolls[0].options.critical ?? {}), allow: true };
-    pendingStyleDieOwners.set(owner.id, { die: rank.die, letter: rank.letter, isCrit: Boolean(rollConfig.isCritical || fl?.lastAttackWasCrit) });
+    pendingStyleDieOwners.set(owner.id, { die: rank.die, letter: rank.letter, label: styleDmg.label, isCrit: Boolean(rollConfig.isCritical || fl?.lastAttackWasCrit) });
   }
 });
 
@@ -542,7 +544,7 @@ Hooks.on("dnd5e.rollDamage", async (arg1, arg2) => {
   await owner.setFlag(MODULE_ID, FL_FLAG_KEY, fl);
 
   if (info?.die) {
-    ui.notifications.info(`🔥 Dé de Style (${info.letter} : +${info.die} Force${info.isCrit ? " ×2 CRITIQUE" : ""}) appliqué (1×/tour) !`);
+    ui.notifications.info(`🔥 Dé de Style (${info.letter} : +${info.die} ${info.label ?? "Force"}${info.isCrit ? " ×2 CRITIQUE" : ""}) appliqué (1×/tour) !`);
   }
 });
 

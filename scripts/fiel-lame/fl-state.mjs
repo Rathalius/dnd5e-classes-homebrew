@@ -168,23 +168,26 @@ export async function syncStyleRankEffect(actor, styleRank) {
   if (!actor?.isOwner) return;
   const rank = STYLE_RANKS[styleRank] ?? STYLE_RANKS[0];
 
-  // Synchronise aussi la formule de l'activité "Dé de Style (1×/tour)" sur la fiche avec le rang ACTUEL
+  // Synchronise aussi la formule et le type de dégâts de l'activité "Dé de Style (1×/tour)" sur la fiche
   const styleItem = actor.items?.find(
     i => i.type === "feat" && (i.system?.identifier === "jauge-de-style" || /jauge de style/i.test(i.name ?? ""))
   );
   const styleAct = styleItem?.system?.activities?.get?.("actFlStyleDie001") ?? styleItem?.system?.activities?.actFlStyleDie001;
   if (styleItem && styleAct) {
+    const flState = actor.getFlag(MODULE_ID, FL_FLAG_KEY);
+    const dmgInfo = DT_DAMAGE_TYPES[flState?.selectedPath] ?? DT_DAMAGE_TYPES.none;
     const desiredFormula = rank.die ?? "0";
     const currentFormula = styleAct.damage?.parts?.[0]?.custom?.formula;
+    const currentType = styleAct.damage?.parts?.[0]?.types?.[0];
     const critAllowed = Boolean(styleAct.damage?.critical?.allow);
-    if (currentFormula !== desiredFormula || !critAllowed) {
+    if (currentFormula !== desiredFormula || currentType !== dmgInfo.type || !critAllowed) {
       await styleItem.update({
         "system.activities.actFlStyleDie001.damage.critical.allow": true,
         "system.activities.actFlStyleDie001.damage.parts": [{
           number: null,
           denomination: null,
           bonus: "",
-          types: ["force"],
+          types: [dmgInfo.type],
           custom: { enabled: true, formula: desiredFormula }
         }]
       });
