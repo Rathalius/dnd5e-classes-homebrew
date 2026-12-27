@@ -130,19 +130,19 @@
                                                                                          "faces":  6
                                                                                      },
                                                                                "6":  {
-                                                                                         "number":  2,
-                                                                                         "faces":  6
+                                                                                         "number":  1,
+                                                                                         "faces":  8
                                                                                      },
                                                                                "10":  {
-                                                                                          "number":  3,
-                                                                                          "faces":  6
+                                                                                          "number":  1,
+                                                                                          "faces":  10
                                                                                       },
                                                                                "14":  {
-                                                                                          "number":  4,
-                                                                                          "faces":  6
+                                                                                          "number":  1,
+                                                                                          "faces":  12
                                                                                       },
                                                                                "17":  {
-                                                                                          "number":  5,
+                                                                                          "number":  2,
                                                                                           "faces":  6
                                                                                       }
                                                                            },

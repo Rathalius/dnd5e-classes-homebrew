@@ -473,10 +473,19 @@ Hooks.on("dnd5e.preRollDamage", (rollConfig) => {
     return;
   }
 
-  // Bonus DT sur Lames Spectrales (Voie du Néant : +1d6 Force sous DT/SDT)
-  if (activity?._id === "actFlNeaLam00001" && (fl?.dtActive || (fl?.sdtTurnsRemaining ?? 0) > 0)) {
+  // Lames Spectrales (Voie du Néant) :
+  // - 1 cible ciblée → 2 lames concentrées (2× @scale.voie-du-neant.lames-spectrales)
+  // - 2 cibles ciblées → 1 lame sur chaque cible (1× @scale.voie-du-neant.lames-spectrales)
+  // - Sous DT/SDT → +1d6 Force bonus
+  if (activity?._id === "actFlNeaLam00001") {
     if (Array.isArray(rollConfig.rolls) && Array.isArray(rollConfig.rolls[0]?.parts)) {
-      rollConfig.rolls[0].parts.push("1d6[force]");
+      const targetCount = game.user?.targets?.size ?? 1;
+      if (targetCount <= 1) {
+        rollConfig.rolls[0].parts.push("@scale.voie-du-neant.lames-spectrales[force]");
+      }
+      if (fl?.dtActive || (fl?.sdtTurnsRemaining ?? 0) > 0) {
+        rollConfig.rolls[0].parts.push("1d6[force]");
+      }
     }
   }
 
@@ -594,7 +603,11 @@ Hooks.on("dnd5e.postUseActivity", async (activity) => {
       const paid = await consumeDtRunes(actor, 1, "Lames Spectrales");
       if (!paid) return;
     }
-    return markTargetSpectralBlade(actor, targetToken);
+    const targets = Array.from(game.user?.targets ?? []).slice(0, 2);
+    for (const tok of targets) {
+      await markTargetSpectralBlade(actor, tok);
+    }
+    return;
   }
   if (actId === "actFlNeaEnt00001") {
     const paid = await consumeDtRunes(actor, 2, "Entaille Dimensionnelle");
