@@ -52,7 +52,7 @@
     {{/if}}
 
     <button type="button" class="ma-fire-btn" data-action="fireSalvo" {{#unless canFireSalvo}}disabled{{/unless}}>
-      🏹 TIRER LA SALVE ({{totalLocks}} verrou{{#if (gt totalLocks 1)}}s{{/if}}) !
+      🏹 TIRER LA SALVE ({{totalLocks}} verrou{{#if pluralLocks}}s{{/if}}) !
     </button>
   </section>
 

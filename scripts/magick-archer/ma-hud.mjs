@@ -106,6 +106,7 @@ export class MagickArcherHUD extends HandlebarsApplicationMixin(ApplicationV2) {
       etherPct,
       elements,
       totalLocks,
+      pluralLocks: totalLocks > 1,
       canAddLock: totalLocks < state.maxLocks,
       canFireSalvo: totalLocks > 0,
       locksList,

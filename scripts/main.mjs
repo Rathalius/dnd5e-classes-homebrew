@@ -707,7 +707,7 @@ Hooks.on("dnd5e.rollAttack", async (arg1, arg2) => {
   if (hasSpiritLancerClass(actor) && isHit) {
     const slState = await getOrInitSpiritLancerState(actor);
     const actId = Array.isArray(arg1) ? arg2?.subject?._id : null;
-    const isDive = actId === "actSlVaultDv0001";
+    const isDive = actId === "actSlVaultDv0001" || actId === "actSlArtAlba0001";
     let gain = 1;
     if (isDive) gain = slState.selectedPath === "faucon" ? 3 : 2;
     else if (isCrit) gain = 2;
@@ -715,25 +715,48 @@ Hooks.on("dnd5e.rollAttack", async (arg1, arg2) => {
   }
 
   // Haut Sceptre : génération automatique de Jauge Magique sur coup d'épée réussi (+1, +2 sur critique)
-  // + renforcement automatique (+1 stack) si la cible porte déjà une Lame de Ruine !
-  if (hasHighScepterClass(actor) && isHit && item.type === "weapon") {
-    await addMagick(actor, isCrit ? 2 : 1, isCrit ? "Coup Critique à l'épée" : (item.name ?? "Épée"));
-    if (targetToken?.actor) {
-      const hsState = await getOrInitHighScepterState(actor);
-      const tgtUuid = targetToken.document?.uuid ?? targetToken.actor.uuid;
-      if (hsState.ruinMarks?.[tgtUuid]) {
-        await applyRuinStack(actor, targetToken, 1, { free: true });
+  // + renforcement automatique (+1 stack) si la cible porte déjà une Lame de Ruine ou sur Ruin Fang !
+  if (hasHighScepterClass(actor) && isHit) {
+    const actId = Array.isArray(arg1) ? arg2?.subject?._id : null;
+    if (item.type === "weapon") {
+      await addMagick(actor, isCrit ? 2 : 1, isCrit ? "Coup Critique à l'épée" : (item.name ?? "Épée"));
+      if (targetToken?.actor) {
+        const hsState = await getOrInitHighScepterState(actor);
+        const tgtUuid = targetToken.document?.uuid ?? targetToken.actor.uuid;
+        if (hsState.ruinMarks?.[tgtUuid]) {
+          await applyRuinStack(actor, targetToken, 1, { free: true });
+        }
       }
+    } else if (actId === "actHsArtFng00001" && targetToken?.actor) {
+      await applyRuinStack(actor, targetToken, 1, { free: true });
     }
   }
 
-  // Alchimiste : implante automatiquement +1 Charge d'Élixir sur touche aux Gantelets / arme (+2 sur Stake ou Riposte Aérienne)
+  // Alchimiste : implante automatiquement +1 Charge d'Élixir sur touche aux Gantelets / arme / Reckless (+2 sur Stake ou Riposte Aérienne)
   if (hasAlchemistClass(actor) && isHit && targetToken?.actor) {
     const actId = Array.isArray(arg1) ? arg2?.subject?._id : null;
-    if (actId === "actAlcStake00001" || actId === "actAlcVifRip0001") {
+    if (actId === "actAlcStake00001" || actId === "actAlcArtStk0001" || actId === "actAlcVifRip0001") {
       await applyElixirStack(actor, targetToken, 2);
-    } else if (item.type === "weapon") {
+    } else if (item.type === "weapon" || actId === "actAlcArtRck0001") {
       await applyElixirStack(actor, targetToken, 1);
+    }
+  }
+
+  // Archer Magique : Flamefang Arrow plante +1 Rivet Explosif gratuit sur touche ; critique à l'Arc Magique régénère +1 Éther (1×/tour)
+  if (hasMagickArcherClass(actor) && isHit) {
+    const actId = Array.isArray(arg1) ? arg2?.subject?._id : null;
+    if (actId === "actMaArtFlm00001" && targetToken?.actor) {
+      await plantExplosiveRivet(actor, targetToken, { free: true });
+    }
+    if (isCrit) {
+      const maState = foundry.utils.deepClone(await getOrInitMagickArcherState(actor));
+      if (!maState.perfectSalvoRegenUsedThisTurn && maState.etherCurrent < maState.etherMax) {
+        maState.etherCurrent = Math.min(maState.etherMax, maState.etherCurrent + 1);
+        maState.perfectSalvoRegenUsedThisTurn = true;
+        await actor.setFlag(MODULE_ID, MA_FLAG_KEY, maState);
+        await syncEtherItemUses(actor, maState);
+        ui.notifications.info(`✨ Critique Archer Magique : +1 Charge d'Éther (${maState.etherCurrent}/${maState.etherMax}) !`);
+      }
     }
   }
 
@@ -917,8 +940,10 @@ Hooks.on("dnd5e.postUseActivity", async (activity) => {
   if (id === "devil-trigger-fl" || actId === "actFlDevTrig0001") return hasFielLameClass(actor) && openFielLameDTHUD(actor);
   if (actId === "actFlSinDevT0001") return hasFielLameClass(actor) && activateSinDevilTrigger(actor);
 
-  if (!actor.isOwner || !hasFielLameClass(actor)) return;
+  if (!actor.isOwner) return;
 
+  // Fiel-Lame Sous-classes
+  if (hasFielLameClass(actor)) {
   // Voie du Catalyseur (sous DT : Surcharge génère +2 Exceed au lieu de 1)
   if (actId === "actFlCatExcChg01") {
     const fl = await getOrInitFielLameState(actor);
@@ -1033,6 +1058,7 @@ Hooks.on("dnd5e.postUseActivity", async (activity) => {
   if (actId === "actFlVirFin00001") {
     return consumeSssFinisher(actor, "Jugement du Virtuose", () => addRoyalGuardCharge(actor, 2));
   }
+  }
 
   // Lance-Esprit (Spirit Lancer)
   if (hasSpiritLancerClass(actor)) {
@@ -1044,10 +1070,13 @@ Hooks.on("dnd5e.postUseActivity", async (activity) => {
     if (actId === "actSlOrbPuls0001") return triggerOrbPulse(actor, actor.name);
     if (actId === "actSlOrbRcl00001") return recallOrb(actor);
     if (actId === "actSlBackstp0001") return triggerBackstep(actor, false);
-    if (["actSlArtColP0001", "actSlArtWall0001", "actSlArtCure0001", "actSlSanPurg0001", "actSlAssFur00001", "actSlRevBrk00001", "actSlFauPlg00001"].includes(actId)) {
+    if (actId === "actSlArtThrs0001") {
+      return consumeSpirit(actor, 1, activity.name ?? "Spirit Lance Thrust");
+    }
+    if (["actSlArtColP0001", "actSlArtWall0001", "actSlArtCure0001", "actSlArtAlba0001", "actSlArtAegi0001", "actSlSanPurg0001", "actSlAssFur00001", "actSlRevBrk00001", "actSlFauPlg00001"].includes(actId)) {
       return consumeSpirit(actor, 2, activity.name ?? "Art de la Lance");
     }
-    if (actId === "actSlArtZone0001" || actId === "actSlAssPer00001") {
+    if (["actSlArtZone0001", "actSlArtSpir0001", "actSlAssPer00001"].includes(actId)) {
       return consumeSpirit(actor, 3, activity.name ?? "Art de la Lance");
     }
     if (actId === "actSlRevDet00001") {
@@ -1076,11 +1105,11 @@ Hooks.on("dnd5e.postUseActivity", async (activity) => {
     if (actId === "actHsRuinDet0001") return detonateAllRuinBlades(actor);
     if (actId === "actHsMirage00001") return triggerMirageShift(actor, false);
     if (actId === "actHsEclipse0001") return castEclipse(actor);
-    if (actId === "actHsRuinSht0001") return spendMagick(actor, 1, "Tir de Ruine");
-    if (["actHsBlkVenm0001", "actHsEdenGrc0001", "actHsMirAss00001", "actHsSipRen00001"].includes(actId)) {
+    if (actId === "actHsRuinSht0001" || actId === "actHsArtRSh00001") return spendMagick(actor, 1, "Tir de Ruine");
+    if (["actHsBlkVenm0001", "actHsArtVnm00001", "actHsArtFng00001", "actHsArtAby00001", "actHsArtAet00001", "actHsEdenGrc0001", "actHsMirAss00001", "actHsSipRen00001"].includes(actId)) {
       return spendMagick(actor, 2, activity.name ?? "Art Magique");
     }
-    if (["actHsLumWave0001", "actHsDrkMist0001", "actHsEclGrav0001", "actHsEclPil00001", "actHsSipBrk00001"].includes(actId)) {
+    if (["actHsLumWave0001", "actHsDrkMist0001", "actHsArtLum00001", "actHsArtDrk00001", "actHsArtCrm00001", "actHsEclGrav0001", "actHsEclPil00001", "actHsSipBrk00001"].includes(actId)) {
       return spendMagick(actor, 3, activity.name ?? "Art Magique");
     }
     if (actId === "actHsRuiExec0001") {
@@ -1113,7 +1142,7 @@ Hooks.on("dnd5e.postUseActivity", async (activity) => {
     if (actId === "actAlcBurst00001") return detonateAlchemBurst(actor, "all", { includePillars: true });
     if (actId === "actAlcCountr0001") return triggerAlchemCounter(actor, targetToken);
     if (actId === "actAlcPillar0001") return placeCrystalPillar(actor);
-    if (["actAlcDolis00001", "actAlcClust00001", "actAlcRemFor0001", "actAlcCatSur0001", "actAlcScuMur0001", "actAlcVifRip0001"].includes(actId)) {
+    if (["actAlcDolis00001", "actAlcClust00001", "actAlcArtDol0001", "actAlcArtClu0001", "actAlcArtWll0001", "actAlcArtWav0001", "actAlcArtGrp0001", "actAlcArtAeg0001", "actAlcRemFor0001", "actAlcCatSur0001", "actAlcScuMur0001", "actAlcVifRip0001"].includes(actId)) {
       const st = await getOrInitAlchemistState(actor);
       const sp = computeSpendCrystal(st, 1);
       if (!sp.ok) return ui.notifications.warn(sp.reason);
@@ -1152,7 +1181,7 @@ Hooks.on("dnd5e.postUseActivity", async (activity) => {
     if (actId === "actMaRecovAr0001") return fireRecoveryArrow(actor, targetToken);
     if (actId === "actMaRicoche0001") return fireRicochet(actor, false);
     if (actId === "actMaMartyr00001") return openMagickArcherHUD(actor);
-    if (["actMaFrostHt0001", "actMaEleEgd00001"].includes(actId)) {
+    if (["actMaFrostHt0001", "actMaArtFrs00001", "actMaArtWrd00001", "actMaEleEgd00001"].includes(actId)) {
       const st = await getOrInitMagickArcherState(actor);
       const sp = computeSpendEther(st, 1);
       if (!sp.ok) return ui.notifications.warn(sp.reason);
@@ -1160,7 +1189,7 @@ Hooks.on("dnd5e.postUseActivity", async (activity) => {
       await syncEtherItemUses(actor, sp.nextState);
       return;
     }
-    if (["actMaSoporif0001", "actMaRicCag00001", "actMaRivFlm00001", "actMaEleVul00001", "actMaMarSun00001"].includes(actId)) {
+    if (["actMaSoporif0001", "actMaArtSop00001", "actMaArtSix00001", "actMaArtFlm00001", "actMaArtVrt00001", "actMaArtScn00001", "actMaArtShk00001", "actMaRicCag00001", "actMaRivFlm00001", "actMaEleVul00001", "actMaMarSun00001"].includes(actId)) {
       const st = await getOrInitMagickArcherState(actor);
       const sp = computeSpendEther(st, 2);
       if (!sp.ok) return ui.notifications.warn(sp.reason);

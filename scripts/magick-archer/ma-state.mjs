@@ -257,21 +257,25 @@ export async function fireLockedSalvo(actor) {
 /**
  * Plante un Rivet Explosif (1 Éther) sur la cible + Active Effect visible.
  */
-export async function plantExplosiveRivet(actor, targetToken = null) {
+export async function plantExplosiveRivet(actor, targetToken = null, { free = false } = {}) {
   const target = targetToken ?? game.user?.targets?.first() ?? null;
   if (!target?.actor) {
     ui?.notifications?.warn("Ciblez un ennemi pour planter un Rivet Explosif !");
     return null;
   }
   const state = await getOrInitMagickArcherState(actor);
-  const spent = computeSpendEther(state, 1);
-  if (!spent.ok) {
-    ui?.notifications?.warn(spent.reason);
-    return null;
+  let workingState = state;
+  if (!free) {
+    const spent = computeSpendEther(state, 1);
+    if (!spent.ok) {
+      ui?.notifications?.warn(spent.reason);
+      return null;
+    }
+    workingState = spent.nextState;
   }
 
   const targetUuid = target.document?.uuid ?? target.actor.uuid;
-  const res = computePlantRivet(spent.nextState, targetUuid, target.name, 1);
+  const res = computePlantRivet(workingState, targetUuid, target.name, 1);
   await actor.setFlag(MODULE_ID, MA_FLAG_KEY, res.nextState);
   await syncEtherItemUses(actor, res.nextState);
 
