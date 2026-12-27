@@ -57,6 +57,18 @@ function getPrimaryToken(actor) {
   return actor?.getActiveTokens?.()?.[0] ?? canvas.tokens?.controlled?.find(t => t.actor?.id === actor?.id) ?? null;
 }
 
+export function safeHsTargetKey(uuid) {
+  return String(uuid ?? "").replace(/\./g, "_");
+}
+
+function resolveHsUuid(key, entry) {
+  return entry?.uuid ?? String(key ?? "").replace(/_/g, ".");
+}
+
+async function saveHighScepterState(actor, nextState) {
+  await actor.update({ [`flags.${MODULE_ID}.==${HS_FLAG_KEY}`]: nextState });
+}
+
 export async function getOrInitHighScepterState(actor) {
   let state = actor.getFlag(MODULE_ID, HS_FLAG_KEY);
   const level = getActorHighScepterLevel(actor);
@@ -65,15 +77,26 @@ export async function getOrInitHighScepterState(actor) {
 
   if (!state || typeof state.magickCurrent !== "number") {
     state = buildInitialHighScepterState(level, detectedPath);
-    await actor.setFlag(MODULE_ID, HS_FLAG_KEY, state);
+    await saveHighScepterState(actor, state);
     return state;
+  }
+
+  const cleanMarks = {};
+  let marksChanged = false;
+  for (const [k, v] of Object.entries(state.ruinMarks ?? {})) {
+    if (v && typeof v.stacks === "number" && v.stacks > 0 && !k.includes(".")) {
+      cleanMarks[k] = v;
+    } else {
+      marksChanged = true;
+    }
   }
 
   const maxStacks = prog.maxRuinStacks + (detectedPath === "ruine" && level >= 6 ? 1 : 0);
   const needsSync =
     state.magickMax !== prog.magickMax ||
     state.maxRuinStacks !== maxStacks ||
-    state.selectedPath !== detectedPath;
+    state.selectedPath !== detectedPath ||
+    marksChanged;
 
   if (needsSync) {
     state = foundry.utils.deepClone(state);
@@ -81,7 +104,8 @@ export async function getOrInitHighScepterState(actor) {
     state.magickCurrent = Math.min(state.magickCurrent, prog.magickMax);
     state.maxRuinStacks = maxStacks;
     state.selectedPath = detectedPath;
-    await actor.setFlag(MODULE_ID, HS_FLAG_KEY, state);
+    state.ruinMarks = cleanMarks;
+    await saveHighScepterState(actor, state);
   }
 
   return state;
@@ -177,9 +201,11 @@ export async function applyRuinStack(actor, targetToken = null, stacksToAdd = 1,
 
   const state = await getOrInitHighScepterState(actor);
   const targetUuid = target.document?.uuid ?? target.actor.uuid;
+  const key = safeHsTargetKey(targetUuid);
   const bonusStacks = (!free && state.selectedPath === "ruine") ? 2 : stacksToAdd;
-  const res = computeApplyRuinStack(state, targetUuid, target.name, bonusStacks);
-  await actor.setFlag(MODULE_ID, HS_FLAG_KEY, res.nextState);
+  const res = computeApplyRuinStack(state, key, target.name, bonusStacks);
+  res.nextState.ruinMarks[key].uuid = targetUuid;
+  await saveHighScepterState(actor, res.nextState);
 
   if (target.actor.isOwner) {
     await applyTimedEffect(target.actor, {
@@ -208,23 +234,25 @@ export async function applyRuinStack(actor, targetToken = null, stacksToAdd = 1,
  * Détonne toutes les marques de Lame de Ruine sur une cible précise :
  * Lance automatiquement `stacks * dé de Ruine + Mod. INT` dégâts de Force/Nécrotique et nettoie l'Active Effect.
  */
-export async function detonateRuinBlades(actor, targetTokenUuid) {
+export async function detonateRuinBlades(actor, targetKeyOrUuid) {
   const state = await getOrInitHighScepterState(actor);
   const level = getActorHighScepterLevel(actor);
   const prog = getHighScepterProgression(level);
   const intMod = Math.max(0, getIntMod(actor));
 
-  const res = computeDetonateRuin(state, targetTokenUuid, prog.ruinDie);
+  const key = state.ruinMarks?.[targetKeyOrUuid] ? targetKeyOrUuid : safeHsTargetKey(targetKeyOrUuid);
+  const prevEntry = state.ruinMarks?.[key];
+  const res = computeDetonateRuin(state, key, prog.ruinDie);
   if (!res.ok) {
     ui?.notifications?.warn(res.reason);
     return null;
   }
 
-  await actor.setFlag(MODULE_ID, HS_FLAG_KEY, res.nextState);
+  await saveHighScepterState(actor, res.nextState);
 
   // Nettoie l'Active Effect sur la cible
   try {
-    const doc = await fromUuid(targetTokenUuid);
+    const doc = await fromUuid(resolveHsUuid(key, prevEntry));
     const targetActor = doc?.actor ?? doc;
     if (targetActor?.isOwner) {
       await removeTaggedEffect(targetActor, "ruin-blade-mark");

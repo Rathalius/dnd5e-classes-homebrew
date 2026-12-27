@@ -10,7 +10,7 @@
                    "identifier":  "voie-du-mirage",
                    "classIdentifier":  "high-scepter",
                    "description":  {
-                                       "value":  "\u003cp\u003eLame Fantôme : images rémanentes explosives, téléportations offensives et contre-tirs gratuits sur esquive parfaite.\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eLame Fantôme : images rémanentes explosives, téléportations offensives et contre-tirs gratuits sur esquive parfaite.\u003c/p\u003e\u003ch3\u003eProgression de la Voie\u003c/h3\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003eNiveau 3 — Image Rémanente Explosive :\u003c/strong\u003e Votre Glissement Mirage laisse une illusion solide sur votre case de départ : si un ennemi la frappe ou traverse son espace, elle explose pour Dé de Ruine + INT dégâts de Force.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eNiveau 6 — Assaut Fantôme :\u003c/strong\u003e Action Bonus (2 Magie) : téléportez-vous jusqu\u0027à 20 ft derrière un ennemi et portez une frappe d\u0027épée avec Avantage ( 2d8 + DEX Force).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eNiveau 10 — Danse des Reflets :\u003c/strong\u003e Lorsque vous réussissez une esquive via Glissement Mirage , vous pouvez immédiatement lancer un Tir de Ruine gratuit (0 Magie) sur l\u0027attaquant.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eNiveau 14 — Mille Mirages :\u003c/strong\u003e Action (4 Magie) : téléportez-vous entre jusqu\u0027à 4 ennemis dans un rayon de 30 ft, infligeant 5d8 + DEX dégâts de Force à chacun (JS DEX moitié).\u003c/li\u003e\u003c/ul\u003e",
                                        "chat":  ""
                                    },
                    "spellcasting":  {

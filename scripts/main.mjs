@@ -149,6 +149,7 @@ import {
 } from "./magick-archer/ma-state.mjs";
 import { getMagickArcherProgression, MAGICK_ARCHER_PATHS, MA_ELEMENTS, computeSpendEther } from "./magick-archer/ma-engine.mjs";
 import { MagickArcherHUD } from "./magick-archer/ma-hud.mjs";
+import { renderDdonOverlay, refreshDdonOverlay, removeDdonOverlay } from "./ddon-overlay.mjs";
 
 const activeCroupierHuds = new Map();
 const activeFielLameStyleHuds = new Map();
@@ -404,6 +405,7 @@ Hooks.once("ready", () => {
   if (game.user?.character && hasFielLameClass(game.user.character)) {
     renderStyleOverlay(game.user.character);
   }
+  refreshDdonOverlay();
   syncAllSceneLightningAuras();
 });
 
@@ -450,6 +452,9 @@ Hooks.on("controlToken", (token, controlled) => {
   const actor = token?.actor;
   if (actor && hasFielLameClass(actor)) {
     renderStyleOverlay(actor);
+  }
+  if (actor && (hasMagickArcherClass(actor) || hasSpiritLancerClass(actor) || hasHighScepterClass(actor) || hasAlchemistClass(actor))) {
+    renderDdonOverlay(actor);
   }
 });
 
@@ -723,7 +728,8 @@ Hooks.on("dnd5e.rollAttack", async (arg1, arg2) => {
       if (targetToken?.actor) {
         const hsState = await getOrInitHighScepterState(actor);
         const tgtUuid = targetToken.document?.uuid ?? targetToken.actor.uuid;
-        if (hsState.ruinMarks?.[tgtUuid]) {
+        const safeKey = String(tgtUuid).replace(/\./g, "_");
+        if (hsState.ruinMarks?.[safeKey] || hsState.ruinMarks?.[tgtUuid]) {
           await applyRuinStack(actor, targetToken, 1, { free: true });
         }
       }
@@ -1499,21 +1505,25 @@ Hooks.on("updateActor", async (actor, changes, options, userId) => {
   if (foundry.utils.hasProperty(changes, `flags.${MODULE_ID}.${SL_FLAG_KEY}`)) {
     const slHud = activeSpiritLancerHuds.get(actor.id);
     if (slHud?.rendered) slHud.render({ force: false });
+    refreshDdonOverlay(actor);
   }
 
   if (foundry.utils.hasProperty(changes, `flags.${MODULE_ID}.${HS_FLAG_KEY}`)) {
     const hsHud = activeHighScepterHuds.get(actor.id);
     if (hsHud?.rendered) hsHud.render({ force: false });
+    refreshDdonOverlay(actor);
   }
 
   if (foundry.utils.hasProperty(changes, `flags.${MODULE_ID}.${ALC_FLAG_KEY}`)) {
     const alcHud = activeAlchemistHuds.get(actor.id);
     if (alcHud?.rendered) alcHud.render({ force: false });
+    refreshDdonOverlay(actor);
   }
 
   if (foundry.utils.hasProperty(changes, `flags.${MODULE_ID}.${MA_FLAG_KEY}`)) {
     const maHud = activeMagickArcherHuds.get(actor.id);
     if (maHud?.rendered) maHud.render({ force: false });
+    refreshDdonOverlay(actor);
   }
 
   if (options?._fielLameDamageTaken > 0 && game.user.id === userId) {

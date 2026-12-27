@@ -54,6 +54,31 @@ function getIntMod(actor) {
   return actor?.system?.abilities?.int?.mod ?? 0;
 }
 
+export function safeTargetKey(uuid) {
+  return String(uuid ?? "").replace(/\./g, "_");
+}
+
+function resolveTargetUuid(key, entry) {
+  return entry?.uuid ?? String(key ?? "").replace(/_/g, ".");
+}
+
+function sanitizeMap(mapObj, numericField) {
+  const clean = {};
+  let changed = false;
+  for (const [k, v] of Object.entries(mapObj ?? {})) {
+    if (v && typeof v[numericField] === "number" && v[numericField] > 0 && !k.includes(".")) {
+      clean[k] = v;
+    } else {
+      changed = true;
+    }
+  }
+  return { clean, changed };
+}
+
+async function saveMagickArcherState(actor, nextState) {
+  await actor.update({ [`flags.${MODULE_ID}.==${MA_FLAG_KEY}`]: nextState });
+}
+
 export async function getOrInitMagickArcherState(actor) {
   let state = actor.getFlag(MODULE_ID, MA_FLAG_KEY);
   const level = getActorMagickArcherLevel(actor);
@@ -62,14 +87,19 @@ export async function getOrInitMagickArcherState(actor) {
 
   if (!state || typeof state.etherCurrent !== "number") {
     state = buildInitialMagickArcherState(level, detectedPath);
-    await actor.setFlag(MODULE_ID, MA_FLAG_KEY, state);
+    await saveMagickArcherState(actor, state);
     return state;
   }
+
+  const locksCheck = sanitizeMap(state.currentLocks, "locks");
+  const rivetsCheck = sanitizeMap(state.explosiveRivets, "stacks");
 
   const needsSync =
     state.etherMax !== prog.etherMax ||
     state.maxLocks !== prog.maxLocks ||
-    state.selectedPath !== detectedPath;
+    state.selectedPath !== detectedPath ||
+    locksCheck.changed ||
+    rivetsCheck.changed;
 
   if (needsSync) {
     state = foundry.utils.deepClone(state);
@@ -77,7 +107,9 @@ export async function getOrInitMagickArcherState(actor) {
     state.etherCurrent = Math.min(state.etherCurrent, prog.etherMax);
     state.maxLocks = prog.maxLocks;
     state.selectedPath = detectedPath;
-    await actor.setFlag(MODULE_ID, MA_FLAG_KEY, state);
+    state.currentLocks = locksCheck.clean;
+    state.explosiveRivets = rivetsCheck.clean;
+    await saveMagickArcherState(actor, state);
   }
 
   return state;
@@ -125,7 +157,7 @@ export async function setSelectedElement(actor, elementId) {
   if (!MA_ELEMENTS[elementId]) return null;
   const state = foundry.utils.deepClone(await getOrInitMagickArcherState(actor));
   state.selectedElement = elementId;
-  await actor.setFlag(MODULE_ID, MA_FLAG_KEY, state);
+  await saveMagickArcherState(actor, state);
   return state;
 }
 
@@ -137,26 +169,29 @@ export async function addLock(actor, targetToken = null) {
   }
   const state = await getOrInitMagickArcherState(actor);
   const targetUuid = target.document?.uuid ?? target.actor.uuid;
-  const res = computeAddLock(state, targetUuid, target.name);
+  const key = safeTargetKey(targetUuid);
+  const res = computeAddLock(state, key, target.name);
   if (!res.ok) {
     ui?.notifications?.warn(res.reason);
     return null;
   }
-  await actor.setFlag(MODULE_ID, MA_FLAG_KEY, res.nextState);
+  res.nextState.currentLocks[key].uuid = targetUuid;
+  await saveMagickArcherState(actor, res.nextState);
   return res;
 }
 
-export async function removeLock(actor, targetUuid) {
+export async function removeLock(actor, targetKeyOrUuid) {
   const state = await getOrInitMagickArcherState(actor);
-  const res = computeRemoveLock(state, targetUuid);
-  if (res.ok) await actor.setFlag(MODULE_ID, MA_FLAG_KEY, res.nextState);
+  const key = state.currentLocks?.[targetKeyOrUuid] ? targetKeyOrUuid : safeTargetKey(targetKeyOrUuid);
+  const res = computeRemoveLock(state, key);
+  if (res.ok) await saveMagickArcherState(actor, res.nextState);
   return res;
 }
 
 export async function clearLocks(actor) {
   const state = foundry.utils.deepClone(await getOrInitMagickArcherState(actor));
   state.currentLocks = {};
-  await actor.setFlag(MODULE_ID, MA_FLAG_KEY, state);
+  await saveMagickArcherState(actor, state);
   return state;
 }
 
@@ -183,10 +218,11 @@ export async function fireLockedSalvo(actor) {
   let totalHits = 0;
   let anyCrit = false;
 
-  for (const [uuid, entry] of Object.entries(state.currentLocks)) {
+  for (const [key, entry] of Object.entries(state.currentLocks)) {
     let targetAc = null;
+    const realUuid = resolveTargetUuid(key, entry);
     try {
-      const doc = await fromUuid(uuid);
+      const doc = await fromUuid(realUuid);
       const tActor = doc?.actor ?? doc;
       targetAc = tActor?.system?.attributes?.ac?.value ?? null;
     } catch { /* ignore */ }
@@ -236,7 +272,7 @@ export async function fireLockedSalvo(actor) {
     regenNote = `<p><small>✨ <strong>Salve parfaite / Critique :</strong> +1 Charge d'Éther récupérée (${next.etherCurrent}/${next.etherMax}) !</small></p>`;
   }
 
-  await actor.setFlag(MODULE_ID, MA_FLAG_KEY, next);
+  await saveMagickArcherState(actor, next);
   await syncEtherItemUses(actor, next);
 
   await ChatMessage.create({
@@ -275,8 +311,10 @@ export async function plantExplosiveRivet(actor, targetToken = null, { free = fa
   }
 
   const targetUuid = target.document?.uuid ?? target.actor.uuid;
-  const res = computePlantRivet(workingState, targetUuid, target.name, 1);
-  await actor.setFlag(MODULE_ID, MA_FLAG_KEY, res.nextState);
+  const key = safeTargetKey(targetUuid);
+  const res = computePlantRivet(workingState, key, target.name, 1);
+  res.nextState.explosiveRivets[key].uuid = targetUuid;
+  await saveMagickArcherState(actor, res.nextState);
   await syncEtherItemUses(actor, res.nextState);
 
   if (target.actor.isOwner) {
@@ -301,17 +339,19 @@ export async function plantExplosiveRivet(actor, targetToken = null, { free = fa
 /**
  * Détonne les Rivets Explosifs sur une cible (dégâts de Feu cumulés + retrait Active Effect).
  */
-export async function detonateRivets(actor, targetTokenUuid) {
+export async function detonateRivets(actor, targetKeyOrUuid) {
   const state = await getOrInitMagickArcherState(actor);
-  const res = computeDetonateRivets(state, targetTokenUuid);
+  const key = state.explosiveRivets?.[targetKeyOrUuid] ? targetKeyOrUuid : safeTargetKey(targetKeyOrUuid);
+  const prevEntry = state.explosiveRivets?.[key];
+  const res = computeDetonateRivets(state, key);
   if (!res.ok) {
     ui?.notifications?.warn(res.reason);
     return null;
   }
-  await actor.setFlag(MODULE_ID, MA_FLAG_KEY, res.nextState);
+  await saveMagickArcherState(actor, res.nextState);
 
   try {
-    const doc = await fromUuid(targetTokenUuid);
+    const doc = await fromUuid(resolveTargetUuid(key, prevEntry));
     const targetActor = doc?.actor ?? doc;
     if (targetActor?.isOwner) {
       await removeTaggedEffect(targetActor, "explosive-rivet");
@@ -435,7 +475,7 @@ export async function handleMagickArcherTurnEnd(actor) {
   const state = foundry.utils.deepClone(await getOrInitMagickArcherState(actor));
   if (Object.keys(state.currentLocks ?? {}).length > 0) {
     state.currentLocks = {};
-    await actor.setFlag(MODULE_ID, MA_FLAG_KEY, state);
+    await saveMagickArcherState(actor, state);
   }
 }
 
@@ -445,7 +485,7 @@ export async function handleMagickArcherCombatEnd(actor) {
   state.currentLocks = {};
   state.explosiveRivets = {};
   state.perfectSalvoRegenUsedThisTurn = false;
-  await actor.setFlag(MODULE_ID, MA_FLAG_KEY, state);
+  await saveMagickArcherState(actor, state);
 }
 
 export async function handleMagickArcherRest(actor, isLongRest) {

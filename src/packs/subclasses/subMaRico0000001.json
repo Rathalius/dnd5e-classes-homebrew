@@ -10,7 +10,7 @@
                    "identifier":  "voie-du-ricochet",
                    "classIdentifier":  "magick-archer",
                    "description":  {
-                                       "value":  "\u003cp\u003eChasseur de donjon : Flèche à Ricochet amplifiée, contournement des abris totaux et Cage de Foudre.\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eChasseur de donjon : Flèche à Ricochet amplifiée, contournement des abris totaux et Cage de Foudre.\u003c/p\u003e\u003ch3\u003eProgression de la Voie\u003c/h3\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003eNiveau 3 — Géométrie Foudroyante :\u003c/strong\u003e Votre Flèche à Ricochet gagne automatiquement +1d8 Foudre (4d8 terrain ouvert, 6d8 en espace clos) et vos tirs contournent même les abris totaux si un mur ou un angle est présent à 15 ft.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eNiveau 6 — Rebond en Chaîne :\u003c/strong\u003e Lorsqu\u0027un tir de Foudre touche, un arc secondaire rebondit sur un autre ennemi à 15 ft pour 1d8 + Mod. INT dégâts de Foudre (1×/tour).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eNiveau 10 — Cage de Foudre :\u003c/strong\u003e Action (2 Éther) : crée un prisme électrique (rayon 15 ft à 80 ft) qui fait rebondir vos flèches comme en espace clos pendant 1 minute et inflige 4d8 Foudre (JS DEX moitié).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eNiveau 14 — Orage Souterrain :\u003c/strong\u003e Action (3 Éther) : tire 3 Flèches à Ricochet simultanées dans une zone de 25 ft infligeant 8d8 Foudre (JS DEX moitié + perte de Réaction).\u003c/li\u003e\u003c/ul\u003e",
                                        "chat":  ""
                                    },
                    "spellcasting":  {

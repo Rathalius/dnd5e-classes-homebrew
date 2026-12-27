@@ -10,7 +10,7 @@
                    "identifier":  "voie-de-lassaut",
                    "classIdentifier":  "spirit-lancer",
                    "description":  {
-                                       "value":  "\u003cp\u003eSpécialiste de l\u0027\u003cstrong\u003eAttack Boost\u003c/strong\u003e, du tempo offensif d\u0027équipe, de la vitesse et des percées radiantes à la lance.\u003c/p\u003e",
+                                       "value":  "\u003cp\u003eSpécialiste de l\u0027\u003cstrong\u003eAttack Boost\u003c/strong\u003e, du tempo offensif d\u0027équipe, de la vitesse et des percées radiantes à la lance.\u003c/p\u003e\u003ch3\u003eProgression de la Voie\u003c/h3\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003eNiveau 3 — Tempo d\u0027Assaut :\u003c/strong\u003e Tant que votre Attack Boost est actif, vous et les alliés dans votre aura gagnez automatiquement +10 ft de vitesse .\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eNiveau 6 — Fureur Radiante :\u003c/strong\u003e Votre Attack Boost ajoute +2 dégâts Radiants supplémentaires à chaque attaque d\u0027arme. Action Bonus (2 Esprit) : portez une frappe de lance supplémentaire immédiate.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eNiveau 10 — Percée Lumineuse :\u003c/strong\u003e Action (3 Esprit) : fendez les lignes ennemies sur 30 ft sans AoO ; les ennemis traversés subissent 4d8 dégâts Radiants (JS DEX pour moitié).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eNiveau 14 — Tempête de Lances :\u003c/strong\u003e Action (4 Esprit) : projetez un déluge de lances radiantes dans un cône de 30 ft infligeant 6d8 dégâts Radiants (JS DEX pour moitié).\u003c/li\u003e\u003c/ul\u003e",
                                        "chat":  ""
                                    },
                    "spellcasting":  {

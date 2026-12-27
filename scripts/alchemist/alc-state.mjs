@@ -54,6 +54,18 @@ function getPrimaryToken(actor) {
   return actor?.getActiveTokens?.()?.[0] ?? canvas.tokens?.controlled?.find(t => t.actor?.id === actor?.id) ?? null;
 }
 
+export function safeAlcTargetKey(uuid) {
+  return String(uuid ?? "").replace(/\./g, "_");
+}
+
+function resolveAlcUuid(key, entry) {
+  return entry?.uuid ?? String(key ?? "").replace(/_/g, ".");
+}
+
+async function saveAlchemistState(actor, nextState) {
+  await actor.update({ [`flags.${MODULE_ID}.==${ALC_FLAG_KEY}`]: nextState });
+}
+
 export async function getOrInitAlchemistState(actor) {
   let state = actor.getFlag(MODULE_ID, ALC_FLAG_KEY);
   const level = getActorAlchemistLevel(actor);
@@ -62,14 +74,25 @@ export async function getOrInitAlchemistState(actor) {
 
   if (!state || typeof state.crystalCharges !== "number") {
     state = buildInitialAlchemistState(level, detectedPath);
-    await actor.setFlag(MODULE_ID, ALC_FLAG_KEY, state);
+    await saveAlchemistState(actor, state);
     return state;
+  }
+
+  const cleanMarks = {};
+  let marksChanged = false;
+  for (const [k, v] of Object.entries(state.elixirMarks ?? {})) {
+    if (v && typeof v.stacks === "number" && v.stacks > 0 && !k.includes(".")) {
+      cleanMarks[k] = v;
+    } else {
+      marksChanged = true;
+    }
   }
 
   const needsSync =
     state.maxElixirStacks !== prog.maxElixirStacks ||
     state.crystalChargesMax !== prog.crystalChargesMax ||
-    state.selectedPath !== detectedPath;
+    state.selectedPath !== detectedPath ||
+    marksChanged;
 
   if (needsSync) {
     state = foundry.utils.deepClone(state);
@@ -77,7 +100,8 @@ export async function getOrInitAlchemistState(actor) {
     state.crystalChargesMax = prog.crystalChargesMax;
     state.crystalCharges = Math.min(state.crystalCharges, prog.crystalChargesMax);
     state.selectedPath = detectedPath;
-    await actor.setFlag(MODULE_ID, ALC_FLAG_KEY, state);
+    state.elixirMarks = cleanMarks;
+    await saveAlchemistState(actor, state);
   }
 
   return state;
@@ -151,8 +175,10 @@ export async function applyElixirStack(actor, targetToken = null, count = 1) {
 
   const state = await getOrInitAlchemistState(actor);
   const targetUuid = target.document?.uuid ?? target.actor.uuid;
-  const res = computeApplyElixirStack(state, targetUuid, target.name, count);
-  await actor.setFlag(MODULE_ID, ALC_FLAG_KEY, res.nextState);
+  const key = safeAlcTargetKey(targetUuid);
+  const res = computeApplyElixirStack(state, key, target.name, count);
+  res.nextState.elixirMarks[key].uuid = targetUuid;
+  await saveAlchemistState(actor, res.nextState);
 
   const el = ALCHEM_ELEMENTS[res.element] ?? ALCHEM_ELEMENTS.fire;
   if (target.actor.isOwner) {
@@ -193,7 +219,11 @@ export async function detonateAlchemBurst(actor, targetTokenUuidOrAll = "all", {
   const pb = actor.system?.attributes?.prof ?? 2;
   const staggerDc = 8 + pb + conMod;
 
-  const res = computeAlchemBurst(state, targetTokenUuidOrAll, prog.elixirDie);
+  const keyOrAll = targetTokenUuidOrAll === "all"
+    ? "all"
+    : (state.elixirMarks?.[targetTokenUuidOrAll] ? targetTokenUuidOrAll : safeAlcTargetKey(targetTokenUuidOrAll));
+  const prevMarks = foundry.utils.deepClone(state.elixirMarks ?? {});
+  const res = computeAlchemBurst(state, keyOrAll, prog.elixirDie);
   if (!res.ok) {
     ui?.notifications?.warn(res.reason);
     return null;
@@ -214,14 +244,15 @@ export async function detonateAlchemBurst(actor, targetTokenUuidOrAll = "all", {
     next.activePillars = [];
   }
 
-  await actor.setFlag(MODULE_ID, ALC_FLAG_KEY, next);
+  await saveAlchemistState(actor, next);
   await syncCrystalItemUses(actor, next);
 
   const isCat = next.selectedPath === "catalyseur";
 
   for (const det of res.detonations) {
     try {
-      const doc = await fromUuid(det.uuid);
+      const realUuid = resolveAlcUuid(det.uuid, prevMarks[det.uuid]);
+      const doc = await fromUuid(realUuid);
       const targetActor = doc?.actor ?? doc;
       if (targetActor?.isOwner) {
         await removeTaggedEffect(targetActor, "elixir-mark");
