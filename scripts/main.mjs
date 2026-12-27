@@ -472,6 +472,13 @@ Hooks.on("dnd5e.preRollDamage", (rollConfig) => {
     return;
   }
 
+  // Bonus DT sur Lames Spectrales (Voie du Néant : +1d6 Force sous DT/SDT)
+  if (activity?._id === "actFlNeaLam00001" && (fl?.dtActive || (fl?.sdtTurnsRemaining ?? 0) > 0)) {
+    if (Array.isArray(rollConfig.rolls) && Array.isArray(rollConfig.rolls[0]?.parts)) {
+      rollConfig.rolls[0].parts.push("1d6");
+    }
+  }
+
   // Cas 2 : jet de dégâts d'arme ou d'attaque de familier → ajoute automatiquement +Dé de Style (1×/tour, double sur critique)
   if (!rank.die || fl?.styleDieUsedThisTurn) return;
   const isWeaponOrSummon = Boolean(summonOwnerId) || item.type === "weapon" || activity?.type === "attack";
@@ -567,8 +574,12 @@ Hooks.on("dnd5e.postUseActivity", async (activity) => {
 
   // Voie du Néant
   if (actId === "actFlNeaLam00001") {
-    const paid = await consumeDtRunes(actor, 1, "Lames Spectrales");
-    if (!paid) return;
+    const fl = await getOrInitFielLameState(actor);
+    const inDt = Boolean(fl.dtActive || (fl.sdtTurnsRemaining ?? 0) > 0);
+    if (!inDt) {
+      const paid = await consumeDtRunes(actor, 1, "Lames Spectrales");
+      if (!paid) return;
+    }
     return markTargetSpectralBlade(actor, targetToken);
   }
   if (actId === "actFlNeaEnt00001") {

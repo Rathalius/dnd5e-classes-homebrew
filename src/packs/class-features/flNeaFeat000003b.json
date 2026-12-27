@@ -32,21 +32,21 @@
                                                                               "bonus":  "",
                                                                               "flat":  false
                                                                           },
-                                                               "name":  "Lames Spectrales (1 DT — Marque la cible)",
+                                                               "name":  "Lames Spectrales (1 DT / Gratuit +1d6 sous DT)",
                                                                "damage":  {
                                                                               "includeBase":  false,
                                                                               "parts":  [
                                                                                             {
                                                                                                 "custom":  {
-                                                                                                               "formula":  "",
-                                                                                                               "enabled":  false
+                                                                                                               "formula":  "@scale.voie-du-neant.lames-spectrales",
+                                                                                                               "enabled":  true
                                                                                                            },
-                                                                                                "number":  1,
+                                                                                                "number":  null,
                                                                                                 "types":  [
                                                                                                               "force"
                                                                                                           ],
                                                                                                 "bonus":  "",
-                                                                                                "denomination":  6
+                                                                                                "denomination":  null
                                                                                             }
                                                                                         ]
                                                                           },
@@ -62,7 +62,7 @@
                                                            }
                                   },
                    "description":  {
-                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction Bonus (1 DT) :\u003c/strong\u003e lancez 2 lames d\u0027énergie à 60 ft (\u003ccode\u003e1d6\u003c/code\u003e Force chacune). La cible est automatiquement \u003cstrong\u003eMarquée (Lame Spectrale)\u003c/strong\u003e pour \u003cem\u003ePas du Néant\u003c/em\u003e.\u003c/p\u003e",
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction Bonus (1 DT) :\u003c/strong\u003e projetez une salve de lames d\u0027énergie à 60 ft infligeant \u003ccode\u003e@scale.voie-du-neant.lames-spectrales\u003c/code\u003e dégâts de Force (\u003ccode\u003e1d6\u003c/code\u003e niv. 3, \u003ccode\u003e2d6\u003c/code\u003e niv. 6, \u003ccode\u003e3d6\u003c/code\u003e niv. 10, \u003ccode\u003e4d6\u003c/code\u003e niv. 14, \u003ccode\u003e5d6\u003c/code\u003e niv. 17). La cible est automatiquement \u003cstrong\u003eMarquée (Lame Spectrale)\u003c/strong\u003e pour \u003cem\u003ePas du Néant\u003c/em\u003e.\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eSous Devil Trigger :\u003c/strong\u003e \u003cstrong\u003egratuit (0 rune DT)\u003c/strong\u003e et inflige automatiquement \u003ccode\u003e+1d6\u003c/code\u003e dégâts de Force supplémentaires (\u003cem\u003eBlistering Blades\u003c/em\u003e).\u003c/p\u003e",
                                        "chat":  ""
                                    },
                    "type":  {
