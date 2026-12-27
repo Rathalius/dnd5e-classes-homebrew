@@ -1,0 +1,78 @@
+{
+    "_id":  "hsSipFeat0000006",
+    "name":  "Renvoi Arcanique",
+    "type":  "feat",
+    "img":  "icons/magic/light/explosion-star-glow-blue.webp",
+    "folder":  "fldHsSiph0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction Bonus (2 Magie) :\u003c/strong\u003e renvoyez l\u0027énergie absorbée sur une cible à 60 ft : \u003ccode\u003e3d8 + INT\u003c/code\u003e dégâts de Force (et brise la Concentration avec Désavantage).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Siphon 6",
+                   "identifier":  "siphon-renvoi",
+                   "activities":  {
+                                      "actHsSipRen00001":  {
+                                                               "_id":  "actHsSipRen00001",
+                                                               "type":  "attack",
+                                                               "name":  "Renvoi Arcanique (2 Magie — 60 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 2 pts Magiques"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "attack":  {
+                                                                              "ability":  "int",
+                                                                              "bonus":  "",
+                                                                              "flat":  false,
+                                                                              "type":  {
+                                                                                           "value":  "ranged",
+                                                                                           "classification":  "spell"
+                                                                                       }
+                                                                          },
+                                                               "damage":  {
+                                                                              "includeBase":  false,
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  3,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "@abilities.int.mod",
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "60",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

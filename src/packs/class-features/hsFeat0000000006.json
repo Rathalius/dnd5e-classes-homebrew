@@ -1,0 +1,64 @@
+{
+    "_id":  "hsFeat0000000006",
+    "name":  "Grâce d\u0027Éden (Eden\u0027s Grace)",
+    "type":  "feat",
+    "img":  "icons/magic/defensive/barrier-shield-dome-blue-purple.webp",
+    "folder":  "fldHsBase0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction Bonus (2 Magie) :\u003c/strong\u003e enveloppez votre corps d\u0027une aura d\u0027éther : vous gagnez \u003ccode\u003e2d8 + Mod. INT\u003c/code\u003e PV temporaires et Avantage aux JS contre les sorts jusqu\u0027au début de votre prochain tour.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Haut Sceptre 9",
+                   "identifier":  "grace-eden",
+                   "activities":  {
+                                      "actHsEdenGrc0001":  {
+                                                               "_id":  "actHsEdenGrc0001",
+                                                               "type":  "heal",
+                                                               "name":  "Grâce d\u0027Éden (2 Magie — PV Temp.)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 2 pts Magiques"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "healing":  {
+                                                                               "number":  2,
+                                                                               "denomination":  8,
+                                                                               "bonus":  "@abilities.int.mod",
+                                                                               "types":  [
+                                                                                             "temphp"
+                                                                                         ],
+                                                                               "custom":  {
+                                                                                              "enabled":  false,
+                                                                                              "formula":  ""
+                                                                                          }
+                                                                           },
+                                                               "range":  {
+                                                                             "value":  "",
+                                                                             "units":  "self"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "self"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

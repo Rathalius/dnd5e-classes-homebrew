@@ -1,0 +1,182 @@
+@layer magick-archer {
+  .magick-archer-hud .window-content {
+    padding: 0.7rem;
+  }
+
+  .ma-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-family: var(--font-primary);
+    color: var(--color-text-primary);
+  }
+
+  .ma-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--font-size-12);
+  }
+
+  .ma-path-badge {
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    background: #0e7490;
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .ma-martyr-warn {
+    margin-left: auto;
+    color: #f87171;
+    font-weight: 700;
+  }
+
+  .ma-ether-box,
+  .ma-lock-box,
+  .ma-rivets-box,
+  .ma-specials {
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+    padding: 0.48rem 0.6rem;
+    border-radius: 6px;
+    border: 1px solid var(--color-border);
+    background: rgba(15, 23, 42, 0.22);
+  }
+
+  .ma-ether-head,
+  .ma-lock-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    font-size: var(--font-size-12);
+  }
+
+  .ma-elem-row,
+  .ma-lock-btns {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .ma-elem-btn {
+    width: 30px;
+    height: 26px;
+    padding: 0;
+    font-size: 0.85rem;
+  }
+
+  .ma-elem-btn.is-active {
+    border-color: var(--el-color, #38bdf8);
+    background: color-mix(in srgb, var(--el-color, #38bdf8) 35%, transparent);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--el-color, #38bdf8) 65%, transparent);
+  }
+
+  .ma-bar-track {
+    width: 100%;
+    height: 13px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    overflow: hidden;
+  }
+
+  .ma-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0284c7, #22d3ee, #67e8f9);
+    box-shadow: 0 0 8px rgba(34, 211, 238, 0.7);
+    transition: width 0.2s ease;
+  }
+
+  .ma-locks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .ma-lock-row,
+  .ma-rivet-row {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.4rem;
+    border-radius: 5px;
+    background: rgba(14, 116, 144, 0.2);
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    font-size: var(--font-size-12);
+  }
+
+  .ma-lock-name {
+    flex: 1;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ma-mini-btn {
+    padding: 0.14rem 0.42rem;
+    font-size: 0.72rem;
+    height: auto;
+  }
+
+  .ma-fire-btn {
+    width: 100%;
+    font-weight: 800;
+    background: linear-gradient(135deg, #0284c7, #0891b2);
+    color: #fff;
+    border: none;
+  }
+
+  .ma-fire-btn:disabled {
+    opacity: 0.45;
+  }
+
+  .ma-det-btn {
+    background: linear-gradient(135deg, #ea580c, #dc2626);
+    color: #fff;
+    font-weight: 700;
+    border: none;
+  }
+
+  .ma-enclosed-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.74rem;
+    cursor: pointer;
+  }
+
+  .ma-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .ma-actions button {
+    flex: 1 1 30%;
+    font-size: 0.74rem;
+    padding: 0.28rem 0.35rem;
+  }
+
+  .ma-btn-martyr {
+    background: linear-gradient(135deg, #991b1b, #be123c);
+    color: #fff;
+    font-weight: 800;
+    border: none;
+  }
+
+  .ma-empty {
+    margin: 0;
+    font-size: 0.74rem;
+    opacity: 0.75;
+  }
+
+  .ma-chat-card {
+    padding-left: 8px;
+    border-left: 4px solid #06b6d4;
+  }
+}

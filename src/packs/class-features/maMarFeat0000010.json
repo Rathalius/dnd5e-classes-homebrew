@@ -1,0 +1,25 @@
+{
+    "_id":  "maMarFeat0000010",
+    "name":  "Détermination du Martyr",
+    "type":  "feat",
+    "img":  "icons/magic/life/heart-glowing-red.webp",
+    "folder":  "fldMaMart0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eTant que vous êtes en dessous de la moitié de vos PV max (ou sous pénalité du \u003cem\u003eTrait du Martyr\u003c/em\u003e), vous obtenez l\u0027\u003cstrong\u003eAvantage\u003c/strong\u003e sur vos jets de sauvegarde et \u003cstrong\u003e+1d6\u003c/strong\u003e Radiant sur vos attaques.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Martyr 10",
+                   "identifier":  "martyr-determination",
+                   "activities":  {
+
+                                  }
+               }
+}

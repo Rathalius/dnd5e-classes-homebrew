@@ -1,0 +1,25 @@
+{
+    "_id":  "alcCatFeat000003",
+    "name":  "Réaction en Chaîne",
+    "type":  "feat",
+    "img":  "icons/magic/fire/explosion-fireball-medium-orange.webp",
+    "folder":  "fldAlcCata000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVotre \u003cstrong\u003eAlchem Burst\u003c/strong\u003e ignore la Résistance à l\u0027élément de la détonation et propage automatiquement \u003cstrong\u003e+1 Charge d\u0027Élixir\u003c/strong\u003e aux ennemis à 5 ft de la cible.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Catalyseur Alchimique 3",
+                   "identifier":  "cat-alch-chaine",
+                   "activities":  {
+
+                                  }
+               }
+}

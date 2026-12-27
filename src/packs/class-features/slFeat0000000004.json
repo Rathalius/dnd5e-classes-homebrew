@@ -1,0 +1,216 @@
+{
+    "_id":  "slFeat0000000004",
+    "name":  "Arts de la Lance (Moveset DDON)",
+    "type":  "feat",
+    "img":  "icons/skills/melee/spear-tips-quintuple-orange.webp",
+    "folder":  "fldSlBase0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eTechniques emblématiques du Spirit Lancer consommant votre Jauge d\u0027Esprit :\u003c/p\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003e- Col Piercer (2 Esprit, Action) :\u003c/strong\u003e estoc perforant sur 20 ft (\u003ccode\u003e2d8 + DEX\u003c/code\u003e Radiant).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e- Wall Gratia (2 Esprit, Action Bonus) :\u003c/strong\u003e barrière lumineuse accordant \u003ccode\u003e2d6 + SAG\u003c/code\u003e PV temporaires à vous et aux alliés à 10 ft.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e- Cure Gratia (2 Esprit, Action Bonus) :\u003c/strong\u003e soin ciblé d\u0027urgence à 30 ft (\u003ccode\u003e2d6 + SAG\u003c/code\u003e PV).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e- Spirit Zone (3 Esprit, Action) :\u003c/strong\u003e onde radiale de 15 ft infligeant \u003ccode\u003e3d8\u003c/code\u003e Radiant (JS DEX pour moitié) et soignant les alliés de \u003ccode\u003e1d8 + SAG\u003c/code\u003e.\u003c/li\u003e\u003c/ul\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Lance-Esprit 2",
+                   "identifier":  "arts-de-la-lance",
+                   "activities":  {
+                                      "actSlArtColP0001":  {
+                                                               "_id":  "actSlArtColP0001",
+                                                               "type":  "attack",
+                                                               "name":  "Col Piercer (2 Esprit — 2d8 + DEX)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 2 pts d\u0027Esprit"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "attack":  {
+                                                                              "ability":  "dex",
+                                                                              "bonus":  "",
+                                                                              "flat":  false,
+                                                                              "type":  {
+                                                                                           "value":  "melee",
+                                                                                           "classification":  "weapon"
+                                                                                       }
+                                                                          },
+                                                               "damage":  {
+                                                                              "includeBase":  false,
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  2,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "@abilities.dex.mod",
+                                                                                                "types":  [
+                                                                                                              "radiant"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "20",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           },
+                                      "actSlArtWall0001":  {
+                                                               "_id":  "actSlArtWall0001",
+                                                               "type":  "heal",
+                                                               "name":  "Wall Gratia (2 Esprit — PV Temp.)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 2 pts d\u0027Esprit"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "healing":  {
+                                                                               "number":  2,
+                                                                               "denomination":  6,
+                                                                               "bonus":  "@abilities.wis.mod",
+                                                                               "types":  [
+                                                                                             "temphp"
+                                                                                         ],
+                                                                               "custom":  {
+                                                                                              "enabled":  false,
+                                                                                              "formula":  ""
+                                                                                          }
+                                                                           },
+                                                               "range":  {
+                                                                             "value":  "10",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "3",
+                                                                                              "type":  "ally"
+                                                                                          }
+                                                                          }
+                                                           },
+                                      "actSlArtCure0001":  {
+                                                               "_id":  "actSlArtCure0001",
+                                                               "type":  "heal",
+                                                               "name":  "Cure Gratia (2 Esprit — Soin 30 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 2 pts d\u0027Esprit"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "healing":  {
+                                                                               "number":  2,
+                                                                               "denomination":  6,
+                                                                               "bonus":  "@abilities.wis.mod",
+                                                                               "types":  [
+                                                                                             "healing"
+                                                                                         ],
+                                                                               "custom":  {
+                                                                                              "enabled":  false,
+                                                                                              "formula":  ""
+                                                                                          }
+                                                                           },
+                                                               "range":  {
+                                                                             "value":  "30",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "ally"
+                                                                                          }
+                                                                          }
+                                                           },
+                                      "actSlArtZone0001":  {
+                                                               "_id":  "actSlArtZone0001",
+                                                               "type":  "save",
+                                                               "name":  "Spirit Zone (3 Esprit — 15 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 3 pts d\u0027Esprit"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "dex"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "wis",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  3,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "",
+                                                                                                "types":  [
+                                                                                                              "radiant"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "",
+                                                                             "units":  "self"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "radius",
+                                                                                               "size":  "15",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

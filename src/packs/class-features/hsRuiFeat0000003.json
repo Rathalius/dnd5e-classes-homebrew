@@ -1,0 +1,25 @@
+{
+    "_id":  "hsRuiFeat0000003",
+    "name":  "Double Entaille de Ruine",
+    "type":  "feat",
+    "img":  "icons/magic/fire/dagger-rune-enchant-blue-gray.webp",
+    "folder":  "fldHsRuin0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eLorsque vous utilisez \u003cem\u003eLame de Ruine\u003c/em\u003e (2 Magie), vous posez automatiquement \u003cstrong\u003e2 marques\u003c/strong\u003e au lieu d\u0027une. Vos attaques d\u0027épée contre une cible déjà marquée infligent \u003cstrong\u003e+1d4 Force\u003c/strong\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie de la Ruine 3",
+                   "identifier":  "ruine-double",
+                   "activities":  {
+
+                                  }
+               }
+}

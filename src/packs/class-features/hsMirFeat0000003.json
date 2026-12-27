@@ -1,0 +1,25 @@
+{
+    "_id":  "hsMirFeat0000003",
+    "name":  "Image Rémanente Explosive",
+    "type":  "feat",
+    "img":  "icons/magic/defensive/illusion-evasion-echo-purple.webp",
+    "folder":  "fldHsMira0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVotre \u003cem\u003eGlissement Mirage\u003c/em\u003e laisse une illusion solide sur votre case de départ : si un ennemi la frappe ou traverse son espace, elle explose pour \u003ccode\u003eDé de Ruine + INT\u003c/code\u003e dégâts de Force.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Mirage 3",
+                   "identifier":  "mirage-image",
+                   "activities":  {
+
+                                  }
+               }
+}

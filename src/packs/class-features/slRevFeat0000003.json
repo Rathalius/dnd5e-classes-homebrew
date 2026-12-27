@@ -1,0 +1,25 @@
+{
+    "_id":  "slRevFeat0000003",
+    "name":  "Œil de la Faille",
+    "type":  "feat",
+    "img":  "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
+    "folder":  "fldSlReve0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eLorsque votre \u003cstrong\u003eOrbe Spirituelle\u003c/strong\u003e est attachée à un ennemi, les attaques de votre groupe contre cette cible \u003cstrong\u003eignorent 1 Résistance\u003c/strong\u003e de votre choix.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Révélateur 3",
+                   "identifier":  "revelateur-oeil",
+                   "activities":  {
+
+                                  }
+               }
+}

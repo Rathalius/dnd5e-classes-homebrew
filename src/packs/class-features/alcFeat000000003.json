@@ -1,0 +1,194 @@
+{
+    "_id":  "alcFeat000000003",
+    "name":  "Arts Alchimiques (Moveset DDON)",
+    "type":  "feat",
+    "img":  "icons/magic/earth/strike-fist-stone-gray.webp",
+    "folder":  "fldAlcBase000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eTechniques de contrôle et d\u0027implantation rapide :\u003c/p\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003e- Stake (Action) :\u003c/strong\u003e frappe perforante qui plante immédiatement \u003cstrong\u003e+2 Charges d\u0027Élixir\u003c/strong\u003e (\u003ccode\u003e1d8 + FOR/DEX\u003c/code\u003e).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e- Dolis (Action, 1 Charge Cristalline) :\u003c/strong\u003e poing d\u0027or au sol (rayon 10 ft) infligeant \u003ccode\u003e2d8 + CON\u003c/code\u003e élémentaire et implantant +1 Élixir à chaque ennemi (JS DEX moitié).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e- Cluster (Action, 1 Charge Cristalline) :\u003c/strong\u003e pluie de cristaux (rayon 15 ft à 30 ft) infligeant \u003ccode\u003e3d6\u003c/code\u003e élémentaire (JS DEX moitié).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e- Reckless (Action Bonus) :\u003c/strong\u003e ruée acrobatique de 15 ft sans AoO en implantant +1 Élixir au contact.\u003c/li\u003e\u003c/ul\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Alchimiste 2",
+                   "identifier":  "arts-alchimiques",
+                   "activities":  {
+                                      "actAlcStake00001":  {
+                                                               "_id":  "actAlcStake00001",
+                                                               "type":  "attack",
+                                                               "name":  "Stake (+2 Charges d\u0027Élixir)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "attack":  {
+                                                                              "ability":  "",
+                                                                              "bonus":  "",
+                                                                              "flat":  false,
+                                                                              "type":  {
+                                                                                           "value":  "melee",
+                                                                                           "classification":  "weapon"
+                                                                                       }
+                                                                          },
+                                                               "damage":  {
+                                                                              "includeBase":  false,
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  1,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "@mod",
+                                                                                                "types":  [
+                                                                                                              "piercing"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "5",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           },
+                                      "actAlcDolis00001":  {
+                                                               "_id":  "actAlcDolis00001",
+                                                               "type":  "save",
+                                                               "name":  "Dolis (1 Charge — 10 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 1 Charge Cristalline"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "dex"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "con",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  2,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "@abilities.con.mod",
+                                                                                                "types":  [
+                                                                                                              "fire"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "",
+                                                                             "units":  "self"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "radius",
+                                                                                               "size":  "10",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           },
+                                      "actAlcClust00001":  {
+                                                               "_id":  "actAlcClust00001",
+                                                               "type":  "save",
+                                                               "name":  "Cluster (1 Charge — 15 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 1 Charge Cristalline"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "dex"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "con",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  3,
+                                                                                                "denomination":  6,
+                                                                                                "bonus":  "",
+                                                                                                "types":  [
+                                                                                                              "fire"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "30",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "radius",
+                                                                                               "size":  "15",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

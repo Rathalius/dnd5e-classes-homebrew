@@ -1,0 +1,85 @@
+<section class="ma-panel">
+  <header class="ma-header">
+    <div class="ma-title-row">
+      <span class="ma-path-badge">{{pathInfo.shortName}}</span>
+      <span>Niv. <strong>{{level}}</strong></span>
+      <span>Dé Trait : <strong>{{prog.boltDie}}</strong></span>
+      {{#if hasMartyrPenalty}}
+        <span class="ma-martyr-warn">🩸 Martyr : {{state.martyrMaxHpPenalty}} PV max</span>
+      {{/if}}
+    </div>
+  </header>
+
+  <section class="ma-ether-box">
+    <div class="ma-ether-head">
+      <span>✨ Charges d'Éther : <strong>{{state.etherCurrent}} / {{state.etherMax}}</strong></span>
+      <div class="ma-elem-row">
+        {{#each elements}}
+          <button type="button" class="ma-elem-btn {{#if this.active}}is-active{{/if}}" style="--el-color: {{this.color}};" data-action="selectElement" data-element="{{this.id}}" title="{{this.label}}">
+            {{this.icon}}
+          </button>
+        {{/each}}
+      </div>
+    </div>
+    <div class="ma-bar-track">
+      <div class="ma-bar-fill" style="width: {{etherPct}}%;"></div>
+    </div>
+  </section>
+
+  <section class="ma-lock-box">
+    <div class="ma-lock-head">
+      <span>🎯 <strong>Verrouillage : {{totalLocks}} / {{state.maxLocks}}</strong></span>
+      <div class="ma-lock-btns">
+        <button type="button" class="ma-mini-btn" data-action="addLock" {{#unless canAddLock}}disabled{{/unless}}>+ Verrouiller cible</button>
+        {{#if hasLocks}}
+          <button type="button" class="ma-mini-btn" data-action="clearLocks" title="Vider les verrous">✕</button>
+        {{/if}}
+      </div>
+    </div>
+
+    {{#if hasLocks}}
+      <div class="ma-locks-list">
+        {{#each locksList}}
+          <div class="ma-lock-row">
+            <span class="ma-lock-name">{{this.name}}</span>
+            <span class="ma-lock-pips">{{this.pips}} (×{{this.locks}})</span>
+            <button type="button" class="ma-mini-btn" data-action="removeLock" data-uuid="{{this.uuid}}">−</button>
+          </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="ma-empty">Ciblez 1 ou plusieurs ennemis puis cliquez sur <em>+ Verrouiller cible</em>.</p>
+    {{/if}}
+
+    <button type="button" class="ma-fire-btn" data-action="fireSalvo" {{#unless canFireSalvo}}disabled{{/unless}}>
+      🏹 TIRER LA SALVE ({{totalLocks}} verrou{{#if (gt totalLocks 1)}}s{{/if}}) !
+    </button>
+  </section>
+
+  {{#if hasRivets}}
+    <section class="ma-rivets-box">
+      <div class="ma-rivets-head"><span>🔥 <strong>Rivets Explosifs actifs</strong></span></div>
+      {{#each rivetsList}}
+        <div class="ma-rivet-row">
+          <span class="ma-lock-name">{{this.name}} (×{{this.stacks}})</span>
+          <button type="button" class="ma-mini-btn ma-det-btn" data-action="detonateRivet" data-uuid="{{this.uuid}}">💥 Détoner</button>
+        </div>
+      {{/each}}
+    </section>
+  {{/if}}
+
+  <section class="ma-specials">
+    <label class="ma-enclosed-toggle">
+      <input type="checkbox" {{#if isEnclosedSpace}}checked{{/if}} data-action="toggleEnclosed" />
+      <span>Espace clos / Donjon (Ricochet amplifié)</span>
+    </label>
+    <div class="ma-actions">
+      <button type="button" data-action="fireRicochet" {{#unless canSpendTwo}}disabled{{/unless}}>⚡ Ricochet (2)</button>
+      <button type="button" data-action="plantRivet" {{#unless canSpendOne}}disabled{{/unless}}>🔥 Rivet (1)</button>
+      <button type="button" data-action="fireRecovery" {{#unless canSpendOne}}disabled{{/unless}}>💚 Flèche Soin (1)</button>
+      {{#if prog.hasMartyrBolt}}
+        <button type="button" class="ma-btn-martyr" data-action="castMartyr">🩸 Trait du Martyr</button>
+      {{/if}}
+    </div>
+  </section>
+</section>

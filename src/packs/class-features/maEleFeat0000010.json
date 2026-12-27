@@ -1,0 +1,48 @@
+{
+    "_id":  "maEleFeat0000010",
+    "name":  "Trait de Vulnérabilité",
+    "type":  "feat",
+    "img":  "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
+    "folder":  "fldMaElem0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction Bonus (2 Éther) :\u003c/strong\u003e ciblez un ennemi à 80 ft (JS CON) ; en cas d\u0027échec, il devient \u003cstrong\u003eVulnérable\u003c/strong\u003e à votre élément actif jusqu\u0027à la fin de votre prochain tour !\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie de l\u0027Élémentaliste 10",
+                   "identifier":  "elem-vulnerabilite",
+                   "activities":  {
+                                      "actMaEleVul00001":  {
+                                                               "_id":  "actMaEleVul00001",
+                                                               "type":  "utility",
+                                                               "name":  "Trait de Vulnérabilité (2 Éther)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 2 Charges d\u0027Éther"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           }
+                                  }
+               }
+}

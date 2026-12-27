@@ -1,0 +1,96 @@
+{
+    "_id":  "maFeat0000000001",
+    "name":  "Verrouillage Arcanique (Magick Lock-On)",
+    "type":  "feat",
+    "img":  "icons/skills/ranged/archery-bow-attack-yellow.webp",
+    "folder":  "fldMaBase0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eLors de votre action d\u0027Attaque à l\u0027Arc Magique, répartissez jusqu\u0027à \u003cstrong\u003e2 Verrous\u003c/strong\u003e (niv. 1–4), \u003cstrong\u003e3\u003c/strong\u003e (niv. 5–10), \u003cstrong\u003e4\u003c/strong\u003e (niv. 11–16) ou \u003cstrong\u003e5\u003c/strong\u003e (niv. 17–20) entre une ou plusieurs cibles (\u003cem\u003eFroid, Feu, Foudre ou Radiant\u003c/em\u003e) :\u003c/p\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003e- Salve dispersée (Hunter Bolt) :\u003c/strong\u003e 1 verrou sur plusieurs cibles.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e- Salve concentrée (Sixfold / Ninefold Bolt) :\u003c/strong\u003e empile plusieurs verrous sur une seule cible.\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eLes tirs verrouillés \u003cstrong\u003eignorent les abris 1/2 et 3/4\u003c/strong\u003e et utilisent votre jet d\u0027attaque magique (INT). Si tous les verrous touchent (ou sur critique), vous regagnez \u003cstrong\u003e+1 Charge d\u0027Éther\u003c/strong\u003e (1×/tour) !\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Archer Magique 1",
+                   "identifier":  "verrouillage-arcanique",
+                   "activities":  {
+                                      "actMaHudOpen0001":  {
+                                                               "_id":  "actMaHudOpen0001",
+                                                               "type":  "utility",
+                                                               "name":  "Ouvrir le HUD Archer Magique",
+                                                               "activation":  {
+                                                                                  "type":  "special",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           },
+                                      "actMaLockAdd0001":  {
+                                                               "_id":  "actMaLockAdd0001",
+                                                               "type":  "utility",
+                                                               "name":  "Poser +1 Verrou sur la cible",
+                                                               "activation":  {
+                                                                                  "type":  "special",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           },
+                                      "actMaFireSlv0001":  {
+                                                               "_id":  "actMaFireSlv0001",
+                                                               "type":  "utility",
+                                                               "name":  "Tirer la Salve Verrouillée",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           }
+                                  }
+               }
+}

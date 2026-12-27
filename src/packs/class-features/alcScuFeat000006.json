@@ -1,0 +1,25 @@
+{
+    "_id":  "alcScuFeat000006",
+    "name":  "Piège d\u0027Or (Alchem Trap)",
+    "type":  "feat",
+    "img":  "icons/magic/earth/strike-fist-stone-gray.webp",
+    "folder":  "fldAlcScul000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eLorsqu\u0027un ennemi entre à 5 ft d\u0027un de vos Piliers, vous pouvez utiliser votre Réaction pour l\u0027entraver (JS FOR ou vitesse 0 jusqu\u0027à la fin du tour) et lui implanter \u003cstrong\u003e+2 Charges d\u0027Élixir\u003c/strong\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Sculpteur 6",
+                   "identifier":  "sculpteur-piege",
+                   "activities":  {
+
+                                  }
+               }
+}

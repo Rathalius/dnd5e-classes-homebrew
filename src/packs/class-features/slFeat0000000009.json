@@ -1,0 +1,25 @@
+{
+    "_id":  "slFeat0000000009",
+    "name":  "Résonance de l\u0027Orbe",
+    "type":  "feat",
+    "img":  "icons/magic/light/explosion-star-glow-silhouette.webp",
+    "folder":  "fldSlBase0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eLe rayon de vos auras \u003cem\u003eHeal Boost\u003c/em\u003e et \u003cem\u003eAttack Boost\u003c/em\u003e passe de 15 ft à \u003cstrong\u003e25 ft\u003c/strong\u003e, et le rayon de soin autour de l\u0027Orbe attachée passe à \u003cstrong\u003e15 ft\u003c/strong\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Lance-Esprit 15",
+                   "identifier":  "resonance-orbe",
+                   "activities":  {
+
+                                  }
+               }
+}

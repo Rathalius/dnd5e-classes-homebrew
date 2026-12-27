@@ -1,0 +1,78 @@
+{
+    "_id":  "alcCatFeat000010",
+    "name":  "Surcharge Instable",
+    "type":  "feat",
+    "img":  "icons/magic/acid/dissolve-arm-flesh.webp",
+    "folder":  "fldAlcCata000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction (1 Charge Cristalline) :\u003c/strong\u003e projectile alchimique (60 ft) qui double instantanément le nombre de Charges d\u0027Élixir sur une cible (jusqu\u0027au max) et inflige \u003ccode\u003e3d8\u003c/code\u003e dégâts élémentaires.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Catalyseur Alchimique 10",
+                   "identifier":  "cat-alch-surcharge",
+                   "activities":  {
+                                      "actAlcCatSur0001":  {
+                                                               "_id":  "actAlcCatSur0001",
+                                                               "type":  "attack",
+                                                               "name":  "Surcharge Instable (1 Charge — 60 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 1 Charge Cristalline"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "attack":  {
+                                                                              "ability":  "con",
+                                                                              "bonus":  "",
+                                                                              "flat":  false,
+                                                                              "type":  {
+                                                                                           "value":  "ranged",
+                                                                                           "classification":  "spell"
+                                                                                       }
+                                                                          },
+                                                               "damage":  {
+                                                                              "includeBase":  false,
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  3,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "@abilities.con.mod",
+                                                                                                "types":  [
+                                                                                                              "fire"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "60",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

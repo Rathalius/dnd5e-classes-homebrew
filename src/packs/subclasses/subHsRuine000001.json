@@ -1,0 +1,103 @@
+{
+    "_id":  "subHsRuine000001",
+    "name":  "Voie de la Ruine",
+    "type":  "subclass",
+    "img":  "icons/magic/fire/dagger-rune-enchant-blue-gray.webp",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "identifier":  "voie-de-la-ruine",
+                   "classIdentifier":  "high-scepter",
+                   "description":  {
+                                       "value":  "\u003cp\u003eMaître des Lames de Ruine : pose accélérée de marques, détonations en chaîne sur les ennemis adjacents et exécutions dévastatrices.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "spellcasting":  {
+                                        "progression":  "none",
+                                        "ability":  "int"
+                                    },
+                   "advancement":  [
+                                       {
+                                           "_id":  "advHsRuGrnt00003",
+                                           "type":  "ItemGrant",
+                                           "level":  3,
+                                           "title":  "Capacité de Voie (Niv. 3)",
+                                           "icon":  "icons/magic/fire/dagger-rune-enchant-blue-gray.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.hsRuiFeat0000003",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advHsRuGrnt00006",
+                                           "type":  "ItemGrant",
+                                           "level":  6,
+                                           "title":  "Capacité de Voie (Niv. 6)",
+                                           "icon":  "icons/magic/fire/dagger-rune-enchant-blue-gray.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.hsRuiFeat0000006",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advHsRuGrnt00010",
+                                           "type":  "ItemGrant",
+                                           "level":  10,
+                                           "title":  "Capacité de Voie (Niv. 10)",
+                                           "icon":  "icons/magic/fire/dagger-rune-enchant-blue-gray.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.hsRuiFeat0000010",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advHsRuGrnt00014",
+                                           "type":  "ItemGrant",
+                                           "level":  14,
+                                           "title":  "Capacité de Voie (Niv. 14)",
+                                           "icon":  "icons/magic/fire/dagger-rune-enchant-blue-gray.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.hsRuiFeat0000014",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             }
+                                       }
+                                   ]
+               }
+}

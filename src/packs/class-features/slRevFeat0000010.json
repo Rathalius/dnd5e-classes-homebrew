@@ -1,0 +1,78 @@
+{
+    "_id":  "slRevFeat0000010",
+    "name":  "Marque Brise-Garde",
+    "type":  "feat",
+    "img":  "icons/magic/light/orb-lightbulb-gray.webp",
+    "folder":  "fldSlReve0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction Bonus (2 Esprit) :\u003c/strong\u003e surchargez l\u0027Orbe attachée (JS CON DD Sagesse) ; en cas d\u0027échec, la prochaine attaque qui touche la cible inflige \u003ccode\u003e+3d8\u003c/code\u003e dégâts de Force.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Révélateur 10",
+                   "identifier":  "revelateur-brisegarde",
+                   "activities":  {
+                                      "actSlRevBrk00001":  {
+                                                               "_id":  "actSlRevBrk00001",
+                                                               "type":  "save",
+                                                               "name":  "Marque Brise-Garde (2 Esprit)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Orbe attachée • Coûte 2 pts d\u0027Esprit"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "con"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "wis",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "none",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  3,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "",
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "60",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

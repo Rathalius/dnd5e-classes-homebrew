@@ -1,0 +1,95 @@
+{
+    "_id":  "wpnSpiritLan0001",
+    "name":  "Lance Spirituelle",
+    "type":  "weapon",
+    "img":  "icons/weapons/polearms/halberd-crescent-glowing.webp",
+    "folder":  "fldSlBase0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eArme d\u0027hast double à deux mains ornée d\u0027une Orbe lumineuse, maîtrisée exclusivement par le \u003cstrong\u003eLance-Esprit\u003c/strong\u003e. Possède les propriétés \u003cstrong\u003eFinesse\u003c/strong\u003e, \u003cstrong\u003eAllonge (10 ft)\u003c/strong\u003e et \u003cstrong\u003eDeux mains\u003c/strong\u003e, ainsi que la Botte d\u0027arme \u003cstrong\u003eRenversement (Topple)\u003c/strong\u003e.\u003c/p\u003e\u003cp\u003eChaque attaque réussie génère automatiquement \u003cstrong\u003e+1 pt d\u0027Esprit\u003c/strong\u003e (\u003cstrong\u003e+2\u003c/strong\u003e sur un critique ou une attaque plongeante).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "identifier":  "lance-spirituelle",
+                   "type":  {
+                                "value":  "martialM",
+                                "baseItem":  "glaive"
+                            },
+                   "mastery":  "topple",
+                   "properties":  [
+                                      "fin",
+                                      "rch",
+                                      "two"
+                                  ],
+                   "proficient":  1,
+                   "equipped":  true,
+                   "weight":  {
+                                  "value":  6,
+                                  "units":  "lb"
+                              },
+                   "price":  {
+                                 "value":  50,
+                                 "denomination":  "gp"
+                             },
+                   "range":  {
+                                 "value":  null,
+                                 "long":  null,
+                                 "reach":  10,
+                                 "units":  "ft"
+                             },
+                   "damage":  {
+                                  "base":  {
+                                               "number":  1,
+                                               "denomination":  10,
+                                               "bonus":  "",
+                                               "types":  [
+                                                             "piercing"
+                                                         ],
+                                               "custom":  {
+                                                              "enabled":  false,
+                                                              "formula":  ""
+                                                          }
+                                           }
+                              },
+                   "activities":  {
+                                      "actSlWpnAtk00001":  {
+                                                               "_id":  "actSlWpnAtk00001",
+                                                               "type":  "attack",
+                                                               "name":  "Frappe à la Lance Spirituelle",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "attack":  {
+                                                                              "ability":  "dex",
+                                                                              "bonus":  "",
+                                                                              "flat":  false,
+                                                                              "type":  {
+                                                                                           "value":  "melee",
+                                                                                           "classification":  "weapon"
+                                                                                       }
+                                                                          },
+                                                               "damage":  {
+                                                                              "includeBase":  true,
+                                                                              "parts":  [
+
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "10",
+                                                                             "units":  "ft",
+                                                                             "override":  true
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

@@ -1,0 +1,48 @@
+{
+    "_id":  "hsFeat0000000007",
+    "name":  "Éclipse (Grand Finisher)",
+    "type":  "feat",
+    "img":  "icons/magic/light/explosion-star-glow-silhouette.webp",
+    "folder":  "fldHsBase0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction (vide la jauge, min. 8 pts Magiques) :\u003c/strong\u003e ancre une singularité Lumière/Ténèbres (rayon \u003cstrong\u003e20 ft\u003c/strong\u003e, 25 ft Voie de l\u0027Éclipse) qui \u003cstrong\u003edétone automatiquement au début de votre prochain tour\u003c/strong\u003e pour \u003cstrong\u003e10d10\u003c/strong\u003e dégâts Radiants/Nécrotiques (JS CON pour moitié ; 12d10 Voie de l\u0027Éclipse).\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eContrecoup :\u003c/strong\u003e Jauge Magique à 0, impossible de générer de la Magie jusqu\u0027au tour suivant la détonation.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Haut Sceptre 11",
+                   "identifier":  "eclipse-finisher",
+                   "activities":  {
+                                      "actHsEclipse0001":  {
+                                                               "_id":  "actHsEclipse0001",
+                                                               "type":  "utility",
+                                                               "name":  "Armer Éclipse (8+ Magie)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Min. 8 pts Magiques"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           }
+                                  }
+               }
+}

@@ -1,0 +1,578 @@
+{
+    "_id":  "clsSpiritLan0001",
+    "name":  "Lance-Esprit (Spirit Lancer)",
+    "type":  "class",
+    "img":  "icons/weapons/polearms/halberd-crescent-glowing.webp",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "identifier":  "spirit-lancer",
+                   "levels":  1,
+                   "wealth":  "5d4 * 10",
+                   "hd":  {
+                              "additional":  "",
+                              "spent":  0,
+                              "denomination":  "d10"
+                          },
+                   "primaryAbility":  {
+                                          "all":  false,
+                                          "value":  [
+                                                        "dex",
+                                                        "wis"
+                                                    ]
+                                      },
+                   "startingEquipment":  [
+
+                                         ],
+                   "spellcasting":  {
+                                        "progression":  "none",
+                                        "ability":  "wis"
+                                    },
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cem\u003e« Bondis au-dessus du chaos, révèle la faille du colosse et baigne tes alliés de lumière. »\u003c/em\u003e\u003c/p\u003e\u003cp\u003eCombattant-soutien acrobatique inspiré du \u003cstrong\u003eSpirit Lancer\u003c/strong\u003e de \u003cem\u003eDragon\u0027s Dogma Online\u003c/em\u003e (D\u0026amp;D 5.5). Basé sur \u003cstrong\u003eDextérité (DEX)\u003c/strong\u003e + \u003cstrong\u003eSagesse (SAG)\u003c/strong\u003e, sans emplacements de sorts : chargez votre \u003cstrong\u003eJauge d\u0027Esprit\u003c/strong\u003e en combattant pour déclencher \u003cstrong\u003eHeal Boost\u003c/strong\u003e ou \u003cstrong\u003eAttack Boost\u003c/strong\u003e et déployer votre \u003cstrong\u003eOrbe Spirituelle\u003c/strong\u003e au sol ou sur un monstre.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "advancement":  [
+                                       {
+                                           "_id":  "advSlHP000000001",
+                                           "type":  "HitPoints",
+                                           "title":  "Points de vie",
+                                           "icon":  "systems/dnd5e/icons/svg/hit-points.svg",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlSave0000001",
+                                           "type":  "Trait",
+                                           "level":  1,
+                                           "title":  "Jets de sauvegarde",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "mode":  "default",
+                                                                 "allowReplacements":  false,
+                                                                 "grants":  [
+                                                                                "saves:dex",
+                                                                                "saves:wis"
+                                                                            ],
+                                                                 "choices":  [
+
+                                                                             ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlProf0000001",
+                                           "type":  "Trait",
+                                           "level":  1,
+                                           "title":  "Armures \u0026 Armes",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "mode":  "default",
+                                                                 "allowReplacements":  false,
+                                                                 "grants":  [
+                                                                                "armor:lgt",
+                                                                                "armor:med",
+                                                                                "weapon:sim",
+                                                                                "weapon:mar:glaive"
+                                                                            ],
+                                                                 "choices":  [
+
+                                                                             ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlSkil0000001",
+                                           "type":  "Trait",
+                                           "level":  1,
+                                           "title":  "Compétences de classe",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "mode":  "default",
+                                                                 "allowReplacements":  false,
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  3,
+                                                                                     "pool":  [
+                                                                                                  "skills:acr",
+                                                                                                  "skills:ath",
+                                                                                                  "skills:ins",
+                                                                                                  "skills:med",
+                                                                                                  "skills:prc",
+                                                                                                  "skills:prf",
+                                                                                                  "skills:rel",
+                                                                                                  "skills:ste"
+                                                                                              ]
+                                                                                 }
+                                                                             ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlMast0000001",
+                                           "type":  "Trait",
+                                           "level":  1,
+                                           "title":  "Bottes d\u0027arme (Weapon Mastery)",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "mode":  "mastery",
+                                                                 "allowReplacements":  true,
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  2,
+                                                                                     "pool":  [
+                                                                                                  "weapon:sim:*",
+                                                                                                  "weapon:mar:*"
+                                                                                              ]
+                                                                                 }
+                                                                             ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlMast0000005",
+                                           "type":  "Trait",
+                                           "level":  5,
+                                           "title":  "Botte d\u0027arme supplémentaire",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "mode":  "mastery",
+                                                                 "allowReplacements":  true,
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  1,
+                                                                                     "pool":  [
+                                                                                                  "weapon:sim:*",
+                                                                                                  "weapon:mar:*"
+                                                                                              ]
+                                                                                 }
+                                                                             ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlMast0000011",
+                                           "type":  "Trait",
+                                           "level":  11,
+                                           "title":  "Botte d\u0027arme supplémentaire",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "mode":  "mastery",
+                                                                 "allowReplacements":  true,
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  1,
+                                                                                     "pool":  [
+                                                                                                  "weapon:sim:*",
+                                                                                                  "weapon:mar:*"
+                                                                                              ]
+                                                                                 }
+                                                                             ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlMast0000017",
+                                           "type":  "Trait",
+                                           "level":  17,
+                                           "title":  "Botte d\u0027arme supplémentaire",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "mode":  "mastery",
+                                                                 "allowReplacements":  true,
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  1,
+                                                                                     "pool":  [
+                                                                                                  "weapon:sim:*",
+                                                                                                  "weapon:mar:*"
+                                                                                              ]
+                                                                                 }
+                                                                             ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlScMax000001",
+                                           "type":  "ScaleValue",
+                                           "title":  "Jauge d\u0027Esprit Max",
+                                           "icon":  "icons/magic/light/orb-hands-humanoid-yellow.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "identifier":  "spirit-max",
+                                                                 "type":  "number",
+                                                                 "distance":  {
+                                                                                  "units":  ""
+                                                                              },
+                                                                 "scale":  {
+                                                                               "1":  {
+                                                                                         "value":  6
+                                                                                     },
+                                                                               "5":  {
+                                                                                         "value":  8
+                                                                                     },
+                                                                               "11":  {
+                                                                                          "value":  10
+                                                                                      }
+                                                                           }
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlScDie000001",
+                                           "type":  "ScaleValue",
+                                           "title":  "Dé d\u0027Esprit",
+                                           "icon":  "icons/magic/light/explosion-star-glow-blue.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "identifier":  "spirit-die",
+                                                                 "type":  "dice",
+                                                                 "distance":  {
+                                                                                  "units":  ""
+                                                                              },
+                                                                 "scale":  {
+                                                                               "1":  {
+                                                                                         "number":  1,
+                                                                                         "faces":  4
+                                                                                     },
+                                                                               "5":  {
+                                                                                         "number":  1,
+                                                                                         "faces":  6
+                                                                                     },
+                                                                               "11":  {
+                                                                                          "number":  1,
+                                                                                          "faces":  8
+                                                                                      },
+                                                                               "17":  {
+                                                                                          "number":  1,
+                                                                                          "faces":  10
+                                                                                      }
+                                                                           }
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlScPls000001",
+                                           "type":  "ScaleValue",
+                                           "title":  "Pulsations Max Orbe / round",
+                                           "icon":  "icons/magic/life/cross-area-circle-green-white.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "identifier":  "orb-pulses",
+                                                                 "type":  "number",
+                                                                 "distance":  {
+                                                                                  "units":  ""
+                                                                              },
+                                                                 "scale":  {
+                                                                               "1":  {
+                                                                                         "value":  2
+                                                                                     },
+                                                                               "5":  {
+                                                                                         "value":  3
+                                                                                     },
+                                                                               "11":  {
+                                                                                          "value":  4
+                                                                                      },
+                                                                               "17":  {
+                                                                                          "value":  5
+                                                                                      }
+                                                                           }
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlGrnt0000001",
+                                           "type":  "ItemGrant",
+                                           "level":  1,
+                                           "title":  "Lance Spirituelle, Jauge d\u0027Esprit \u0026 Orbe",
+                                           "icon":  "icons/weapons/polearms/halberd-crescent-glowing.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.wpnSpiritLan0001",
+                                                                                   "optional":  false
+                                                                               },
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slFeat0000000001",
+                                                                                   "optional":  false
+                                                                               },
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slFeat0000000002",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlGrnt0000002",
+                                           "type":  "ItemGrant",
+                                           "level":  2,
+                                           "title":  "Acrobaties \u0026 Arts de la Lance",
+                                           "icon":  "icons/skills/movement/arrow-upward-yellow.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slFeat0000000003",
+                                                                                   "optional":  false
+                                                                               },
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slFeat0000000004",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlSubc0000003",
+                                           "type":  "Subclass",
+                                           "level":  3,
+                                           "title":  "Voie du Lance-Esprit",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlASI00000004",
+                                           "type":  "AbilityScoreImprovement",
+                                           "level":  4,
+                                           "title":  "Amélioration de caractéristique",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "points":  2,
+                                                                 "fixed":  {
+
+                                                                           },
+                                                                 "cap":  2,
+                                                                 "locked":  [
+
+                                                                            ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlGrnt0000005",
+                                           "type":  "ItemGrant",
+                                           "level":  5,
+                                           "title":  "Attaque Supplémentaire \u0026 Élan Spirituel",
+                                           "icon":  "icons/skills/melee/strike-polearm-light-orange.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slFeat0000000005",
+                                                                                   "optional":  false
+                                                                               },
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slFeat0000000006",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlASI00000008",
+                                           "type":  "AbilityScoreImprovement",
+                                           "level":  8,
+                                           "title":  "Amélioration de caractéristique",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "points":  2,
+                                                                 "fixed":  {
+
+                                                                           },
+                                                                 "cap":  2,
+                                                                 "locked":  [
+
+                                                                            ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlGrnt0000009",
+                                           "type":  "ItemGrant",
+                                           "level":  9,
+                                           "title":  "Purification Lumineuse",
+                                           "icon":  "icons/magic/life/heart-cross-strong-green.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slFeat0000000007",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlGrnt0000011",
+                                           "type":  "ItemGrant",
+                                           "level":  11,
+                                           "title":  "Danse Aérienne",
+                                           "icon":  "icons/magic/air/wind-vortex-swirl-blue.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slFeat0000000008",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlASI00000012",
+                                           "type":  "AbilityScoreImprovement",
+                                           "level":  12,
+                                           "title":  "Amélioration de caractéristique",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "points":  2,
+                                                                 "fixed":  {
+
+                                                                           },
+                                                                 "cap":  2,
+                                                                 "locked":  [
+
+                                                                            ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlGrnt0000015",
+                                           "type":  "ItemGrant",
+                                           "level":  15,
+                                           "title":  "Résonance de l\u0027Orbe",
+                                           "icon":  "icons/magic/light/explosion-star-glow-silhouette.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slFeat0000000009",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlASI00000016",
+                                           "type":  "AbilityScoreImprovement",
+                                           "level":  16,
+                                           "title":  "Amélioration de caractéristique",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "points":  2,
+                                                                 "fixed":  {
+
+                                                                           },
+                                                                 "cap":  2,
+                                                                 "locked":  [
+
+                                                                            ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlASI00000019",
+                                           "type":  "AbilityScoreImprovement",
+                                           "level":  19,
+                                           "title":  "Don Épique / Caractéristique",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "points":  2,
+                                                                 "fixed":  {
+
+                                                                           },
+                                                                 "cap":  2,
+                                                                 "locked":  [
+
+                                                                            ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlGrnt0000020",
+                                           "type":  "ItemGrant",
+                                           "level":  20,
+                                           "title":  "Avatar de la Lance Spirituelle",
+                                           "icon":  "icons/magic/holy/projectiles-blades-salvo-yellow.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slFeat0000000010",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ]
+                                                             }
+                                       }
+                                   ]
+               }
+}

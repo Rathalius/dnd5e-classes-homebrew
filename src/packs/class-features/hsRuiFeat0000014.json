@@ -1,0 +1,82 @@
+{
+    "_id":  "hsRuiFeat0000014",
+    "name":  "Cataclysme des Lames",
+    "type":  "feat",
+    "img":  "icons/skills/melee/blade-tips-triple-steel.webp",
+    "folder":  "fldHsRuin0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction (4 Magie) :\u003c/strong\u003e plantez instantanément \u003cstrong\u003e2 marques de Ruine\u003c/strong\u003e sur jusqu\u0027à 4 ennemis dans un rayon de 20 ft, puis détonez-les tous en une explosion de \u003ccode\u003e6d8\u003c/code\u003e Force (JS DEX moitié).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie de la Ruine 14",
+                   "identifier":  "ruine-cataclysme",
+                   "activities":  {
+                                      "actHsRuiCata0001":  {
+                                                               "_id":  "actHsRuiCata0001",
+                                                               "type":  "save",
+                                                               "name":  "Cataclysme des Lames (4 Magie — 20 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 4 pts Magiques"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "dex"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "int",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  6,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "",
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "",
+                                                                             "units":  "self"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "radius",
+                                                                                               "size":  "20",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

@@ -1,0 +1,25 @@
+{
+    "_id":  "slSanFeat0000006",
+    "name":  "Sanctuaire Étendu",
+    "type":  "feat",
+    "img":  "icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp",
+    "folder":  "fldSlSanc0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eLe rayon de votre \u003cstrong\u003eOrbe au sol\u003c/strong\u003e passe automatiquement de 10 ft à \u003cstrong\u003e15 ft\u003c/strong\u003e et accorde \u003cstrong\u003e+1 CA\u003c/strong\u003e aux alliés à l\u0027intérieur.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Sanctuaire 6",
+                   "identifier":  "sanctuaire-etendu",
+                   "activities":  {
+
+                                  }
+               }
+}

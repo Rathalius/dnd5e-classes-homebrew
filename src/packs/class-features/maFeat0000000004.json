@@ -1,0 +1,25 @@
+{
+    "_id":  "maFeat0000000004",
+    "name":  "Salve Rapide (3 Verrous \u0026 Dagues)",
+    "type":  "feat",
+    "img":  "icons/skills/ranged/arrow-flying-ornate-gold.webp",
+    "folder":  "fldMaBase0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVotre capacité de Verrouillage passe à \u003cstrong\u003e3 Verrous\u003c/strong\u003e (1d8 par trait) et vous pouvez attaquer \u003cstrong\u003edeux fois\u003c/strong\u003e lorsque vous combattez avec vos dagues/épées courtes au corps-à-corps.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Archer Magique 5",
+                   "identifier":  "salve-rapide",
+                   "activities":  {
+
+                                  }
+               }
+}

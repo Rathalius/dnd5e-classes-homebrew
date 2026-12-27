@@ -1,0 +1,527 @@
+{
+    "_id":  "clsAlchem0000001",
+    "name":  "Alchimiste (Alchemist)",
+    "type":  "class",
+    "img":  "icons/equipment/hand/gauntlet-simple-leather-brown-gold.webp",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "identifier":  "alchemist-ddon",
+                   "levels":  1,
+                   "wealth":  "5d4 * 10",
+                   "hd":  {
+                              "additional":  "",
+                              "spent":  0,
+                              "denomination":  "d10"
+                          },
+                   "primaryAbility":  {
+                                          "all":  false,
+                                          "value":  [
+                                                        "str",
+                                                        "dex",
+                                                        "con"
+                                                    ]
+                                      },
+                   "startingEquipment":  [
+
+                                         ],
+                   "spellcasting":  {
+                                        "progression":  "none",
+                                        "ability":  "con"
+                                    },
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cem\u003e« Transforme chaque coup reçu en or vivant, puis claque des doigts pour briser le colosse. »\u003c/em\u003e\u003c/p\u003e\u003cp\u003eTank-bagarreur acrobatique inspiré de l\u0027\u003cstrong\u003eAlchemist\u003c/strong\u003e de \u003cem\u003eDragon\u0027s Dogma Online\u003c/em\u003e (D\u0026amp;D 5.5). Basé sur \u003cstrong\u003eFOR/DEX + CON\u003c/strong\u003e, sans emplacements de sorts : implantez des \u003cstrong\u003eCharges d\u0027Élixir\u003c/strong\u003e aux \u003cstrong\u003eGantelets Alchimiques\u003c/strong\u003e, attirez l\u0027aggro via l\u0027\u003cstrong\u003eAttraction Dorée\u003c/strong\u003e, parez avec le \u003cstrong\u003eContre Alchimique\u003c/strong\u003e et faites tout exploser avec \u003cstrong\u003eAlchem Burst\u003c/strong\u003e !\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "advancement":  [
+                                       {
+                                           "_id":  "advAlHP000000001",
+                                           "type":  "HitPoints",
+                                           "title":  "Points de vie",
+                                           "icon":  "systems/dnd5e/icons/svg/hit-points.svg",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlSave0000001",
+                                           "type":  "Trait",
+                                           "level":  1,
+                                           "title":  "Jets de sauvegarde",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "mode":  "default",
+                                                                 "allowReplacements":  false,
+                                                                 "grants":  [
+                                                                                "saves:str",
+                                                                                "saves:con"
+                                                                            ],
+                                                                 "choices":  [
+
+                                                                             ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlProf0000001",
+                                           "type":  "Trait",
+                                           "level":  1,
+                                           "title":  "Armures \u0026 Armes",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "mode":  "default",
+                                                                 "allowReplacements":  false,
+                                                                 "grants":  [
+                                                                                "armor:lgt",
+                                                                                "armor:med",
+                                                                                "weapon:sim"
+                                                                            ],
+                                                                 "choices":  [
+
+                                                                             ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlSkil0000001",
+                                           "type":  "Trait",
+                                           "level":  1,
+                                           "title":  "Compétences de classe",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "mode":  "default",
+                                                                 "allowReplacements":  false,
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  3,
+                                                                                     "pool":  [
+                                                                                                  "skills:acr",
+                                                                                                  "skills:arc",
+                                                                                                  "skills:ath",
+                                                                                                  "skills:itm",
+                                                                                                  "skills:inv",
+                                                                                                  "skills:med",
+                                                                                                  "skills:prc"
+                                                                                              ]
+                                                                                 }
+                                                                             ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlMast0000001",
+                                           "type":  "Trait",
+                                           "level":  1,
+                                           "title":  "Bottes d\u0027arme (Weapon Mastery)",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "mode":  "mastery",
+                                                                 "allowReplacements":  true,
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  2,
+                                                                                     "pool":  [
+                                                                                                  "weapon:sim:*",
+                                                                                                  "weapon:mar:*"
+                                                                                              ]
+                                                                                 }
+                                                                             ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlMast0000005",
+                                           "type":  "Trait",
+                                           "level":  5,
+                                           "title":  "Botte d\u0027arme supplémentaire",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "mode":  "mastery",
+                                                                 "allowReplacements":  true,
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  1,
+                                                                                     "pool":  [
+                                                                                                  "weapon:sim:*",
+                                                                                                  "weapon:mar:*"
+                                                                                              ]
+                                                                                 }
+                                                                             ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlMast0000017",
+                                           "type":  "Trait",
+                                           "level":  17,
+                                           "title":  "Botte d\u0027arme supplémentaire",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "mode":  "mastery",
+                                                                 "allowReplacements":  true,
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  1,
+                                                                                     "pool":  [
+                                                                                                  "weapon:sim:*",
+                                                                                                  "weapon:mar:*"
+                                                                                              ]
+                                                                                 }
+                                                                             ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlScElx000001",
+                                           "type":  "ScaleValue",
+                                           "title":  "Charges d\u0027Élixir Max",
+                                           "icon":  "icons/consumables/potions/potion-flask-corked-yellow.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "identifier":  "elixir-max",
+                                                                 "type":  "number",
+                                                                 "distance":  {
+                                                                                  "units":  ""
+                                                                              },
+                                                                 "scale":  {
+                                                                               "1":  {
+                                                                                         "value":  3
+                                                                                     },
+                                                                               "5":  {
+                                                                                         "value":  4
+                                                                                     },
+                                                                               "11":  {
+                                                                                          "value":  5
+                                                                                      },
+                                                                               "17":  {
+                                                                                          "value":  6
+                                                                                      }
+                                                                           }
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlScDie000001",
+                                           "type":  "ScaleValue",
+                                           "title":  "Dé d\u0027Élixir",
+                                           "icon":  "icons/magic/fire/explosion-fireball-medium-orange.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "identifier":  "elixir-die",
+                                                                 "type":  "dice",
+                                                                 "distance":  {
+                                                                                  "units":  ""
+                                                                              },
+                                                                 "scale":  {
+                                                                               "1":  {
+                                                                                         "number":  1,
+                                                                                         "faces":  6
+                                                                                     },
+                                                                               "5":  {
+                                                                                         "number":  1,
+                                                                                         "faces":  8
+                                                                                     },
+                                                                               "11":  {
+                                                                                          "number":  1,
+                                                                                          "faces":  10
+                                                                                      },
+                                                                               "17":  {
+                                                                                          "number":  1,
+                                                                                          "faces":  12
+                                                                                      }
+                                                                           }
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlScCry000001",
+                                           "type":  "ScaleValue",
+                                           "title":  "Charges Cristallines Max",
+                                           "icon":  "icons/magic/earth/barrier-stone-pillar-purple.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "identifier":  "crystal-max",
+                                                                 "type":  "number",
+                                                                 "distance":  {
+                                                                                  "units":  ""
+                                                                              },
+                                                                 "scale":  {
+                                                                               "1":  {
+                                                                                         "value":  3
+                                                                                     },
+                                                                               "5":  {
+                                                                                         "value":  4
+                                                                                     },
+                                                                               "11":  {
+                                                                                          "value":  5
+                                                                                      },
+                                                                               "17":  {
+                                                                                          "value":  6
+                                                                                      }
+                                                                           }
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlGrnt0000001",
+                                           "type":  "ItemGrant",
+                                           "level":  1,
+                                           "title":  "Gantelets Alchimiques, Élixir \u0026 Cristallisation",
+                                           "icon":  "icons/equipment/hand/gauntlet-simple-leather-brown-gold.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.wpnGantAlch00001",
+                                                                                   "optional":  false
+                                                                               },
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.alcFeat000000001",
+                                                                                   "optional":  false
+                                                                               },
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.alcFeat000000002",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlGrnt0000002",
+                                           "type":  "ItemGrant",
+                                           "level":  2,
+                                           "title":  "Arts Alchimiques",
+                                           "icon":  "icons/magic/earth/strike-fist-stone-gray.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.alcFeat000000003",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlSubc0000003",
+                                           "type":  "Subclass",
+                                           "level":  3,
+                                           "title":  "Voie de l\u0027Alchimiste",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlASI00000004",
+                                           "type":  "AbilityScoreImprovement",
+                                           "level":  4,
+                                           "title":  "Amélioration de caractéristique",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "points":  2,
+                                                                 "fixed":  {
+
+                                                                           },
+                                                                 "cap":  2,
+                                                                 "locked":  [
+
+                                                                            ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlGrnt0000005",
+                                           "type":  "ItemGrant",
+                                           "level":  5,
+                                           "title":  "Attaque Supplémentaire \u0026 Acide",
+                                           "icon":  "icons/magic/acid/dissolve-arm-flesh.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.alcFeat000000004",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlASI00000008",
+                                           "type":  "AbilityScoreImprovement",
+                                           "level":  8,
+                                           "title":  "Amélioration de caractéristique",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "points":  2,
+                                                                 "fixed":  {
+
+                                                                           },
+                                                                 "cap":  2,
+                                                                 "locked":  [
+
+                                                                            ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlGrnt0000009",
+                                           "type":  "ItemGrant",
+                                           "level":  9,
+                                           "title":  "Peau d\u0027Or Immuable",
+                                           "icon":  "icons/magic/defensive/shield-barrier-deflect-gold.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.alcFeat000000005",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlGrnt0000011",
+                                           "type":  "ItemGrant",
+                                           "level":  11,
+                                           "title":  "Transmutation de Force",
+                                           "icon":  "icons/magic/light/explosion-star-glow-blue.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.alcFeat000000006",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlASI00000012",
+                                           "type":  "AbilityScoreImprovement",
+                                           "level":  12,
+                                           "title":  "Amélioration de caractéristique",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "points":  2,
+                                                                 "fixed":  {
+
+                                                                           },
+                                                                 "cap":  2,
+                                                                 "locked":  [
+
+                                                                            ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlASI00000016",
+                                           "type":  "AbilityScoreImprovement",
+                                           "level":  16,
+                                           "title":  "Amélioration de caractéristique",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "points":  2,
+                                                                 "fixed":  {
+
+                                                                           },
+                                                                 "cap":  2,
+                                                                 "locked":  [
+
+                                                                            ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlASI00000019",
+                                           "type":  "AbilityScoreImprovement",
+                                           "level":  19,
+                                           "title":  "Don Épique / Caractéristique",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "points":  2,
+                                                                 "fixed":  {
+
+                                                                           },
+                                                                 "cap":  2,
+                                                                 "locked":  [
+
+                                                                            ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlGrnt0000020",
+                                           "type":  "ItemGrant",
+                                           "level":  20,
+                                           "title":  "Pierre Philosophale Vivante",
+                                           "icon":  "icons/magic/control/buff-luck-fortune-rainbow.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.alcFeat000000007",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ]
+                                                             }
+                                       }
+                                   ]
+               }
+}

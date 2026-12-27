@@ -1,0 +1,172 @@
+@layer alchemist {
+  .alchemist-hud .window-content {
+    padding: 0.7rem;
+  }
+
+  .alc-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-family: var(--font-primary);
+    color: var(--color-text-primary);
+  }
+
+  .alc-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--font-size-12);
+  }
+
+  .alc-path-badge {
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    background: #b45309;
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .alc-elem-box,
+  .alc-crystal-box,
+  .alc-marks-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.48rem 0.6rem;
+    border-radius: 6px;
+    border: 1px solid var(--color-border);
+    background: rgba(15, 23, 42, 0.22);
+  }
+
+  .alc-label {
+    font-size: 0.7rem;
+    opacity: 0.85;
+  }
+
+  .alc-elem-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.28rem;
+  }
+
+  .alc-elem-btn {
+    flex: 1;
+    min-width: 68px;
+    font-size: 0.72rem;
+    padding: 0.22rem 0.35rem;
+    height: auto;
+  }
+
+  .alc-elem-btn.is-active {
+    border-color: var(--el-color, #eab308);
+    background: color-mix(in srgb, var(--el-color, #eab308) 32%, transparent);
+    font-weight: 800;
+    box-shadow: 0 0 8px color-mix(in srgb, var(--el-color, #eab308) 55%, transparent);
+  }
+
+  .alc-crystal-head,
+  .alc-marks-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    font-size: var(--font-size-12);
+  }
+
+  .alc-crystal-pips {
+    display: flex;
+    gap: 0.2rem;
+  }
+
+  .alc-pip {
+    font-size: 0.95rem;
+    color: #475569;
+  }
+
+  .alc-pip.is-filled {
+    color: #facc15;
+    text-shadow: 0 0 6px rgba(250, 204, 21, 0.8);
+  }
+
+  .alc-marks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+  }
+
+  .alc-mark-row {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.4rem;
+    border-radius: 5px;
+    border-left: 3px solid #eab308;
+    background: rgba(234, 179, 8, 0.12);
+    font-size: var(--font-size-12);
+  }
+
+  .alc-mark-name {
+    flex: 1;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .alc-tag {
+    padding: 0.05rem 0.3rem;
+    border-radius: 4px;
+    font-size: 0.66rem;
+    font-weight: 700;
+  }
+
+  .alc-tag.aggro {
+    background: rgba(234, 179, 8, 0.35);
+    color: #fef08a;
+  }
+
+  .alc-tag.stagger {
+    background: rgba(239, 68, 68, 0.38);
+    color: #fecaca;
+  }
+
+  .alc-burst-all,
+  .alc-burst-one {
+    background: linear-gradient(135deg, #d97706, #dc2626);
+    color: #fff;
+    font-weight: 800;
+    border: none;
+  }
+
+  .alc-mini-btn {
+    padding: 0.14rem 0.4rem;
+    font-size: 0.72rem;
+    height: auto;
+  }
+
+  .alc-empty {
+    margin: 0;
+    font-size: 0.74rem;
+    opacity: 0.75;
+  }
+
+  .alc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .alc-actions button {
+    flex: 1;
+    min-width: 110px;
+    font-size: 0.74rem;
+    padding: 0.28rem 0.35rem;
+  }
+
+  .alc-chat-card {
+    padding-left: 8px;
+    border-left: 4px solid #eab308;
+  }
+}

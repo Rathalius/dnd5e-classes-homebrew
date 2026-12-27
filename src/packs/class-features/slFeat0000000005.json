@@ -1,0 +1,25 @@
+{
+    "_id":  "slFeat0000000005",
+    "name":  "Attaque Supplémentaire",
+    "type":  "feat",
+    "img":  "icons/skills/melee/strike-polearm-light-orange.webp",
+    "folder":  "fldSlBase0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVous pouvez attaquer \u003cstrong\u003edeux fois\u003c/strong\u003e au lieu d\u0027une lorsque vous effectuez l\u0027action \u003cem\u003eAttaquer\u003c/em\u003e pendant votre tour.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Lance-Esprit 5",
+                   "identifier":  "attaque-supp-sl",
+                   "activities":  {
+
+                                  }
+               }
+}

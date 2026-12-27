@@ -1,0 +1,103 @@
+{
+    "_id":  "subMaElem0000001",
+    "name":  "Voie de l\u0027Élémentaliste",
+    "type":  "subclass",
+    "img":  "icons/magic/life/cross-area-circle-green-white.webp",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "identifier":  "voie-de-lelementaliste",
+                   "classIdentifier":  "magick-archer",
+                   "description":  {
+                                       "value":  "\u003cp\u003eArcher de soutien (DDON \u0026amp; DD2) : Flèche de Rétablissement multi-cibles, Flèche d\u0027Égide et Trait de Vulnérabilité.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "spellcasting":  {
+                                        "progression":  "none",
+                                        "ability":  "int"
+                                    },
+                   "advancement":  [
+                                       {
+                                           "_id":  "advMaElGrnt00003",
+                                           "type":  "ItemGrant",
+                                           "level":  3,
+                                           "title":  "Capacité de Voie (Niv. 3)",
+                                           "icon":  "icons/magic/life/cross-area-circle-green-white.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.maEleFeat0000003",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaElGrnt00006",
+                                           "type":  "ItemGrant",
+                                           "level":  6,
+                                           "title":  "Capacité de Voie (Niv. 6)",
+                                           "icon":  "icons/magic/life/cross-area-circle-green-white.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.maEleFeat0000006",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaElGrnt00010",
+                                           "type":  "ItemGrant",
+                                           "level":  10,
+                                           "title":  "Capacité de Voie (Niv. 10)",
+                                           "icon":  "icons/magic/life/cross-area-circle-green-white.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.maEleFeat0000010",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaElGrnt00014",
+                                           "type":  "ItemGrant",
+                                           "level":  14,
+                                           "title":  "Capacité de Voie (Niv. 14)",
+                                           "icon":  "icons/magic/life/cross-area-circle-green-white.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.maEleFeat0000014",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             }
+                                       }
+                                   ]
+               }
+}

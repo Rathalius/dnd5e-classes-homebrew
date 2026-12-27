@@ -1,0 +1,82 @@
+{
+    "_id":  "alcVifFeat000014",
+    "name":  "Météore de Mercure",
+    "type":  "feat",
+    "img":  "icons/magic/light/beam-rays-blue-large.webp",
+    "folder":  "fldAlcVifA000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction (2 Charges Cristallines) :\u003c/strong\u003e ricocher entre jusqu\u0027à 4 ennemis dans un rayon de 30 ft, infligeant \u003ccode\u003e5d8\u003c/code\u003e dégâts élémentaires à chacun (JS DEX moitié) et plantant \u003cstrong\u003e+2 Charges d\u0027Élixir\u003c/strong\u003e sur chaque cible !\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Vif-Argent 14",
+                   "identifier":  "vifargent-meteore",
+                   "activities":  {
+                                      "actAlcVifMet0001":  {
+                                                               "_id":  "actAlcVifMet0001",
+                                                               "type":  "save",
+                                                               "name":  "Météore de Mercure (2 Charges — 30 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 2 Charges Cristallines"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "dex"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "con",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  5,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "",
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "",
+                                                                             "units":  "self"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "radius",
+                                                                                               "size":  "30",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

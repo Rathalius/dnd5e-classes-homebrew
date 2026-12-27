@@ -1,0 +1,25 @@
+{
+    "_id":  "slSanFeat0000003",
+    "name":  "Bénédiction du Sanctuaire",
+    "type":  "feat",
+    "img":  "icons/magic/life/cross-area-circle-green-white.webp",
+    "folder":  "fldSlSanc0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVotre \u003cstrong\u003eHeal Boost\u003c/strong\u003e lance \u003cstrong\u003e2 Dés d\u0027Esprit + Mod. SAG\u003c/strong\u003e sur la vague initiale et convertit tout excédent de soin en \u003cstrong\u003ePV temporaires\u003c/strong\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Sanctuaire 3",
+                   "identifier":  "sanctuaire-benediction",
+                   "activities":  {
+
+                                  }
+               }
+}

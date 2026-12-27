@@ -1,0 +1,68 @@
+{
+    "_id":  "maEleFeat0000014",
+    "name":  "Bénédiction de l\u0027Archer",
+    "type":  "feat",
+    "img":  "icons/magic/life/heart-cross-strong-green.webp",
+    "folder":  "fldMaElem0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction (3 Éther) :\u003c/strong\u003e verrouillez tous vos alliés à 60 ft : chacun récupère \u003ccode\u003e4d8 + INT\u003c/code\u003e PV, purge toutes les altérations d\u0027état mineures et gagne +1d6 dégâts élémentaires pendant 1 tour.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie de l\u0027Élémentaliste 14",
+                   "identifier":  "elem-benediction",
+                   "activities":  {
+                                      "actMaEleBen00001":  {
+                                                               "_id":  "actMaEleBen00001",
+                                                               "type":  "heal",
+                                                               "name":  "Bénédiction de l\u0027Archer (3 Éther — 60 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 3 Charges d\u0027Éther"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "healing":  {
+                                                                               "number":  4,
+                                                                               "denomination":  8,
+                                                                               "bonus":  "@abilities.int.mod",
+                                                                               "types":  [
+                                                                                             "healing"
+                                                                                         ],
+                                                                               "custom":  {
+                                                                                              "enabled":  false,
+                                                                                              "formula":  ""
+                                                                                          }
+                                                                           },
+                                                               "range":  {
+                                                                             "value":  "",
+                                                                             "units":  "self"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "radius",
+                                                                                               "size":  "60",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "ally"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

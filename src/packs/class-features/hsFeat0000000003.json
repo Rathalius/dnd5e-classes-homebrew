@@ -1,0 +1,48 @@
+{
+    "_id":  "hsFeat0000000003",
+    "name":  "Glissement Mirage (Mirage Shift)",
+    "type":  "feat",
+    "img":  "icons/magic/defensive/illusion-evasion-echo-purple.webp",
+    "folder":  "fldHsBase0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eRéaction :\u003c/strong\u003e lorsqu\u0027une attaque ou un effet de zone vous cible, téléportez-vous instantanément de \u003cstrong\u003e10 ft\u003c/strong\u003e (\u003cstrong\u003e15 ft\u003c/strong\u003e au niv. 11+) en laissant une image rémanente : \u003cstrong\u003e+BM CA\u003c/strong\u003e (ou Avantage sur JS DEX) contre cette attaque. Si l\u0027attaque \u003cstrong\u003erate\u003c/strong\u003e, gagnez immédiatement \u003cstrong\u003e+2 pts Magiques\u003c/strong\u003e !\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Haut Sceptre 2",
+                   "identifier":  "glissement-mirage",
+                   "activities":  {
+                                      "actHsMirage00001":  {
+                                                               "_id":  "actHsMirage00001",
+                                                               "type":  "utility",
+                                                               "name":  "Glissement Mirage (Réaction)",
+                                                               "activation":  {
+                                                                                  "type":  "reaction",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Quand vous êtes ciblé"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           }
+                                  }
+               }
+}

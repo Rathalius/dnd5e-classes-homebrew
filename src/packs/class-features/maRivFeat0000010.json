@@ -1,0 +1,25 @@
+{
+    "_id":  "maRivFeat0000010",
+    "name":  "Synergie Frontline",
+    "type":  "feat",
+    "img":  "icons/magic/fire/barrier-wall-flame-ring-yellow.webp",
+    "folder":  "fldMaRivt0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eLorsqu\u0027un allié en mêlée fait exploser vos Rivets Explosifs, cet allié gagne \u003cstrong\u003e2d6 PV temporaires\u003c/strong\u003e et l\u0027Avantage sur sa prochaine attaque.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Rivet Ardent 10",
+                   "identifier":  "rivet-synergie",
+                   "activities":  {
+
+                                  }
+               }
+}

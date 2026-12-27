@@ -1,0 +1,103 @@
+{
+    "_id":  "subAlcCata000001",
+    "name":  "Voie du Catalyseur Alchimique",
+    "type":  "subclass",
+    "img":  "icons/magic/fire/explosion-fireball-medium-orange.webp",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "identifier":  "voie-catalyseur-alch",
+                   "classIdentifier":  "alchemist-ddon",
+                   "description":  {
+                                       "value":  "\u003cp\u003eSpécialiste Alchem Burst : propage l\u0027Élixir aux ennemis adjacents, applique des malus élémentaires et perce les résistances.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "spellcasting":  {
+                                        "progression":  "none",
+                                        "ability":  "con"
+                                    },
+                   "advancement":  [
+                                       {
+                                           "_id":  "advAlCtGrnt00003",
+                                           "type":  "ItemGrant",
+                                           "level":  3,
+                                           "title":  "Capacité de Voie (Niv. 3)",
+                                           "icon":  "icons/magic/fire/explosion-fireball-medium-orange.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.alcCatFeat000003",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlCtGrnt00006",
+                                           "type":  "ItemGrant",
+                                           "level":  6,
+                                           "title":  "Capacité de Voie (Niv. 6)",
+                                           "icon":  "icons/magic/fire/explosion-fireball-medium-orange.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.alcCatFeat000006",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlCtGrnt00010",
+                                           "type":  "ItemGrant",
+                                           "level":  10,
+                                           "title":  "Capacité de Voie (Niv. 10)",
+                                           "icon":  "icons/magic/fire/explosion-fireball-medium-orange.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.alcCatFeat000010",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advAlCtGrnt00014",
+                                           "type":  "ItemGrant",
+                                           "level":  14,
+                                           "title":  "Capacité de Voie (Niv. 14)",
+                                           "icon":  "icons/magic/fire/explosion-fireball-medium-orange.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.alcCatFeat000014",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             }
+                                       }
+                                   ]
+               }
+}

@@ -1,0 +1,82 @@
+{
+    "_id":  "hsSipFeat0000014",
+    "name":  "Vortex Dévoreur",
+    "type":  "feat",
+    "img":  "icons/magic/defensive/barrier-shield-dome-blue-purple.webp",
+    "folder":  "fldHsSiph0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction (4 Magie) :\u003c/strong\u003e absorbe la magie dans un rayon de 20 ft : inflige \u003ccode\u003e6d8\u003c/code\u003e Force (JS INT moitié), dissipe 1 effet magique par cible et vous soigne de la moitié des dégâts infligés à la cible principale.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Siphon 14",
+                   "identifier":  "siphon-vortex",
+                   "activities":  {
+                                      "actHsSipVor00001":  {
+                                                               "_id":  "actHsSipVor00001",
+                                                               "type":  "save",
+                                                               "name":  "Vortex Dévoreur (4 Magie — 20 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 4 pts Magiques"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "int"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "int",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  6,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "",
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "",
+                                                                             "units":  "self"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "radius",
+                                                                                               "size":  "20",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

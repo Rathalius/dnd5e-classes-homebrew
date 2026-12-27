@@ -1,0 +1,25 @@
+{
+    "_id":  "alcRemFeat000003",
+    "name":  "Aegis Cristallin",
+    "type":  "feat",
+    "img":  "icons/magic/defensive/shield-barrier-deflect-gold.webp",
+    "folder":  "fldAlcRemp000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVotre \u003cstrong\u003eContre Alchimique\u003c/strong\u003e vous confère automatiquement \u003cstrong\u003eMod. CON + Niveau\u003c/strong\u003e PV temporaires cristallins et peut protéger un allié à 5 ft.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Rempart Doré 3",
+                   "identifier":  "rempart-aegis",
+                   "activities":  {
+
+                                  }
+               }
+}

@@ -1,0 +1,82 @@
+{
+    "_id":  "slAssFeat0000014",
+    "name":  "Tempête de Lances",
+    "type":  "feat",
+    "img":  "icons/magic/holy/projectiles-blades-salvo-yellow.webp",
+    "folder":  "fldSlAssa0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction (4 Esprit) :\u003c/strong\u003e projetez un déluge de lances radiantes dans un cône de 30 ft infligeant \u003ccode\u003e6d8\u003c/code\u003e dégâts Radiants (JS DEX pour moitié).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie de l\u0027Assaut 14",
+                   "identifier":  "assaut-tempete",
+                   "activities":  {
+                                      "actSlAssTmp00001":  {
+                                                               "_id":  "actSlAssTmp00001",
+                                                               "type":  "save",
+                                                               "name":  "Tempête de Lances (4 Esprit — Cône 30 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 4 pts d\u0027Esprit"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "dex"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "wis",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  6,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "",
+                                                                                                "types":  [
+                                                                                                              "radiant"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "",
+                                                                             "units":  "self"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "cone",
+                                                                                               "size":  "30",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

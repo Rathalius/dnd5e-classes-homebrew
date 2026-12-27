@@ -1,0 +1,25 @@
+{
+    "_id":  "alcFeat000000006",
+    "name":  "Transmutation de Force",
+    "type":  "feat",
+    "img":  "icons/magic/light/explosion-star-glow-blue.webp",
+    "folder":  "fldAlcBase000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVous débloquez l\u0027élément \u003cstrong\u003eForce\u003c/strong\u003e pour vos Charges d\u0027Élixir (contourne presque toutes les résistances) et vos attaques aux Gantelets infligent \u003cstrong\u003e+1d4\u003c/strong\u003e dégâts élémentaires.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Alchimiste 11",
+                   "identifier":  "transmutation-force",
+                   "activities":  {
+
+                                  }
+               }
+}

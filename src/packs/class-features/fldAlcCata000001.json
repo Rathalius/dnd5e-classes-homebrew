@@ -1,0 +1,9 @@
+{
+    "_id":  "fldAlcCata000001",
+    "name":  "Voie du Catalyseur Alchimique",
+    "type":  "Item",
+    "folder":  "fldAlcRoot000001",
+    "color":  "#dc2626",
+    "sorting":  "a",
+    "sort":  300000
+}

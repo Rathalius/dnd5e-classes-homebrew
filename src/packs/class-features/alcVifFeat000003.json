@@ -1,0 +1,25 @@
+{
+    "_id":  "alcVifFeat000003",
+    "name":  "Propulsion Cristalline",
+    "type":  "feat",
+    "img":  "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
+    "folder":  "fldAlcVifA000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVotre vitesse augmente de \u003cstrong\u003e+10 ft\u003c/strong\u003e. Lorsque vous sautez depuis un Pilier d\u0027Or ou utilisez \u003cem\u003eReckless\u003c/em\u003e, vous ne provoquez pas d\u0027AoO et implantez \u003cstrong\u003e+1 Charge d\u0027Élixir\u003c/strong\u003e sur chaque ennemi frôlé (max 2).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Vif-Argent 3",
+                   "identifier":  "vifargent-propulsion",
+                   "activities":  {
+
+                                  }
+               }
+}

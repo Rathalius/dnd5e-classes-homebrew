@@ -1,0 +1,96 @@
+{
+    "_id":  "alcFeat000000001",
+    "name":  "Charges d\u0027Élixir \u0026 Alchem Burst",
+    "type":  "feat",
+    "img":  "icons/consumables/potions/potion-flask-corked-yellow.webp",
+    "folder":  "fldAlcBase000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eChoisissez gratuitement en début de tour votre \u003cstrong\u003eÉlément Alchimique\u003c/strong\u003e (\u003cem\u003eFeu, Foudre, Froid\u003c/em\u003e ; +\u003cem\u003eAcide\u003c/em\u003e niv. 5, +\u003cem\u003eForce\u003c/em\u003e niv. 11). Chaque coup aux Gantelets plante \u003cstrong\u003e+1 Charge d\u0027Élixir\u003c/strong\u003e (max \u003cstrong\u003e3\u003c/strong\u003e niv. 1–4, \u003cstrong\u003e4\u003c/strong\u003e niv. 5–10, \u003cstrong\u003e5\u003c/strong\u003e niv. 11–16, \u003cstrong\u003e6\u003c/strong\u003e niv. 17–20).\u003c/p\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003e- Attraction Dorée (2+ Charges) :\u003c/strong\u003e la cible subit automatiquement le \u003cstrong\u003eDésavantage\u003c/strong\u003e contre toute cible autre que vous tant que vous êtes à \u003cstrong\u003e≤ 30 ft\u003c/strong\u003e.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e- Alchem Burst (Action Bonus, 60 ft) :\u003c/strong\u003e détonne toutes les Charges d\u0027Élixir (\u003ccode\u003echarges × Dé d\u0027Élixir + CON\u003c/code\u003e) + les Piliers actifs. À \u003cstrong\u003e3+ Charges\u003c/strong\u003e : JS CON (DD CON) ou \u003cstrong\u003eChoc (À terre + perte de Réaction)\u003c/strong\u003e et vous récupérez \u003cstrong\u003e+1 Charge Cristalline\u003c/strong\u003e !\u003c/li\u003e\u003c/ul\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Alchimiste 1",
+                   "identifier":  "elixir-burst",
+                   "activities":  {
+                                      "actAlcHudOpn0001":  {
+                                                               "_id":  "actAlcHudOpn0001",
+                                                               "type":  "utility",
+                                                               "name":  "Ouvrir le HUD Alchimiste",
+                                                               "activation":  {
+                                                                                  "type":  "special",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           },
+                                      "actAlcElixAd0001":  {
+                                                               "_id":  "actAlcElixAd0001",
+                                                               "type":  "utility",
+                                                               "name":  "Implanter +1 Élixir sur la cible",
+                                                               "activation":  {
+                                                                                  "type":  "special",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           },
+                                      "actAlcBurst00001":  {
+                                                               "_id":  "actAlcBurst00001",
+                                                               "type":  "utility",
+                                                               "name":  "Alchem Burst — Détoner (Action Bonus)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           }
+                                  }
+               }
+}

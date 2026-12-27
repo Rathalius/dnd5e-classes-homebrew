@@ -1,0 +1,94 @@
+{
+    "_id":  "wpnGantAlch00001",
+    "name":  "Gantelets Alchimiques",
+    "type":  "weapon",
+    "img":  "icons/equipment/hand/gauntlet-simple-leather-brown-gold.webp",
+    "folder":  "fldAlcBase000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003ePaire de gantelets dorés incrustés de catalyseurs cristallins, maîtrisés exclusivement par l\u0027\u003cstrong\u003eAlchimiste\u003c/strong\u003e. Propriétés \u003cstrong\u003eLégère\u003c/strong\u003e et \u003cstrong\u003eFinesse\u003c/strong\u003e, Botte d\u0027arme \u003cstrong\u003eSape (Sap)\u003c/strong\u003e. Aucun bouclier traditionnel autorisé.\u003c/p\u003e\u003cp\u003eChaque coup réussi implante automatiquement \u003cstrong\u003e+1 Charge d\u0027Élixir\u003c/strong\u003e de votre élément actif sur la cible !\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "identifier":  "gantelets-alchimiques",
+                   "type":  {
+                                "value":  "martialM",
+                                "baseItem":  ""
+                            },
+                   "mastery":  "sap",
+                   "properties":  [
+                                      "fin",
+                                      "lgt"
+                                  ],
+                   "proficient":  1,
+                   "equipped":  true,
+                   "weight":  {
+                                  "value":  4,
+                                  "units":  "lb"
+                              },
+                   "price":  {
+                                 "value":  40,
+                                 "denomination":  "gp"
+                             },
+                   "range":  {
+                                 "value":  null,
+                                 "long":  null,
+                                 "reach":  5,
+                                 "units":  "ft"
+                             },
+                   "damage":  {
+                                  "base":  {
+                                               "number":  1,
+                                               "denomination":  8,
+                                               "bonus":  "",
+                                               "types":  [
+                                                             "bludgeoning"
+                                                         ],
+                                               "custom":  {
+                                                              "enabled":  false,
+                                                              "formula":  ""
+                                                          }
+                                           }
+                              },
+                   "activities":  {
+                                      "actAlcWpnAtk0001":  {
+                                                               "_id":  "actAlcWpnAtk0001",
+                                                               "type":  "attack",
+                                                               "name":  "Frappe aux Gantelets Alchimiques",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "attack":  {
+                                                                              "ability":  "",
+                                                                              "bonus":  "",
+                                                                              "flat":  false,
+                                                                              "type":  {
+                                                                                           "value":  "melee",
+                                                                                           "classification":  "weapon"
+                                                                                       }
+                                                                          },
+                                                               "damage":  {
+                                                                              "includeBase":  true,
+                                                                              "parts":  [
+
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "5",
+                                                                             "units":  "ft",
+                                                                             "override":  true
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

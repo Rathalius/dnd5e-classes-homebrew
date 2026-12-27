@@ -1,0 +1,25 @@
+{
+    "_id":  "alcScuFeat000003",
+    "name":  "Architecte Cristallin",
+    "type":  "feat",
+    "img":  "icons/magic/earth/barrier-stone-pillar-purple.webp",
+    "folder":  "fldAlcScul000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVous pouvez poser \u003cstrong\u003e2 Piliers d\u0027Or\u003c/strong\u003e pour le coût d\u00271 seule Charge Cristalline (jusqu\u0027à 4 piliers actifs simultanément) et vos alliés peuvent s\u0027en servir de couvert (+2 CA).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Sculpteur 3",
+                   "identifier":  "sculpteur-architecte",
+                   "activities":  {
+
+                                  }
+               }
+}

@@ -1,0 +1,82 @@
+{
+    "_id":  "hsEclFeat0000010",
+    "name":  "Pilier Lumineux (Luminous Pillar)",
+    "type":  "feat",
+    "img":  "icons/magic/light/beam-rays-blue-large.webp",
+    "folder":  "fldHsEclp0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction (3 Magie) :\u003c/strong\u003e colonne de lumière céleste (rayon 10 ft à 60 ft) infligeant \u003ccode\u003e5d8\u003c/code\u003e Radiant (JS CON moitié + Aveuglé).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie de l\u0027Éclipse 10",
+                   "identifier":  "eclipse-pilier",
+                   "activities":  {
+                                      "actHsEclPil00001":  {
+                                                               "_id":  "actHsEclPil00001",
+                                                               "type":  "save",
+                                                               "name":  "Pilier Lumineux (3 Magie — 10 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 3 pts Magiques"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "con"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "int",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  5,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "",
+                                                                                                "types":  [
+                                                                                                              "radiant"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "60",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "radius",
+                                                                                               "size":  "10",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

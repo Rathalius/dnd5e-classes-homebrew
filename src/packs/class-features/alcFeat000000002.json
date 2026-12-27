@@ -1,0 +1,82 @@
+{
+    "_id":  "alcFeat000000002",
+    "name":  "Cristallisation : Contre \u0026 Piliers d\u0027Or",
+    "type":  "feat",
+    "img":  "icons/magic/earth/barrier-stone-pillar-purple.webp",
+    "folder":  "fldAlcBase000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eDisposez de \u003cstrong\u003eCharges Cristallines\u003c/strong\u003e (\u003ccode\u003e@scale.alchemist-ddon.crystal-max\u003c/code\u003e, rechargées au Repos court ou sur un \u003cem\u003eAlchem Burst\u003c/em\u003e à 3+ charges) :\u003c/p\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003e- Contre Alchimique (Réaction, 1 Charge) :\u003c/strong\u003e réduisez les dégâts subis de \u003ccode\u003e1d10 + Mod. CON + Niveau\u003c/code\u003e et plantez automatiquement \u003cstrong\u003e+2 Charges d\u0027Élixir\u003c/strong\u003e sur l\u0027attaquant en mêlée !\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e- Pilier d\u0027Or / Alchem Wall (Action Bonus, 1 Charge) :\u003c/strong\u003e fait surgir un pilier doré (5 ft) bloquant le passage, servant de tremplin sans AoO et explosant en chaîne lors d\u0027un \u003cem\u003eAlchem Burst\u003c/em\u003e.\u003c/li\u003e\u003c/ul\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Alchimiste 1",
+                   "identifier":  "cristallisation-alch",
+                   "activities":  {
+                                      "actAlcCountr0001":  {
+                                                               "_id":  "actAlcCountr0001",
+                                                               "type":  "utility",
+                                                               "name":  "Contre Alchimique (Réaction — 1 Charge)",
+                                                               "activation":  {
+                                                                                  "type":  "reaction",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Quand vous subissez des dégâts"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           },
+                                      "actAlcPillar0001":  {
+                                                               "_id":  "actAlcPillar0001",
+                                                               "type":  "utility",
+                                                               "name":  "Poser Pilier d\u0027Or (Action Bonus — 1 Charge)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           }
+                                  },
+                   "uses":  {
+                                "spent":  0,
+                                "max":  "@scale.alchemist-ddon.crystal-max",
+                                "recovery":  [
+                                                 {
+                                                     "period":  "sr",
+                                                     "type":  "recoverAll"
+                                                 }
+                                             ]
+                            }
+               }
+}

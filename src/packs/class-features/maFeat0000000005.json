@@ -1,0 +1,82 @@
+{
+    "_id":  "maFeat0000000005",
+    "name":  "Avalanche Sagittale",
+    "type":  "feat",
+    "img":  "icons/magic/holy/projectiles-blades-salvo-yellow.webp",
+    "folder":  "fldMaBase0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction (3 Éther) :\u003c/strong\u003e pluie de flèches arcaniques dans un rayon de 20 ft à 100 ft infligeant \u003ccode\u003e5d8\u003c/code\u003e dégâts de votre élément actif (JS DEX moitié).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Archer Magique 9",
+                   "identifier":  "avalanche-sagittale",
+                   "activities":  {
+                                      "actMaAvalanc0001":  {
+                                                               "_id":  "actMaAvalanc0001",
+                                                               "type":  "save",
+                                                               "name":  "Avalanche Sagittale (3 Éther — 20 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 3 Charges d\u0027Éther"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "dex"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "int",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  5,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "",
+                                                                                                "types":  [
+                                                                                                              "radiant"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "100",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "radius",
+                                                                                               "size":  "20",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

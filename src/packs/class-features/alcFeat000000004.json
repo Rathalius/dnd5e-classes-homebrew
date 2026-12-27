@@ -1,0 +1,25 @@
+{
+    "_id":  "alcFeat000000004",
+    "name":  "Attaque Supplémentaire \u0026 Acide",
+    "type":  "feat",
+    "img":  "icons/magic/acid/dissolve-arm-flesh.webp",
+    "folder":  "fldAlcBase000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVous attaquez \u003cstrong\u003edeux fois\u003c/strong\u003e lors de l\u0027action \u003cem\u003eAttaquer\u003c/em\u003e, et vous débloquez l\u0027élément \u003cstrong\u003eAcide\u003c/strong\u003e pour vos Charges d\u0027Élixir.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Alchimiste 5",
+                   "identifier":  "attaque-supp-alch",
+                   "activities":  {
+
+                                  }
+               }
+}

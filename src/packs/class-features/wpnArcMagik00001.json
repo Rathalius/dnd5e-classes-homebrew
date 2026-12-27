@@ -1,0 +1,93 @@
+{
+    "_id":  "wpnArcMagik00001",
+    "name":  "Arc Magique",
+    "type":  "weapon",
+    "img":  "icons/weapons/bows/bow-ornamental-gold-blue.webp",
+    "folder":  "fldMaBase0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eArc arcanique invoqué ou lié, maîtrisé exclusivement par l\u0027\u003cstrong\u003eArcher Magique\u003c/strong\u003e. Ne consomme \u003cstrong\u003eaucune munition physique\u003c/strong\u003e, utilise l\u0027\u003cstrong\u003eIntelligence (INT)\u003c/strong\u003e pour les jets d\u0027attaque et de dégâts, ignore les abris 1/2 et 3/4 lors d\u0027une \u003cem\u003eSalve Verrouillée\u003c/em\u003e, et bénéficie de la Botte d\u0027arme \u003cstrong\u003eHarcèlement (Vex)\u003c/strong\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "identifier":  "arc-magique",
+                   "type":  {
+                                "value":  "martialR",
+                                "baseItem":  "longbow"
+                            },
+                   "mastery":  "vex",
+                   "properties":  [
+                                      "two"
+                                  ],
+                   "proficient":  1,
+                   "equipped":  true,
+                   "weight":  {
+                                  "value":  2,
+                                  "units":  "lb"
+                              },
+                   "price":  {
+                                 "value":  50,
+                                 "denomination":  "gp"
+                             },
+                   "range":  {
+                                 "value":  80,
+                                 "long":  240,
+                                 "reach":  null,
+                                 "units":  "ft"
+                             },
+                   "damage":  {
+                                  "base":  {
+                                               "number":  1,
+                                               "denomination":  8,
+                                               "bonus":  "",
+                                               "types":  [
+                                                             "force"
+                                                         ],
+                                               "custom":  {
+                                                              "enabled":  false,
+                                                              "formula":  ""
+                                                          }
+                                           }
+                              },
+                   "activities":  {
+                                      "actMaWpnAtk00001":  {
+                                                               "_id":  "actMaWpnAtk00001",
+                                                               "type":  "attack",
+                                                               "name":  "Trait d\u0027Arc Magique (INT)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "attack":  {
+                                                                              "ability":  "int",
+                                                                              "bonus":  "",
+                                                                              "flat":  false,
+                                                                              "type":  {
+                                                                                           "value":  "ranged",
+                                                                                           "classification":  "spell"
+                                                                                       }
+                                                                          },
+                                                               "damage":  {
+                                                                              "includeBase":  true,
+                                                                              "parts":  [
+
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "80",
+                                                                             "units":  "ft",
+                                                                             "override":  true
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

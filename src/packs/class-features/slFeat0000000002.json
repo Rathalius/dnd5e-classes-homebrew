@@ -1,0 +1,120 @@
+{
+    "_id":  "slFeat0000000002",
+    "name":  "Orbe Spirituelle (Sol \u0026 Cible)",
+    "type":  "feat",
+    "img":  "icons/magic/light/explosion-star-glow-blue.webp",
+    "folder":  "fldSlBase0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction Bonus :\u003c/strong\u003e détachez l\u0027Orbe lumineuse de votre lance selon 2 modes au choix :\u003c/p\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003e- Ancrée au sol (10 ft) :\u003c/strong\u003e déploie une zone de soin lumineuse (10 ft de rayon) restaurant \u003ccode\u003eDé d\u0027Esprit + Mod. SAG\u003c/code\u003e PV (ou PV temp.) aux alliés qui commencent ou terminent leur tour dedans.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e- Attachée sur une créature :\u003c/strong\u003e révèle immédiatement ses Résistances/Immunités/Vulnérabilités, expose une Faille (relance des 1 aux dégâts + Crit 19–20) et déclenche une \u003cstrong\u003ePulsation de Soin\u003c/strong\u003e (10 ft autour de la cible) lorsqu\u0027un allié la touche (max \u003cstrong\u003e2–5 pulsations/round\u003c/strong\u003e selon le niveau).\u003c/li\u003e\u003c/ul\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Lance-Esprit 1",
+                   "identifier":  "orbe-spirituelle",
+                   "activities":  {
+                                      "actSlOrbGrnd0001":  {
+                                                               "_id":  "actSlOrbGrnd0001",
+                                                               "type":  "utility",
+                                                               "name":  "Déployer Orbe au sol (10 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           },
+                                      "actSlOrbTgt00001":  {
+                                                               "_id":  "actSlOrbTgt00001",
+                                                               "type":  "utility",
+                                                               "name":  "Attacher Orbe sur la cible",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           },
+                                      "actSlOrbPuls0001":  {
+                                                               "_id":  "actSlOrbPuls0001",
+                                                               "type":  "utility",
+                                                               "name":  "Pulsation de Soin de l\u0027Orbe",
+                                                               "activation":  {
+                                                                                  "type":  "special",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           },
+                                      "actSlOrbRcl00001":  {
+                                                               "_id":  "actSlOrbRcl00001",
+                                                               "type":  "utility",
+                                                               "name":  "Rappeler l\u0027Orbe",
+                                                               "activation":  {
+                                                                                  "type":  "special",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           }
+                                  }
+               }
+}

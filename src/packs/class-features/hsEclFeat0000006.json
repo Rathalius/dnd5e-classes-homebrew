@@ -1,0 +1,82 @@
+{
+    "_id":  "hsEclFeat0000006",
+    "name":  "Puits Gravitationnel",
+    "type":  "feat",
+    "img":  "icons/magic/air/wind-vortex-swirl-blue.webp",
+    "folder":  "fldHsEclp0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction (3 Magie) :\u003c/strong\u003e crée un vortex sombre (rayon 15 ft à 60 ft) qui attire les ennemis de 10 ft vers le centre (JS FOR) et inflige \u003ccode\u003e3d8 + INT\u003c/code\u003e Nécrotique.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie de l\u0027Éclipse 6",
+                   "identifier":  "eclipse-puits",
+                   "activities":  {
+                                      "actHsEclGrav0001":  {
+                                                               "_id":  "actHsEclGrav0001",
+                                                               "type":  "save",
+                                                               "name":  "Puits Gravitationnel (3 Magie — 15 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 3 pts Magiques"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "str"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "int",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  3,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "@abilities.int.mod",
+                                                                                                "types":  [
+                                                                                                              "necrotic"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "60",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "radius",
+                                                                                               "size":  "15",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

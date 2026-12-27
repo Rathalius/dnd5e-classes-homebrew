@@ -1,0 +1,25 @@
+{
+    "_id":  "alcRemFeat000006",
+    "name":  "Riposte Élémentaire",
+    "type":  "feat",
+    "img":  "icons/magic/fire/explosion-fireball-medium-orange.webp",
+    "folder":  "fldAlcRemp000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eLorsque vous utilisez \u003cem\u003eContre Alchimique\u003c/em\u003e contre un attaquant en mêlée, il subit immédiatement \u003ccode\u003e2d8 + Mod. CON\u003c/code\u003e dégâts de votre élément actif en plus des +2 Charges d\u0027Élixir.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Rempart Doré 6",
+                   "identifier":  "rempart-riposte",
+                   "activities":  {
+
+                                  }
+               }
+}

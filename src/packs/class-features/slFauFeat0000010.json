@@ -1,0 +1,25 @@
+{
+    "_id":  "slFauFeat0000010",
+    "name":  "Maître des Cieux",
+    "type":  "feat",
+    "img":  "icons/magic/movement/trail-streak-impact-blue.webp",
+    "folder":  "fldSlFauc0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVous bénéficiez d\u0027une \u003cstrong\u003evitesse de Vol de 40 ft\u003c/strong\u003e pendant votre tour (vous atterrissez en douceur à la fin de votre tour) et ne provoquez pas d\u0027AoO dans les airs.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Faucon 10",
+                   "identifier":  "faucon-cieux",
+                   "activities":  {
+
+                                  }
+               }
+}

@@ -1,0 +1,114 @@
+{
+    "_id":  "slFeat0000000003",
+    "name":  "Acrobaties : Vault \u0026 Backstep",
+    "type":  "feat",
+    "img":  "icons/skills/movement/arrow-upward-yellow.webp",
+    "folder":  "fldSlBase0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cul\u003e\u003cli\u003e\u003cstrong\u003e- Saut à la perche (Vault / Albatross) :\u003c/strong\u003e bondissez jusqu\u0027à \u003cstrong\u003e20 ft\u003c/strong\u003e par-dessus les ennemis sans attaque d\u0027opportunité et enchaînez sur une \u003cstrong\u003eAttaque Plongeante\u003c/strong\u003e (\u003ccode\u003e+1d6\u003c/code\u003e dégâts, JS FOR ou À terre, génère \u003cstrong\u003e+2 Esprit\u003c/strong\u003e).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e- Esquive reculée (Backstep — Réaction) :\u003c/strong\u003e ajoutez votre \u003cstrong\u003eBonus de Maîtrise à votre CA\u003c/strong\u003e contre une attaque et reculez de \u003cstrong\u003e10 ft\u003c/strong\u003e sans AoO ; si l\u0027attaque rate, gagnez immédiatement \u003cstrong\u003e+2 Esprit\u003c/strong\u003e !\u003c/li\u003e\u003c/ul\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Lance-Esprit 2",
+                   "identifier":  "acrobaties-lance",
+                   "activities":  {
+                                      "actSlVaultDv0001":  {
+                                                               "_id":  "actSlVaultDv0001",
+                                                               "type":  "attack",
+                                                               "name":  "Albatross Dive — Attaque Plongeante (+2 Esprit)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Après un saut Vault (20 ft)"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "attack":  {
+                                                                              "ability":  "dex",
+                                                                              "bonus":  "",
+                                                                              "flat":  false,
+                                                                              "type":  {
+                                                                                           "value":  "melee",
+                                                                                           "classification":  "weapon"
+                                                                                       }
+                                                                          },
+                                                               "damage":  {
+                                                                              "includeBase":  false,
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  1,
+                                                                                                "denomination":  10,
+                                                                                                "bonus":  "@abilities.dex.mod",
+                                                                                                "types":  [
+                                                                                                              "piercing"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            },
+                                                                                            {
+                                                                                                "number":  1,
+                                                                                                "denomination":  6,
+                                                                                                "bonus":  "",
+                                                                                                "types":  [
+                                                                                                              "radiant"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "10",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           },
+                                      "actSlBackstp0001":  {
+                                                               "_id":  "actSlBackstp0001",
+                                                               "type":  "utility",
+                                                               "name":  "Backstep (Réaction : +BM CA, recul 10 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "reaction",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Quand vous êtes ciblé par une attaque"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           }
+                                  }
+               }
+}

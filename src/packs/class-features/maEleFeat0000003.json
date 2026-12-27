@@ -1,0 +1,25 @@
+{
+    "_id":  "maEleFeat0000003",
+    "name":  "Flèches de Soutien (Multi-Lock)",
+    "type":  "feat",
+    "img":  "icons/magic/life/cross-area-circle-green-white.webp",
+    "folder":  "fldMaElem0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVotre \u003cstrong\u003eFlèche de Rétablissement\u003c/strong\u003e soigne \u003cstrong\u003e2d8 + INT\u003c/strong\u003e et peut verrouiller jusqu\u0027à \u003cstrong\u003e2 alliés simultanément\u003c/strong\u003e pour 1 seul Éther.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie de l\u0027Élémentaliste 3",
+                   "identifier":  "elem-soutien",
+                   "activities":  {
+
+                                  }
+               }
+}

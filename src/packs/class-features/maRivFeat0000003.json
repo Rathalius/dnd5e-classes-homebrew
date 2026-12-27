@@ -1,0 +1,25 @@
+{
+    "_id":  "maRivFeat0000003",
+    "name":  "Rivets Surchargés",
+    "type":  "feat",
+    "img":  "icons/magic/fire/explosion-fireball-medium-orange.webp",
+    "folder":  "fldMaRivt0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVous pouvez empiler jusqu\u0027à \u003cstrong\u003e5 Rivets Explosifs\u003c/strong\u003e sur une cible ; chaque rivet explose pour \u003cstrong\u003e2d8 Feu\u003c/strong\u003e (au lieu de 1d8) et propage l\u0027explosion à 5 ft !\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Rivet Ardent 3",
+                   "identifier":  "rivet-surcharge",
+                   "activities":  {
+
+                                  }
+               }
+}

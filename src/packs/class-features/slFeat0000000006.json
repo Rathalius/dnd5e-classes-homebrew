@@ -1,0 +1,25 @@
+{
+    "_id":  "slFeat0000000006",
+    "name":  "Élan Spirituel",
+    "type":  "feat",
+    "img":  "icons/magic/light/beam-rays-blue-large.webp",
+    "folder":  "fldSlBase0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eAprès chaque \u003cstrong\u003eRepos court ou long\u003c/strong\u003e, vous commencez le prochain combat avec un plancher d\u0027Esprit déjà chargé (\u003cstrong\u003e2 pts\u003c/strong\u003e niv. 5–10, \u003cstrong\u003e3 pts\u003c/strong\u003e niv. 11–16, \u003cstrong\u003e4 pts\u003c/strong\u003e niv. 17+).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Lance-Esprit 5",
+                   "identifier":  "elan-spirituel",
+                   "activities":  {
+
+                                  }
+               }
+}

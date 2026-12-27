@@ -1,0 +1,48 @@
+{
+    "_id":  "maFeat0000000006",
+    "name":  "Trait du Martyr (Martyr\u0027s Bolt)",
+    "type":  "feat",
+    "img":  "icons/magic/life/heart-glowing-red.webp",
+    "folder":  "fldMaBase0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction (Finisher DD2) :\u003c/strong\u003e sacrifiez volontairement des tranches de \u003cstrong\u003e8 PV max\u003c/strong\u003e (réduction réelle de vos PV max via \u003ccode\u003ehp.tempmax\u003c/code\u003e jusqu\u0027au prochain Repos long) pour déchaîner \u003ccode\u003e2d10\u003c/code\u003e dégâts Radiants/Force par tranche sur toutes les cibles verrouillées (\u003ccode\u003e3d10\u003c/code\u003e sur la Voie du Martyr) !\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Archer Magique 11",
+                   "identifier":  "trait-du-martyr",
+                   "activities":  {
+                                      "actMaMartyr00001":  {
+                                                               "_id":  "actMaMartyr00001",
+                                                               "type":  "utility",
+                                                               "name":  "Trait du Martyr (Sacrifice PV max)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           }
+                                  }
+               }
+}

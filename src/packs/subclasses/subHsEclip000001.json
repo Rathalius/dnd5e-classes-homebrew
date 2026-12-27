@@ -1,0 +1,103 @@
+{
+    "_id":  "subHsEclip000001",
+    "name":  "Voie de l\u0027Éclipse",
+    "type":  "subclass",
+    "img":  "icons/magic/light/explosion-star-glow-silhouette.webp",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "identifier":  "voie-de-leclipse",
+                   "classIdentifier":  "high-scepter",
+                   "description":  {
+                                       "value":  "\u003cp\u003eSpécialiste Lumière \u0026amp; Ténèbres : alternance Radiant/Nécrotique qui perce les résistances, puits gravitationnel et Éclipse amplifiée (25 ft, 12d10).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "spellcasting":  {
+                                        "progression":  "none",
+                                        "ability":  "int"
+                                    },
+                   "advancement":  [
+                                       {
+                                           "_id":  "advHsEcGrnt00003",
+                                           "type":  "ItemGrant",
+                                           "level":  3,
+                                           "title":  "Capacité de Voie (Niv. 3)",
+                                           "icon":  "icons/magic/light/explosion-star-glow-silhouette.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.hsEclFeat0000003",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advHsEcGrnt00006",
+                                           "type":  "ItemGrant",
+                                           "level":  6,
+                                           "title":  "Capacité de Voie (Niv. 6)",
+                                           "icon":  "icons/magic/light/explosion-star-glow-silhouette.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.hsEclFeat0000006",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advHsEcGrnt00010",
+                                           "type":  "ItemGrant",
+                                           "level":  10,
+                                           "title":  "Capacité de Voie (Niv. 10)",
+                                           "icon":  "icons/magic/light/explosion-star-glow-silhouette.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.hsEclFeat0000010",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advHsEcGrnt00014",
+                                           "type":  "ItemGrant",
+                                           "level":  14,
+                                           "title":  "Capacité de Voie (Niv. 14)",
+                                           "icon":  "icons/magic/light/explosion-star-glow-silhouette.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.hsEclFeat0000014",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             }
+                                       }
+                                   ]
+               }
+}

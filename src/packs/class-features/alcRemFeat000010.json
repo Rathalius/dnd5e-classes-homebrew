@@ -1,0 +1,48 @@
+{
+    "_id":  "alcRemFeat000010",
+    "name":  "Forteresse d\u0027Or",
+    "type":  "feat",
+    "img":  "icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp",
+    "folder":  "fldAlcRemp000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction Bonus (1 Charge Cristalline) :\u003c/strong\u003e jusqu\u0027au début de votre prochain tour, vous bénéficiez de la Résistance à tous les dégâts sauf Psychiques et votre rayon d\u0027\u003cem\u003eAttraction Dorée\u003c/em\u003e passe à 45 ft.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Rempart Doré 10",
+                   "identifier":  "rempart-forteresse",
+                   "activities":  {
+                                      "actAlcRemFor0001":  {
+                                                               "_id":  "actAlcRemFor0001",
+                                                               "type":  "utility",
+                                                               "name":  "Forteresse d\u0027Or (1 Charge)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           }
+                                  }
+               }
+}

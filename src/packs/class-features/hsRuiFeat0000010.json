@@ -1,0 +1,78 @@
+{
+    "_id":  "hsRuiFeat0000010",
+    "name":  "Exécution de Ruine",
+    "type":  "feat",
+    "img":  "icons/skills/melee/blood-slash-foam-red.webp",
+    "folder":  "fldHsRuin0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction (3 Magie) :\u003c/strong\u003e frappe d\u0027épée dévastatrice (\u003ccode\u003e3d10 + DEX\u003c/code\u003e Force) qui pose 2 marques de Ruine et détonne immédiatement toutes les marques sur la cible !\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie de la Ruine 10",
+                   "identifier":  "ruine-execution",
+                   "activities":  {
+                                      "actHsRuiExec0001":  {
+                                                               "_id":  "actHsRuiExec0001",
+                                                               "type":  "attack",
+                                                               "name":  "Exécution de Ruine (3 Magie)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 3 pts Magiques"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "attack":  {
+                                                                              "ability":  "dex",
+                                                                              "bonus":  "",
+                                                                              "flat":  false,
+                                                                              "type":  {
+                                                                                           "value":  "melee",
+                                                                                           "classification":  "weapon"
+                                                                                       }
+                                                                          },
+                                                               "damage":  {
+                                                                              "includeBase":  false,
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  3,
+                                                                                                "denomination":  10,
+                                                                                                "bonus":  "@abilities.dex.mod",
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "5",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

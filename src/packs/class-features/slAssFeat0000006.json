@@ -1,0 +1,78 @@
+{
+    "_id":  "slAssFeat0000006",
+    "name":  "Fureur Radiante",
+    "type":  "feat",
+    "img":  "icons/skills/melee/strike-polearm-glowing-white.webp",
+    "folder":  "fldSlAssa0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVotre \u003cstrong\u003eAttack Boost\u003c/strong\u003e ajoute \u003cstrong\u003e+2 dégâts Radiants\u003c/strong\u003e supplémentaires à chaque attaque d\u0027arme. \u003cstrong\u003eAction Bonus (2 Esprit) :\u003c/strong\u003e portez une frappe de lance supplémentaire immédiate.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie de l\u0027Assaut 6",
+                   "identifier":  "assaut-fureur",
+                   "activities":  {
+                                      "actSlAssFur00001":  {
+                                                               "_id":  "actSlAssFur00001",
+                                                               "type":  "attack",
+                                                               "name":  "Frappe de Fureur (2 Esprit)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 2 pts d\u0027Esprit"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "attack":  {
+                                                                              "ability":  "dex",
+                                                                              "bonus":  "",
+                                                                              "flat":  false,
+                                                                              "type":  {
+                                                                                           "value":  "melee",
+                                                                                           "classification":  "weapon"
+                                                                                       }
+                                                                          },
+                                                               "damage":  {
+                                                                              "includeBase":  false,
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  1,
+                                                                                                "denomination":  10,
+                                                                                                "bonus":  "@abilities.dex.mod",
+                                                                                                "types":  [
+                                                                                                              "radiant"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "10",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

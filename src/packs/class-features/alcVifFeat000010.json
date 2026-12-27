@@ -1,0 +1,25 @@
+{
+    "_id":  "alcVifFeat000010",
+    "name":  "Évasion Mercure",
+    "type":  "feat",
+    "img":  "icons/magic/air/wind-vortex-swirl-blue.webp",
+    "folder":  "fldAlcVifA000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVous gagnez \u003cstrong\u003eEsquive Totale\u003c/strong\u003e sur les JS de Dextérité (0 dégât en cas de réussite, moitié en cas d\u0027échec) et pouvez vous déplacer de 15 ft gratuitement après un \u003cem\u003eContre Alchimique\u003c/em\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Vif-Argent 10",
+                   "identifier":  "vifargent-evasion",
+                   "activities":  {
+
+                                  }
+               }
+}

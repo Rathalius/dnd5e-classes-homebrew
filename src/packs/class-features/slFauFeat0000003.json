@@ -1,0 +1,25 @@
+{
+    "_id":  "slFauFeat0000003",
+    "name":  "Double Saut \u0026 Plongée",
+    "type":  "feat",
+    "img":  "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
+    "folder":  "fldSlFauc0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVous pouvez effectuer un \u003cstrong\u003edouble saut\u003c/strong\u003e en plein air (portée Vault +10 ft) et vos attaques plongeantes génèrent \u003cstrong\u003e+1 pt d\u0027Esprit supplémentaire\u003c/strong\u003e (+3 au total).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Faucon 3",
+                   "identifier":  "faucon-doublesaut",
+                   "activities":  {
+
+                                  }
+               }
+}

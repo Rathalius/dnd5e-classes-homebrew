@@ -1,0 +1,64 @@
+{
+    "_id":  "maEleFeat0000006",
+    "name":  "Flèche d\u0027Égide (Shield Arrow)",
+    "type":  "feat",
+    "img":  "icons/magic/defensive/shield-barrier-glowing-triangle-blue.webp",
+    "folder":  "fldMaElem0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction Bonus (1 Éther) :\u003c/strong\u003e tirez une flèche protectrice sur un allié à 60 ft lui accordant \u003ccode\u003e2d8 + INT\u003c/code\u003e PV temporaires et \u003cstrong\u003e+2 CA\u003c/strong\u003e jusqu\u0027au début de votre prochain tour.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie de l\u0027Élémentaliste 6",
+                   "identifier":  "elem-egide",
+                   "activities":  {
+                                      "actMaEleEgd00001":  {
+                                                               "_id":  "actMaEleEgd00001",
+                                                               "type":  "heal",
+                                                               "name":  "Flèche d\u0027Égide (1 Éther — 60 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 1 Charge d\u0027Éther"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "healing":  {
+                                                                               "number":  2,
+                                                                               "denomination":  8,
+                                                                               "bonus":  "@abilities.int.mod",
+                                                                               "types":  [
+                                                                                             "temphp"
+                                                                                         ],
+                                                                               "custom":  {
+                                                                                              "enabled":  false,
+                                                                                              "formula":  ""
+                                                                                          }
+                                                                           },
+                                                               "range":  {
+                                                                             "value":  "60",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "ally"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

@@ -1,0 +1,9 @@
+{
+    "_id":  "fldAlcRemp000001",
+    "name":  "Voie du Rempart Doré",
+    "type":  "Item",
+    "folder":  "fldAlcRoot000001",
+    "color":  "#eab308",
+    "sorting":  "a",
+    "sort":  200000
+}

@@ -1,0 +1,62 @@
+<section class="alc-panel">
+  <header class="alc-header">
+    <div class="alc-title-row">
+      <span class="alc-path-badge">{{pathInfo.shortName}}</span>
+      <span>Niv. <strong>{{level}}</strong></span>
+      <span>Dé Élixir : <strong>{{prog.elixirDie}}</strong></span>
+      <span>Piliers : <strong>{{pillarCount}}</strong></span>
+    </div>
+  </header>
+
+  <section class="alc-elem-box">
+    <div class="alc-label">Élément Alchimique actif (gratuit en début de tour)</div>
+    <div class="alc-elem-row">
+      {{#each elements}}
+        <button type="button" class="alc-elem-btn {{#if this.active}}is-active{{/if}}" style="--el-color: {{this.color}};" data-action="selectElement" data-element="{{this.id}}" {{#unless this.unlocked}}disabled title="Débloqué au niveau {{this.minLevel}}"{{/unless}}>
+          {{this.icon}} {{this.label}}
+        </button>
+      {{/each}}
+    </div>
+  </section>
+
+  <section class="alc-crystal-box">
+    <div class="alc-crystal-head">
+      <span>💎 Charges Cristallines : <strong>{{state.crystalCharges}} / {{state.crystalChargesMax}}</strong></span>
+      <div class="alc-crystal-pips">
+        {{#each crystals}}
+          <span class="alc-pip {{#if this.filled}}is-filled{{/if}}">◆</span>
+        {{/each}}
+      </div>
+    </div>
+  </section>
+
+  <section class="alc-marks-box">
+    <div class="alc-marks-head">
+      <span>🧪 <strong>Ennemis marqués d'Élixir</strong> (max {{state.maxElixirStacks}})</span>
+      {{#if hasMarks}}
+        <button type="button" class="alc-burst-all" data-action="burstAll">💥 ALCHEM BURST !</button>
+      {{/if}}
+    </div>
+    {{#if hasMarks}}
+      <div class="alc-marks-list">
+        {{#each marksList}}
+          <div class="alc-mark-row" style="border-left-color: {{this.elementColor}};">
+            <span class="alc-mark-name">{{this.elementIcon}} {{this.name}}</span>
+            <span class="alc-mark-count"><strong>{{this.stacks}}/{{this.maxStacks}}</strong></span>
+            {{#if this.hasAggro}}<span class="alc-tag aggro" title="Attraction Dorée : Désavantage contre les alliés à 30 ft">🛡️ Aggro</span>{{/if}}
+            {{#if this.hasStagger}}<span class="alc-tag stagger" title="Seuil de Choc (3+) : JS CON ou À terre">⚡ Choc</span>{{/if}}
+            <button type="button" class="alc-mini-btn alc-burst-one" data-action="burstOne" data-uuid="{{this.uuid}}">💥</button>
+          </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="alc-empty">Aucun ennemi marqué. Touchez aux Gantelets ou cliquez sur <em>+1 Élixir</em>.</p>
+    {{/if}}
+  </section>
+
+  <section class="alc-actions">
+    <button type="button" data-action="addElixir">🧪 +1 Élixir sur cible</button>
+    <button type="button" data-action="counter" {{#unless canSpendCrystal}}disabled{{/unless}}>🛡️ Contre Alchimique</button>
+    <button type="button" data-action="pillar" {{#unless canSpendCrystal}}disabled{{/unless}}>🏛️ Poser Pilier</button>
+  </section>
+</section>

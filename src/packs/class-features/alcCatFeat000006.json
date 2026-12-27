@@ -1,0 +1,25 @@
+{
+    "_id":  "alcCatFeat000006",
+    "name":  "Altérations Élémentaires",
+    "type":  "feat",
+    "img":  "icons/magic/water/snowflake-ice-blue-white.webp",
+    "folder":  "fldAlcCata000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eSur un \u003cem\u003eAlchem Burst\u003c/em\u003e (2+ charges) : \u003cstrong\u003eFeu\u003c/strong\u003e inflige +1d6 brûlure au tour suivant, \u003cstrong\u003eFroid\u003c/strong\u003e réduit la vitesse de 15 ft, \u003cstrong\u003eFoudre\u003c/strong\u003e supprime les Réactions, \u003cstrong\u003eAcide\u003c/strong\u003e réduit la CA de 2 jusqu\u0027à la fin du tour.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Catalyseur Alchimique 6",
+                   "identifier":  "cat-alch-elem",
+                   "activities":  {
+
+                                  }
+               }
+}

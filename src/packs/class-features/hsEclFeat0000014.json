@@ -1,0 +1,25 @@
+{
+    "_id":  "hsEclFeat0000014",
+    "name":  "Singularité Totale",
+    "type":  "feat",
+    "img":  "icons/magic/light/explosion-star-glow-silhouette.webp",
+    "folder":  "fldHsEclp0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVotre \u003cstrong\u003eÉclipse\u003c/strong\u003e voit son rayon passer à \u003cstrong\u003e25 ft\u003c/strong\u003e, ses dégâts passer à \u003cstrong\u003e12d10\u003c/strong\u003e et attire toutes les créatures dans la zone de 10 ft vers le centre au moment de la détonation.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie de l\u0027Éclipse 14",
+                   "identifier":  "eclipse-singularite",
+                   "activities":  {
+
+                                  }
+               }
+}

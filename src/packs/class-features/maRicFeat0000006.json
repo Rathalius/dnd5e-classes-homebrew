@@ -1,0 +1,25 @@
+{
+    "_id":  "maRicFeat0000006",
+    "name":  "Rebond en Chaîne",
+    "type":  "feat",
+    "img":  "icons/magic/lightning/bolt-beam-strike-blue.webp",
+    "folder":  "fldMaRico0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eLorsqu\u0027un tir de Foudre touche, un arc secondaire rebondit sur un autre ennemi à 15 ft pour \u003ccode\u003e1d8 + Mod. INT\u003c/code\u003e dégâts de Foudre (1×/tour).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Ricochet 6",
+                   "identifier":  "ricochet-chaine",
+                   "activities":  {
+
+                                  }
+               }
+}

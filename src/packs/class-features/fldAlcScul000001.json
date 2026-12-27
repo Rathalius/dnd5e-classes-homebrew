@@ -1,0 +1,9 @@
+{
+    "_id":  "fldAlcScul000001",
+    "name":  "Voie du Sculpteur",
+    "type":  "Item",
+    "folder":  "fldAlcRoot000001",
+    "color":  "#7c3aed",
+    "sorting":  "a",
+    "sort":  400000
+}

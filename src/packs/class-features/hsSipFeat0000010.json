@@ -1,0 +1,48 @@
+{
+    "_id":  "hsSipFeat0000010",
+    "name":  "Briseur de Sort",
+    "type":  "feat",
+    "img":  "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
+    "folder":  "fldHsSiph0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eRéaction (3 Magie) :\u003c/strong\u003e tentez de contrecarrer un sort lancé à 60 ft (test d\u0027INT DD 10 + niveau du sort) ; en cas de succès, le sort échoue et vous gagnez \u003cstrong\u003e+2 Magie\u003c/strong\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Siphon 10",
+                   "identifier":  "siphon-briseur",
+                   "activities":  {
+                                      "actHsSipBrk00001":  {
+                                                               "_id":  "actHsSipBrk00001",
+                                                               "type":  "utility",
+                                                               "name":  "Briseur de Sort (3 Magie — Réaction)",
+                                                               "activation":  {
+                                                                                  "type":  "reaction",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Un ennemi à 60 ft lance un sort"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           }
+                                  }
+               }
+}

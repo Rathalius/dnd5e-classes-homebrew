@@ -1,0 +1,58 @@
+{
+    "_id":  "slFeat0000000010",
+    "name":  "Avatar de la Lance Spirituelle",
+    "type":  "feat",
+    "img":  "icons/magic/holy/projectiles-blades-salvo-yellow.webp",
+    "folder":  "fldSlBase0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003e1×/Repos long (Action Bonus) :\u003c/strong\u003e remplissez instantanément votre Jauge d\u0027Esprit au maximum (\u003cstrong\u003e10/10\u003c/strong\u003e) et activez \u003cstrong\u003eHeal Boost ET Attack Boost simultanément\u003c/strong\u003e pendant 3 tours !\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Lance-Esprit 20",
+                   "identifier":  "avatar-lance-spirituelle",
+                   "activities":  {
+                                      "actSlAvatar00001":  {
+                                                               "_id":  "actSlAvatar00001",
+                                                               "type":  "utility",
+                                                               "name":  "Avatar — Double Boost (1×/RL)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           }
+                                  },
+                   "uses":  {
+                                "spent":  0,
+                                "max":  "1",
+                                "recovery":  [
+                                                 {
+                                                     "period":  "lr",
+                                                     "type":  "recoverAll"
+                                                 }
+                                             ]
+                            }
+               }
+}

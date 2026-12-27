@@ -1,0 +1,25 @@
+{
+    "_id":  "slAssFeat0000003",
+    "name":  "Tempo d\u0027Assaut",
+    "type":  "feat",
+    "img":  "icons/magic/light/beams-rays-orange-purple-large.webp",
+    "folder":  "fldSlAssa0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eTant que votre \u003cstrong\u003eAttack Boost\u003c/strong\u003e est actif, vous et les alliés dans votre aura gagnez automatiquement \u003cstrong\u003e+10 ft de vitesse\u003c/strong\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie de l\u0027Assaut 3",
+                   "identifier":  "assaut-tempo",
+                   "activities":  {
+
+                                  }
+               }
+}

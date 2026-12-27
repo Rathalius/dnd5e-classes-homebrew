@@ -1,0 +1,52 @@
+<section class="sl-panel">
+  <header class="sl-header">
+    <div class="sl-title-row">
+      <span class="sl-path-badge">{{pathInfo.shortName}}</span>
+      <span>Niv. <strong>{{level}}</strong></span>
+      <span>Dé d'Esprit : <strong>{{prog.spiritDie}}</strong></span>
+      {{#if state.shortRestSpiritReady}}
+        <span class="sl-spark">✨ Plancher prêt</span>
+      {{/if}}
+    </div>
+  </header>
+
+  <section class="sl-gauge-box">
+    <div class="sl-gauge-head">
+      <span>✨ Jauge d'Esprit : <strong>{{state.spiritCurrent}} / {{state.spiritMax}}</strong></span>
+      <div class="sl-gauge-btns">
+        <button type="button" class="sl-mini-btn" data-action="addOne" title="+1 Esprit (attaque réussie)">+1 Attaque</button>
+        <button type="button" class="sl-mini-btn" data-action="addTwo" title="+2 Esprit (plongée, critique ou Backstep)">+2 Plongée/Esquive</button>
+      </div>
+    </div>
+    <div class="sl-bar-track">
+      <div class="sl-bar-fill" style="width: {{spiritPct}}%;"></div>
+    </div>
+  </section>
+
+  <section class="sl-boosts-row">
+    <button type="button" class="sl-boost-btn is-heal {{#if isHealBoost}}is-active{{/if}}" data-action="healBoost" {{#unless canBoost}}disabled{{/unless}}>
+      <span class="sl-boost-title">💚 Heal Boost</span>
+      <span class="sl-boost-sub">{{#if isHealBoost}}Actif ({{state.boostTurnsRemaining}} tour(s)){{else}}{{boostCost}} Esprit • Soin + HoT{{/if}}</span>
+    </button>
+    <button type="button" class="sl-boost-btn is-attack {{#if isAttackBoost}}is-active{{/if}}" data-action="attackBoost" {{#unless canBoost}}disabled{{/unless}}>
+      <span class="sl-boost-title">⚡ Attack Boost</span>
+      <span class="sl-boost-sub">{{#if isAttackBoost}}Actif ({{state.boostTurnsRemaining}} tour(s)){{else}}{{boostCost}} Esprit • +{{prog.spiritDie}} Radiant{{/if}}</span>
+    </button>
+  </section>
+
+  <section class="sl-orb-box">
+    <div class="sl-orb-head">
+      <span>🔮 <strong>Orbe :</strong> {{orbStatusLabel}}</span>
+      {{#if isOrbTarget}}
+        <span class="sl-orb-pulses">Pulsations : <strong>{{pulsesRemaining}} / {{orb.maxPulsesPerRound}}</strong></span>
+      {{/if}}
+    </div>
+    <div class="sl-orb-actions">
+      <button type="button" data-action="groundOrb" title="Déployer la zone de soin au sol (10 ft)">🌐 Orbe au sol</button>
+      <button type="button" data-action="attachOrb" title="Attacher sur le token ciblé (Révèle les failles)">👁️ Attacher Orbe</button>
+      <button type="button" data-action="pulseOrb" {{#unless canPulse}}disabled{{/unless}} title="Déclencher une pulsation de soin au contact">💫 Pulsation Soin</button>
+      <button type="button" data-action="recallOrb" {{#unless isOrbActive}}disabled{{/unless}} title="Rappeler l'Orbe dans la lance">↩️ Rappeler</button>
+      <button type="button" data-action="backstep" title="Réaction : +BM CA & recul 10 ft (+2 Esprit si esquive)">💨 Backstep</button>
+    </div>
+  </section>
+</section>

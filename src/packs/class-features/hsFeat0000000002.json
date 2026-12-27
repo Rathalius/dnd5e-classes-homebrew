@@ -1,0 +1,72 @@
+{
+    "_id":  "hsFeat0000000002",
+    "name":  "Tissage : Lame de Ruine (Ruin Blade)",
+    "type":  "feat",
+    "img":  "icons/magic/fire/dagger-rune-enchant-blue-gray.webp",
+    "folder":  "fldHsBase0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction Bonus (2 Magie) :\u003c/strong\u003e plantez une marque arcanique de \u003cstrong\u003eLame de Ruine\u003c/strong\u003e sur une cible (cumulable jusqu\u0027à \u003cstrong\u003e2\u003c/strong\u003e niv. 1–4, \u003cstrong\u003e3\u003c/strong\u003e niv. 5–10, \u003cstrong\u003e4\u003c/strong\u003e niv. 11–16, \u003cstrong\u003e5\u003c/strong\u003e niv. 17–20). Chaque coup d\u0027épée ultérieur sur une cible déjà marquée renforce automatiquement la marque (+1 stack).\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eDétoner (Action Bonus gratuite / fin de combo) :\u003c/strong\u003e faites exploser toutes les marques pour \u003ccode\u003estacks × Dé de Ruine + Mod. INT\u003c/code\u003e dégâts de \u003cstrong\u003eForce / Nécrotique\u003c/strong\u003e !\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Haut Sceptre 1",
+                   "identifier":  "lame-de-ruine",
+                   "activities":  {
+                                      "actHsRuinBld0001":  {
+                                                               "_id":  "actHsRuinBld0001",
+                                                               "type":  "utility",
+                                                               "name":  "Planter Lame de Ruine (2 Magie)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 2 pts Magiques"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           },
+                                      "actHsRuinDet0001":  {
+                                                               "_id":  "actHsRuinDet0001",
+                                                               "type":  "utility",
+                                                               "name":  "Détoner toutes les Lames de Ruine",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           }
+                                  }
+               }
+}

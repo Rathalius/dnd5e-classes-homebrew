@@ -1,0 +1,25 @@
+{
+    "_id":  "slFeat0000000007",
+    "name":  "Purification Lumineuse",
+    "type":  "feat",
+    "img":  "icons/magic/life/heart-cross-strong-green.webp",
+    "folder":  "fldSlBase0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eLorsque vous déclenchez \u003cstrong\u003eHeal Boost\u003c/strong\u003e, vous purgez automatiquement \u003cstrong\u003e1 altération d\u0027état\u003c/strong\u003e (\u003cem\u003eEmpoisonné, Effrayé, Charmé, Aveuglé ou Assourdi\u003c/em\u003e) chez chaque allié soigné.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Lance-Esprit 9",
+                   "identifier":  "purification-lumineuse",
+                   "activities":  {
+
+                                  }
+               }
+}

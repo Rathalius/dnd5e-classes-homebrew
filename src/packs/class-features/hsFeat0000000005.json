@@ -1,0 +1,25 @@
+{
+    "_id":  "hsFeat0000000005",
+    "name":  "Attaque Supplémentaire \u0026 Réserve d\u0027Éther",
+    "type":  "feat",
+    "img":  "icons/skills/melee/blade-tips-double-blue.webp",
+    "folder":  "fldHsBase0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVous pouvez attaquer \u003cstrong\u003edeux fois\u003c/strong\u003e lors de l\u0027action \u003cem\u003eAttaquer\u003c/em\u003e (et remplacer l\u0027une d\u0027elles par un Art Magique). Après un \u003cstrong\u003eRepos court\u003c/strong\u003e, vous démarrez le prochain combat avec un plancher de Jauge Magique (\u003cstrong\u003e2 pts\u003c/strong\u003e niv. 5–10, \u003cstrong\u003e3 pts\u003c/strong\u003e niv. 11–16, \u003cstrong\u003e4 pts\u003c/strong\u003e niv. 17+).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Haut Sceptre 5",
+                   "identifier":  "attaque-supp-hs",
+                   "activities":  {
+
+                                  }
+               }
+}

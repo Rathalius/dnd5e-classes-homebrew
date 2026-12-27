@@ -1,0 +1,25 @@
+{
+    "_id":  "hsMirFeat0000010",
+    "name":  "Danse des Reflets",
+    "type":  "feat",
+    "img":  "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
+    "folder":  "fldHsMira0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eLorsque vous réussissez une esquive via \u003cem\u003eGlissement Mirage\u003c/em\u003e, vous pouvez immédiatement lancer un \u003cem\u003eTir de Ruine\u003c/em\u003e gratuit (0 Magie) sur l\u0027attaquant.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Mirage 10",
+                   "identifier":  "mirage-reflets",
+                   "activities":  {
+
+                                  }
+               }
+}

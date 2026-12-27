@@ -1,0 +1,103 @@
+{
+    "_id":  "subSlRevel000001",
+    "name":  "Voie du Révélateur",
+    "type":  "subclass",
+    "img":  "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "identifier":  "voie-du-revelateur",
+                   "classIdentifier":  "spirit-lancer",
+                   "description":  {
+                                       "value":  "\u003cp\u003eMaître de l\u0027\u003cstrong\u003eOrbe attachée\u003c/strong\u003e : ignore une résistance ennemie, amplifie les pulsations de soin et peut faire détoner l\u0027Orbe.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "spellcasting":  {
+                                        "progression":  "none",
+                                        "ability":  "wis"
+                                    },
+                   "advancement":  [
+                                       {
+                                           "_id":  "advSlRvGrnt00003",
+                                           "type":  "ItemGrant",
+                                           "level":  3,
+                                           "title":  "Capacité de Voie (Niv. 3)",
+                                           "icon":  "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slRevFeat0000003",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlRvGrnt00006",
+                                           "type":  "ItemGrant",
+                                           "level":  6,
+                                           "title":  "Capacité de Voie (Niv. 6)",
+                                           "icon":  "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slRevFeat0000006",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlRvGrnt00010",
+                                           "type":  "ItemGrant",
+                                           "level":  10,
+                                           "title":  "Capacité de Voie (Niv. 10)",
+                                           "icon":  "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slRevFeat0000010",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advSlRvGrnt00014",
+                                           "type":  "ItemGrant",
+                                           "level":  14,
+                                           "title":  "Capacité de Voie (Niv. 14)",
+                                           "icon":  "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.slRevFeat0000014",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ],
+                                                                 "optional":  false,
+                                                                 "spell":  null
+                                                             }
+                                       }
+                                   ]
+               }
+}

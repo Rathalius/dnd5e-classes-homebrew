@@ -1,0 +1,78 @@
+{
+    "_id":  "maRivFeat0000006",
+    "name":  "Salve Incendiaire (Flamefang)",
+    "type":  "feat",
+    "img":  "icons/magic/fire/blast-jet-stream-embers-orange.webp",
+    "folder":  "fldMaRivt0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction (2 Éther) :\u003c/strong\u003e tire un trait enflammé guidé (100 ft, \u003ccode\u003e4d8 + INT\u003c/code\u003e Feu) qui détonne instantanément tous les Rivets Explosifs de la cible avec \u003cstrong\u003e+2d8\u003c/strong\u003e bonus.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Rivet Ardent 6",
+                   "identifier":  "rivet-flamefang",
+                   "activities":  {
+                                      "actMaRivFlm00001":  {
+                                                               "_id":  "actMaRivFlm00001",
+                                                               "type":  "attack",
+                                                               "name":  "Flamefang Arrow (2 Éther — 100 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 2 Charges d\u0027Éther"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "attack":  {
+                                                                              "ability":  "int",
+                                                                              "bonus":  "",
+                                                                              "flat":  false,
+                                                                              "type":  {
+                                                                                           "value":  "ranged",
+                                                                                           "classification":  "spell"
+                                                                                       }
+                                                                          },
+                                                               "damage":  {
+                                                                              "includeBase":  false,
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  4,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "@abilities.int.mod",
+                                                                                                "types":  [
+                                                                                                              "fire"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "100",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "affects":  {
+                                                                                              "count":  "1",
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

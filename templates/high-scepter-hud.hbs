@@ -1,0 +1,68 @@
+<section class="hs-panel">
+  <header class="hs-header">
+    <div class="hs-title-row">
+      <span class="hs-path-badge">{{pathInfo.shortName}}</span>
+      <span>Niv. <strong>{{level}}</strong></span>
+      <span>Dé Ruine : <strong>{{prog.ruinDie}}</strong></span>
+      <span>Mirage : <strong>{{prog.mirageRangeFt}} ft</strong></span>
+      {{#if state.shortRestMagickReady}}
+        <span class="hs-spark">🔮 Plancher prêt</span>
+      {{/if}}
+    </div>
+  </header>
+
+  {{#if eclipseActive}}
+    <div class="hs-eclipse-banner">
+      🌑 <strong>ÉCLIPSE ARMÉE !</strong> Détonation imminente au début de votre prochain tour.
+    </div>
+  {{else if eclipseLocked}}
+    <div class="hs-lock-banner">
+      ⚠️ <strong>Contrecoup Éclipse :</strong> génération de Jauge Magique verrouillée jusqu'au tour suivant.
+    </div>
+  {{/if}}
+
+  <section class="hs-gauge-box">
+    <div class="hs-gauge-head">
+      <span>🔮 Jauge Magique : <strong>{{state.magickCurrent}} / {{state.magickMax}}</strong></span>
+      <div class="hs-gauge-btns">
+        <button type="button" class="hs-mini-btn" data-action="addOne" {{#if eclipseLocked}}disabled{{/if}}>+1 Épée</button>
+        <button type="button" class="hs-mini-btn" data-action="addTwo" {{#if eclipseLocked}}disabled{{/if}}>+2 Crit/Mirage</button>
+      </div>
+    </div>
+    <div class="hs-bar-track">
+      <div class="hs-bar-fill" style="width: {{magickPct}}%;"></div>
+    </div>
+  </section>
+
+  <section class="hs-marks-box">
+    <div class="hs-marks-head">
+      <span>🗡️ <strong>Lames de Ruine actives</strong> (max {{state.maxRuinStacks}} stacks)</span>
+      {{#if hasMarks}}
+        <button type="button" class="hs-detonate-all" data-action="detonateAll">💥 Tout Détoner !</button>
+      {{/if}}
+    </div>
+    {{#if hasMarks}}
+      <div class="hs-marks-list">
+        {{#each marksList}}
+          <div class="hs-mark-row">
+            <span class="hs-mark-name">{{this.name}}</span>
+            <span class="hs-mark-pips">{{this.pips}} ({{this.stacks}}/{{this.maxStacks}})</span>
+            <button type="button" class="hs-mini-btn hs-det-btn" data-action="detonateOne" data-uuid="{{this.uuid}}">💥 Détoner</button>
+          </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="hs-empty">Aucune cible marquée. Ciblez un ennemi et cliquez sur <em>Ruin Blade</em>.</p>
+    {{/if}}
+  </section>
+
+  <section class="hs-actions">
+    <button type="button" data-action="ruinBlade" {{#unless canRuinBlade}}disabled{{/unless}}>🗡️ Ruin Blade (2)</button>
+    <button type="button" data-action="ruinShot" {{#unless canRuinShot}}disabled{{/unless}}>✨ Ruin Shot (1)</button>
+    <button type="button" data-action="luminousDarkness" {{#unless canWave}}disabled{{/unless}}>🌓 Lum./Ombre (3)</button>
+    <button type="button" data-action="mirageShift">👻 Mirage Shift</button>
+    {{#if prog.hasEclipse}}
+      <button type="button" class="hs-btn-eclipse" data-action="castEclipse" {{#unless canEclipse}}disabled{{/unless}}>🌑 Éclipse (8+)</button>
+    {{/if}}
+  </section>
+</section>

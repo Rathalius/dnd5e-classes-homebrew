@@ -1,0 +1,68 @@
+{
+    "_id":  "slSanFeat0000014",
+    "name":  "Bastion Immortel",
+    "type":  "feat",
+    "img":  "icons/magic/defensive/shield-barrier-deflect-teal.webp",
+    "folder":  "fldSlSanc0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction Bonus (4 Esprit) :\u003c/strong\u003e enveloppe vous et vos alliés à 30 ft d\u0027un bouclier spirituel conférant \u003ccode\u003e3d10 + SAG\u003c/code\u003e PV temporaires et Résistance aux dégâts physiques pendant 1 round.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Sanctuaire 14",
+                   "identifier":  "sanctuaire-bastion",
+                   "activities":  {
+                                      "actSlSanBast0001":  {
+                                                               "_id":  "actSlSanBast0001",
+                                                               "type":  "heal",
+                                                               "name":  "Bastion Immortel (4 Esprit)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 4 pts d\u0027Esprit"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "healing":  {
+                                                                               "number":  3,
+                                                                               "denomination":  10,
+                                                                               "bonus":  "@abilities.wis.mod",
+                                                                               "types":  [
+                                                                                             "temphp"
+                                                                                         ],
+                                                                               "custom":  {
+                                                                                              "enabled":  false,
+                                                                                              "formula":  ""
+                                                                                          }
+                                                                           },
+                                                               "range":  {
+                                                                             "value":  "",
+                                                                             "units":  "self"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "radius",
+                                                                                               "size":  "30",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "ally"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

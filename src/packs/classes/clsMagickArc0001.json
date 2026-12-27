@@ -1,0 +1,525 @@
+{
+    "_id":  "clsMagickArc0001",
+    "name":  "Archer Magique (Magick Archer)",
+    "type":  "class",
+    "img":  "icons/weapons/bows/bow-ornamental-gold-blue.webp",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "identifier":  "magick-archer",
+                   "levels":  1,
+                   "wealth":  "5d4 * 10",
+                   "hd":  {
+                              "additional":  "",
+                              "spent":  0,
+                              "denomination":  "d8"
+                          },
+                   "primaryAbility":  {
+                                          "all":  false,
+                                          "value":  [
+                                                        "int",
+                                                        "dex"
+                                                    ]
+                                      },
+                   "startingEquipment":  [
+
+                                         ],
+                   "spellcasting":  {
+                                        "progression":  "none",
+                                        "ability":  "int"
+                                    },
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cem\u003e« Aucun mur ne protège la proie que mes traits ont déjà choisie. »\u003c/em\u003e\u003c/p\u003e\u003cp\u003eArcher arcanique tactique inspiré du \u003cstrong\u003eMagick Archer\u003c/strong\u003e (DD1 / DD2 / DDON) pour D\u0026amp;D 5.5. Basé sur \u003cstrong\u003eIntelligence (INT)\u003c/strong\u003e + \u003cstrong\u003eDextérité (DEX)\u003c/strong\u003e, sans emplacements de sorts : verrouillez vos cibles avec votre \u003cstrong\u003eArc Magique\u003c/strong\u003e, décochez \u003cstrong\u003eRicochet\u003c/strong\u003e, \u003cstrong\u003eRivets Explosifs\u003c/strong\u003e, \u003cstrong\u003eFlèches de Rétablissement\u003c/strong\u003e et le \u003cstrong\u003eTrait du Martyr\u003c/strong\u003e !\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "advancement":  [
+                                       {
+                                           "_id":  "advMaHP000000001",
+                                           "type":  "HitPoints",
+                                           "title":  "Points de vie",
+                                           "icon":  "systems/dnd5e/icons/svg/hit-points.svg",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaSave0000001",
+                                           "type":  "Trait",
+                                           "level":  1,
+                                           "title":  "Jets de sauvegarde",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "mode":  "default",
+                                                                 "allowReplacements":  false,
+                                                                 "grants":  [
+                                                                                "saves:dex",
+                                                                                "saves:int"
+                                                                            ],
+                                                                 "choices":  [
+
+                                                                             ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaProf0000001",
+                                           "type":  "Trait",
+                                           "level":  1,
+                                           "title":  "Armures \u0026 Armes",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "mode":  "default",
+                                                                 "allowReplacements":  false,
+                                                                 "grants":  [
+                                                                                "armor:lgt",
+                                                                                "weapon:sim:dagger",
+                                                                                "weapon:mar:shortsword",
+                                                                                "weapon:sim:shortbow",
+                                                                                "weapon:mar:longbow"
+                                                                            ],
+                                                                 "choices":  [
+
+                                                                             ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaSkil0000001",
+                                           "type":  "Trait",
+                                           "level":  1,
+                                           "title":  "Compétences de classe",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "mode":  "default",
+                                                                 "allowReplacements":  false,
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  3,
+                                                                                     "pool":  [
+                                                                                                  "skills:acr",
+                                                                                                  "skills:arc",
+                                                                                                  "skills:inv",
+                                                                                                  "skills:med",
+                                                                                                  "skills:nat",
+                                                                                                  "skills:prc",
+                                                                                                  "skills:ste",
+                                                                                                  "skills:sur"
+                                                                                              ]
+                                                                                 }
+                                                                             ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaMast0000001",
+                                           "type":  "Trait",
+                                           "level":  1,
+                                           "title":  "Bottes d\u0027arme (Weapon Mastery)",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "mode":  "mastery",
+                                                                 "allowReplacements":  true,
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  2,
+                                                                                     "pool":  [
+                                                                                                  "weapon:sim:*",
+                                                                                                  "weapon:mar:*"
+                                                                                              ]
+                                                                                 }
+                                                                             ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaMast0000005",
+                                           "type":  "Trait",
+                                           "level":  5,
+                                           "title":  "Botte d\u0027arme supplémentaire",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "mode":  "mastery",
+                                                                 "allowReplacements":  true,
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  1,
+                                                                                     "pool":  [
+                                                                                                  "weapon:sim:*",
+                                                                                                  "weapon:mar:*"
+                                                                                              ]
+                                                                                 }
+                                                                             ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaMast0000017",
+                                           "type":  "Trait",
+                                           "level":  17,
+                                           "title":  "Botte d\u0027arme supplémentaire",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "mode":  "mastery",
+                                                                 "allowReplacements":  true,
+                                                                 "grants":  [
+
+                                                                            ],
+                                                                 "choices":  [
+                                                                                 {
+                                                                                     "count":  1,
+                                                                                     "pool":  [
+                                                                                                  "weapon:sim:*",
+                                                                                                  "weapon:mar:*"
+                                                                                              ]
+                                                                                 }
+                                                                             ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaScEth000001",
+                                           "type":  "ScaleValue",
+                                           "title":  "Charges d\u0027Éther Max",
+                                           "icon":  "icons/skills/ranged/arrow-flying-spiral-blue.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "identifier":  "ether-max",
+                                                                 "type":  "number",
+                                                                 "distance":  {
+                                                                                  "units":  ""
+                                                                              },
+                                                                 "scale":  {
+                                                                               "1":  {
+                                                                                         "value":  4
+                                                                                     },
+                                                                               "5":  {
+                                                                                         "value":  6
+                                                                                     },
+                                                                               "11":  {
+                                                                                          "value":  8
+                                                                                      },
+                                                                               "17":  {
+                                                                                          "value":  10
+                                                                                      }
+                                                                           }
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaScDie000001",
+                                           "type":  "ScaleValue",
+                                           "title":  "Dé de Trait Magique",
+                                           "icon":  "icons/skills/ranged/archery-bow-attack-yellow.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "identifier":  "magick-bolt-die",
+                                                                 "type":  "dice",
+                                                                 "distance":  {
+                                                                                  "units":  ""
+                                                                              },
+                                                                 "scale":  {
+                                                                               "1":  {
+                                                                                         "number":  1,
+                                                                                         "faces":  6
+                                                                                     },
+                                                                               "5":  {
+                                                                                         "number":  1,
+                                                                                         "faces":  8
+                                                                                     },
+                                                                               "11":  {
+                                                                                          "number":  1,
+                                                                                          "faces":  10
+                                                                                      }
+                                                                           }
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaScLck000001",
+                                           "type":  "ScaleValue",
+                                           "title":  "Verrous Max / salve",
+                                           "icon":  "icons/weapons/bows/bow-ornamental-gold-blue.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "identifier":  "max-locks",
+                                                                 "type":  "number",
+                                                                 "distance":  {
+                                                                                  "units":  ""
+                                                                              },
+                                                                 "scale":  {
+                                                                               "1":  {
+                                                                                         "value":  2
+                                                                                     },
+                                                                               "5":  {
+                                                                                         "value":  3
+                                                                                     },
+                                                                               "11":  {
+                                                                                          "value":  4
+                                                                                      },
+                                                                               "17":  {
+                                                                                          "value":  5
+                                                                                      }
+                                                                           }
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaGrnt0000001",
+                                           "type":  "ItemGrant",
+                                           "level":  1,
+                                           "title":  "Arc Magique, Verrouillage \u0026 Carquois d\u0027Éther",
+                                           "icon":  "icons/weapons/bows/bow-ornamental-gold-blue.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.wpnArcMagik00001",
+                                                                                   "optional":  false
+                                                                               },
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.maFeat0000000001",
+                                                                                   "optional":  false
+                                                                               },
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.maFeat0000000002",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaGrnt0000002",
+                                           "type":  "ItemGrant",
+                                           "level":  2,
+                                           "title":  "Traits Tactiques",
+                                           "icon":  "icons/magic/water/snowflake-ice-blue-white.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.maFeat0000000003",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaSubc0000003",
+                                           "type":  "Subclass",
+                                           "level":  3,
+                                           "title":  "Voie de l\u0027Archer Magique",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaASI00000004",
+                                           "type":  "AbilityScoreImprovement",
+                                           "level":  4,
+                                           "title":  "Amélioration de caractéristique",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "points":  2,
+                                                                 "fixed":  {
+
+                                                                           },
+                                                                 "cap":  2,
+                                                                 "locked":  [
+
+                                                                            ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaGrnt0000005",
+                                           "type":  "ItemGrant",
+                                           "level":  5,
+                                           "title":  "Salve Rapide (3 Verrous \u0026 Dagues)",
+                                           "icon":  "icons/skills/ranged/arrow-flying-ornate-gold.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.maFeat0000000004",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaASI00000008",
+                                           "type":  "AbilityScoreImprovement",
+                                           "level":  8,
+                                           "title":  "Amélioration de caractéristique",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "points":  2,
+                                                                 "fixed":  {
+
+                                                                           },
+                                                                 "cap":  2,
+                                                                 "locked":  [
+
+                                                                            ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaGrnt0000009",
+                                           "type":  "ItemGrant",
+                                           "level":  9,
+                                           "title":  "Avalanche Sagittale",
+                                           "icon":  "icons/magic/holy/projectiles-blades-salvo-yellow.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.maFeat0000000005",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaGrnt0000011",
+                                           "type":  "ItemGrant",
+                                           "level":  11,
+                                           "title":  "Trait du Martyr",
+                                           "icon":  "icons/magic/life/heart-glowing-red.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.maFeat0000000006",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaASI00000012",
+                                           "type":  "AbilityScoreImprovement",
+                                           "level":  12,
+                                           "title":  "Amélioration de caractéristique",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "points":  2,
+                                                                 "fixed":  {
+
+                                                                           },
+                                                                 "cap":  2,
+                                                                 "locked":  [
+
+                                                                            ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaASI00000016",
+                                           "type":  "AbilityScoreImprovement",
+                                           "level":  16,
+                                           "title":  "Amélioration de caractéristique",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "points":  2,
+                                                                 "fixed":  {
+
+                                                                           },
+                                                                 "cap":  2,
+                                                                 "locked":  [
+
+                                                                            ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaASI00000019",
+                                           "type":  "AbilityScoreImprovement",
+                                           "level":  19,
+                                           "title":  "Don Épique / Caractéristique",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "points":  2,
+                                                                 "fixed":  {
+
+                                                                           },
+                                                                 "cap":  2,
+                                                                 "locked":  [
+
+                                                                            ]
+                                                             }
+                                       },
+                                       {
+                                           "_id":  "advMaGrnt0000020",
+                                           "type":  "ItemGrant",
+                                           "level":  20,
+                                           "title":  "Arc Souverain de l\u0027Éveil",
+                                           "icon":  "icons/magic/control/buff-luck-fortune-rainbow.webp",
+                                           "value":  {
+
+                                                     },
+                                           "configuration":  {
+                                                                 "spell":  null,
+                                                                 "optional":  false,
+                                                                 "items":  [
+                                                                               {
+                                                                                   "uuid":  "Compendium.dnd5e-classes-homebrew.class-features.Item.maFeat0000000007",
+                                                                                   "optional":  false
+                                                                               }
+                                                                           ]
+                                                             }
+                                       }
+                                   ]
+               }
+}

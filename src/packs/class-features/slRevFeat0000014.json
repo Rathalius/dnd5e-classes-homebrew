@@ -1,0 +1,82 @@
+{
+    "_id":  "slRevFeat0000014",
+    "name":  "Détonation de l\u0027Orbe",
+    "type":  "feat",
+    "img":  "icons/magic/light/explosion-star-glow-silhouette.webp",
+    "folder":  "fldSlReve0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction (3 Esprit) :\u003c/strong\u003e faites exploser votre Orbe attachée : inflige \u003ccode\u003e6d8\u003c/code\u003e dégâts de Force dans un rayon de 15 ft autour de la cible (JS DEX pour moitié) puis rappelle automatiquement l\u0027Orbe.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Révélateur 14",
+                   "identifier":  "revelateur-detonation",
+                   "activities":  {
+                                      "actSlRevDet00001":  {
+                                                               "_id":  "actSlRevDet00001",
+                                                               "type":  "save",
+                                                               "name":  "Détonation de l\u0027Orbe (3 Esprit — 15 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Orbe attachée • Coûte 3 pts d\u0027Esprit"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "dex"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "wis",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  6,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "",
+                                                                                                "types":  [
+                                                                                                              "force"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "60",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "radius",
+                                                                                               "size":  "15",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

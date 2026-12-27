@@ -1,0 +1,25 @@
+{
+    "_id":  "maRicFeat0000003",
+    "name":  "Géométrie Foudroyante",
+    "type":  "feat",
+    "img":  "icons/magic/lightning/bolt-forked-blue-yellow.webp",
+    "folder":  "fldMaRico0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVotre \u003cstrong\u003eFlèche à Ricochet\u003c/strong\u003e gagne automatiquement \u003cstrong\u003e+1d8 Foudre\u003c/strong\u003e (4d8 terrain ouvert, 6d8 en espace clos) et vos tirs contournent même les \u003cstrong\u003eabris totaux\u003c/strong\u003e si un mur ou un angle est présent à 15 ft.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Ricochet 3",
+                   "identifier":  "ricochet-geometrie",
+                   "activities":  {
+
+                                  }
+               }
+}

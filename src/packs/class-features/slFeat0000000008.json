@@ -1,0 +1,25 @@
+{
+    "_id":  "slFeat0000000008",
+    "name":  "Danse Aérienne",
+    "type":  "feat",
+    "img":  "icons/magic/air/wind-vortex-swirl-blue.webp",
+    "folder":  "fldSlBase0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVotre vitesse augmente de \u003cstrong\u003e+10 ft\u003c/strong\u003e, votre portée de saut \u003cem\u003eVault\u003c/em\u003e passe à \u003cstrong\u003e30 ft\u003c/strong\u003e et vous ne subissez aucun dégât de chute jusqu\u0027à 30 ft.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Lance-Esprit 11",
+                   "identifier":  "danse-aerienne",
+                   "activities":  {
+
+                                  }
+               }
+}

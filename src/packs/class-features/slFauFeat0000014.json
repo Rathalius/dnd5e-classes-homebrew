@@ -1,0 +1,82 @@
+{
+    "_id":  "slFauFeat0000014",
+    "name":  "Chute du Météore",
+    "type":  "feat",
+    "img":  "icons/magic/light/beam-rays-blue-large.webp",
+    "folder":  "fldSlFauc0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction (4 Esprit) :\u003c/strong\u003e bondissez jusqu\u0027à 40 ft et écrasez votre lance au sol dans un rayon de 20 ft : inflige \u003ccode\u003e6d8\u003c/code\u003e dégâts Radiants et met les ennemis \u003cstrong\u003eÀ terre\u003c/strong\u003e (JS FOR pour moitié sans chute).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Faucon 14",
+                   "identifier":  "faucon-meteore",
+                   "activities":  {
+                                      "actSlFauMet00001":  {
+                                                               "_id":  "actSlFauMet00001",
+                                                               "type":  "save",
+                                                               "name":  "Chute du Météore (4 Esprit — 20 ft)",
+                                                               "activation":  {
+                                                                                  "type":  "action",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 4 pts d\u0027Esprit"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "save":  {
+                                                                            "ability":  [
+                                                                                            "str"
+                                                                                        ],
+                                                                            "dc":  {
+                                                                                       "calculation":  "wis",
+                                                                                       "formula":  ""
+                                                                                   }
+                                                                        },
+                                                               "damage":  {
+                                                                              "onSave":  "half",
+                                                                              "parts":  [
+                                                                                            {
+                                                                                                "number":  6,
+                                                                                                "denomination":  8,
+                                                                                                "bonus":  "",
+                                                                                                "types":  [
+                                                                                                              "radiant"
+                                                                                                          ],
+                                                                                                "custom":  {
+                                                                                                               "enabled":  false,
+                                                                                                               "formula":  ""
+                                                                                                           }
+                                                                                            }
+                                                                                        ]
+                                                                          },
+                                                               "range":  {
+                                                                             "value":  "40",
+                                                                             "units":  "ft"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "radius",
+                                                                                               "size":  "20",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "creatures"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

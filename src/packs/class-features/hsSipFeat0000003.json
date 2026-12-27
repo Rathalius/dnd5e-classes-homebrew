@@ -1,0 +1,48 @@
+{
+    "_id":  "hsSipFeat0000003",
+    "name":  "Absorption d\u0027Éther",
+    "type":  "feat",
+    "img":  "icons/magic/defensive/shield-barrier-deflect-teal.webp",
+    "folder":  "fldHsSiph0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eRéaction :\u003c/strong\u003e lorsque vous subissez des dégâts élémentaires ou magiques, réduisez les dégâts de \u003ccode\u003e1d10 + Mod. INT\u003c/code\u003e et gagnez automatiquement \u003cstrong\u003e+2 pts Magiques\u003c/strong\u003e !\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Siphon 3",
+                   "identifier":  "siphon-absorption",
+                   "activities":  {
+                                      "actHsSipAbs00001":  {
+                                                               "_id":  "actHsSipAbs00001",
+                                                               "type":  "utility",
+                                                               "name":  "Absorption d\u0027Éther (Réaction — +2 Magie)",
+                                                               "activation":  {
+                                                                                  "type":  "reaction",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Dégâts élémentaires/magiques reçus"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "1d10 + @abilities.int.mod",
+                                                                            "name":  "Réduction Absorption d\u0027Éther"
+                                                                        }
+                                                           }
+                                  }
+               }
+}

@@ -1,0 +1,68 @@
+{
+    "_id":  "slSanFeat0000010",
+    "name":  "Purge Rayonnante",
+    "type":  "feat",
+    "img":  "icons/magic/life/heart-glowing-red.webp",
+    "folder":  "fldSlSanc0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction Bonus (2 Esprit) :\u003c/strong\u003e soigne tous les alliés à 20 ft (et dans l\u0027Orbe) de \u003ccode\u003e2d8 + SAG\u003c/code\u003e PV et retire 1 état néfaste.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Sanctuaire 10",
+                   "identifier":  "sanctuaire-purge",
+                   "activities":  {
+                                      "actSlSanPurg0001":  {
+                                                               "_id":  "actSlSanPurg0001",
+                                                               "type":  "heal",
+                                                               "name":  "Purge Rayonnante (2 Esprit)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  "Coûte 2 pts d\u0027Esprit"
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "healing":  {
+                                                                               "number":  2,
+                                                                               "denomination":  8,
+                                                                               "bonus":  "@abilities.wis.mod",
+                                                                               "types":  [
+                                                                                             "healing"
+                                                                                         ],
+                                                                               "custom":  {
+                                                                                              "enabled":  false,
+                                                                                              "formula":  ""
+                                                                                          }
+                                                                           },
+                                                               "range":  {
+                                                                             "value":  "",
+                                                                             "units":  "self"
+                                                                         },
+                                                               "target":  {
+                                                                              "template":  {
+                                                                                               "type":  "radius",
+                                                                                               "size":  "20",
+                                                                                               "units":  "ft"
+                                                                                           },
+                                                                              "affects":  {
+                                                                                              "type":  "ally"
+                                                                                          }
+                                                                          }
+                                                           }
+                                  }
+               }
+}

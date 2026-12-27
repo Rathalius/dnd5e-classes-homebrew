@@ -1,0 +1,25 @@
+{
+    "_id":  "hsRuiFeat0000006",
+    "name":  "Détonation en Chaîne",
+    "type":  "feat",
+    "img":  "icons/magic/fire/blast-jet-stream-embers-orange.webp",
+    "folder":  "fldHsRuin0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVotre plafond de marques \u003cem\u003eLame de Ruine\u003c/em\u003e augmente de \u003cstrong\u003e+1\u003c/strong\u003e, et lorsque vous détonez une cible, les ennemis à \u003cstrong\u003e5 ft\u003c/strong\u003e subissent la \u003cstrong\u003emoitié des dégâts\u003c/strong\u003e.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie de la Ruine 6",
+                   "identifier":  "ruine-chaine",
+                   "activities":  {
+
+                                  }
+               }
+}

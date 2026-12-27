@@ -1,0 +1,25 @@
+{
+    "_id":  "slRevFeat0000006",
+    "name":  "Pulsation Amplifiée",
+    "type":  "feat",
+    "img":  "icons/magic/light/explosion-star-glow-blue.webp",
+    "folder":  "fldSlReve0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVotre plafond de \u003cstrong\u003ePulsations de l\u0027Orbe\u003c/strong\u003e augmente de \u003cstrong\u003e+1 par round\u003c/strong\u003e, et chaque pulsation soigne de \u003ccode\u003eDé d\u0027Esprit + 2 × Mod. SAG\u003c/code\u003e PV.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Révélateur 6",
+                   "identifier":  "revelateur-pulsation",
+                   "activities":  {
+
+                                  }
+               }
+}

@@ -1,0 +1,48 @@
+{
+    "_id":  "maMarFeat0000003",
+    "name":  "Immolation \u0026 Pacte de Sang",
+    "type":  "feat",
+    "img":  "icons/creatures/magical/spirit-fire-orange.webp",
+    "folder":  "fldMaMart0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003eAction Bonus :\u003c/strong\u003e sacrifiez \u003cstrong\u003e5 PV\u003c/strong\u003e (ne peut être réduit) pour regagner immédiatement \u003cstrong\u003e+2 Charges d\u0027Éther\u003c/strong\u003e et enflammer vos dagues/corps (\u003ccode\u003e+1d6\u003c/code\u003e Feu en mêlée pendant 1 minute, \u003cem\u003eImmolation\u003c/em\u003e).\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Martyr 3",
+                   "identifier":  "martyr-immolation",
+                   "activities":  {
+                                      "actMaMarImm00001":  {
+                                                               "_id":  "actMaMarImm00001",
+                                                               "type":  "utility",
+                                                               "name":  "Immolation (-5 PV → +2 Éther)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           }
+                                  }
+               }
+}

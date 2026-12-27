@@ -1,0 +1,58 @@
+{
+    "_id":  "alcFeat000000007",
+    "name":  "Pierre Philosophale Vivante",
+    "type":  "feat",
+    "img":  "icons/magic/control/buff-luck-fortune-rainbow.webp",
+    "folder":  "fldAlcBase000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003e\u003cstrong\u003e1×/Repos long (Action Bonus) :\u003c/strong\u003e rechargez toutes vos \u003cstrong\u003eCharges Cristallines\u003c/strong\u003e, gagnez \u003cstrong\u003e30 PV temporaires\u003c/strong\u003e et implantez instantanément \u003cstrong\u003e3 Charges d\u0027Élixir\u003c/strong\u003e sur tous les ennemis hostiles à 20 ft !\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Alchimiste 20",
+                   "identifier":  "pierre-philosophale",
+                   "activities":  {
+                                      "actAlcPhilo00001":  {
+                                                               "_id":  "actAlcPhilo00001",
+                                                               "type":  "utility",
+                                                               "name":  "Pierre Philosophale (1×/RL)",
+                                                               "activation":  {
+                                                                                  "type":  "bonus",
+                                                                                  "value":  1,
+                                                                                  "condition":  ""
+                                                                              },
+                                                               "consumption":  {
+                                                                                   "targets":  [
+
+                                                                                               ],
+                                                                                   "scaling":  {
+                                                                                                   "allowed":  false
+                                                                                               }
+                                                                               },
+                                                               "roll":  {
+                                                                            "prompt":  false,
+                                                                            "visible":  false,
+                                                                            "formula":  "",
+                                                                            "name":  ""
+                                                                        }
+                                                           }
+                                  },
+                   "uses":  {
+                                "spent":  0,
+                                "max":  "1",
+                                "recovery":  [
+                                                 {
+                                                     "period":  "lr",
+                                                     "type":  "recoverAll"
+                                                 }
+                                             ]
+                            }
+               }
+}

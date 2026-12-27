@@ -1,0 +1,25 @@
+{
+    "_id":  "maMarFeat0000014",
+    "name":  "Apothéose du Martyr",
+    "type":  "feat",
+    "img":  "icons/magic/fire/blast-jet-stream-embers-orange.webp",
+    "folder":  "fldMaMart0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVotre \u003cstrong\u003eTrait du Martyr\u003c/strong\u003e passe à \u003cstrong\u003e3d10 par tranche de 8 PV max sacrifiés\u003c/strong\u003e (au lieu de 2d10) et ignore les Résistances aux dégâts Radiants et de Force.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie du Martyr 14",
+                   "identifier":  "martyr-apotheose",
+                   "activities":  {
+
+                                  }
+               }
+}

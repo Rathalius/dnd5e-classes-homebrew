@@ -1,0 +1,25 @@
+{
+    "_id":  "alcFeat000000005",
+    "name":  "Peau d\u0027Or Immuable",
+    "type":  "feat",
+    "img":  "icons/magic/defensive/shield-barrier-deflect-gold.webp",
+    "folder":  "fldAlcBase000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eVous obtenez l\u0027Avantage aux jets de sauvegarde contre les effets qui vous déplacent de force ou vous mettent \u003cem\u003eÀ terre\u003c/em\u003e, et vous êtes résistant à l\u0027élément Alchimique actuellement actif !\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Alchimiste 9",
+                   "identifier":  "peau-dor",
+                   "activities":  {
+
+                                  }
+               }
+}

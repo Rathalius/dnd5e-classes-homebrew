@@ -1,0 +1,25 @@
+{
+    "_id":  "hsEclFeat0000003",
+    "name":  "Dualité Lumière / Ombre",
+    "type":  "feat",
+    "img":  "icons/magic/light/beams-rays-orange-purple-large.webp",
+    "folder":  "fldHsEclp0000001",
+    "effects":  [
+
+                ],
+    "system":  {
+                   "description":  {
+                                       "value":  "\u003cp\u003eAlterner entre dégâts \u003cstrong\u003eRadiants\u003c/strong\u003e et \u003cstrong\u003eNécrotiques\u003c/strong\u003e d\u0027une technique à l\u0027autre ignore les Résistances de la cible et ajoute \u003cstrong\u003e+1d6\u003c/strong\u003e dégâts.\u003c/p\u003e",
+                                       "chat":  ""
+                                   },
+                   "type":  {
+                                "value":  "class",
+                                "subtype":  ""
+                            },
+                   "requirements":  "Voie de l\u0027Éclipse 3",
+                   "identifier":  "eclipse-dualite",
+                   "activities":  {
+
+                                  }
+               }
+}
